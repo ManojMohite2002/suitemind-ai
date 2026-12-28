@@ -1,0 +1,26 @@
+{
+  "name": "suitemind-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.577.0",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "highlight.js": "^11.11.1",
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource-variable/source-serif-4": "^5.2.5"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8",
+    "wrangler": "^4.100.0"
+  }
+}

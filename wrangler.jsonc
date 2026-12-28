@@ -1,0 +1,6 @@
+{
+"name":"suitemind-ai","main":"server/worker.mjs","compatibility_date":"2025-09-01","workers_dev":true,"preview_urls":false,
+"assets":{"directory":"./dist","binding":"ASSETS","not_found_handling":"single-page-application","run_worker_first":["/api/*"]},
+"observability":{"enabled":false},"ai":{"binding":"AI"},
+"ratelimits":[{"name":"LIMIT","namespace_id":"74261","simple":{"limit":6,"period":60}}]
+}
