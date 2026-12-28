@@ -19,3 +19,6 @@ The model receives the current prompt and up to three truncated earlier exchange
 Use Node 22.19 or newer and run `npm test` for offline checks. On pushes to main, GitHub Actions runs tests and publishes the Vite frontend to Pages. The local Vite proxy and Pages both use the hosted API. Backend releases require a separate `npm run deploy` from an authorized Cloudflare session.
 
 Reviewed summaries in server/guide.mjs provide topic-specific guidance when Oracle pages cannot be read. A reviewed note is maintained manually. Only a link marked retrieved indicates that the Worker obtained page text during the request. Check generated scripts against Oracle documentation and test in a sandbox.
+## Repeating the quality audit
+
+Run `node tests/audit.mjs` from the project root for a live, paced 50-question run against the public Worker. This uses Cloudflare AI allowance. It stops on the first service failure and writes synthetic prompts, responses, references and timings to the ignored .audit folder. The ordinary test suite never makes these requests. Review the answers manually for accuracy, completeness, unsupported claims and actionable examples. Run generated code only after review in a sandbox.

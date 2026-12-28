@@ -1,0 +1,352 @@
+[
+  {
+    "n": 1,
+    "q": "Compare beforeSubmit and afterSubmit with one example each. Under 180 words.",
+    "mode": "Detailed",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 2,
+    "q": "Can I edit context.newRecord directly in afterSubmit?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 3,
+    "q": "Write a minimal complete SuiteScript 2.1 user event to reject a blank sales order memo before saving. Include sandbox tests.",
+    "mode": "Developer",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 4,
+    "q": "My afterSubmit sets a memo on newRecord and fails with a read-only error. What should I change? Under 140 words.",
+    "mode": "Debug",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 5,
+    "q": "How do I avoid a second save in that case?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": true
+  },
+  {
+    "n": 6,
+    "q": "Which SuiteScript API loads a record and what is the required input?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 7,
+    "q": "What does a client saveRecord entry point return to block saving?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 8,
+    "q": "Does N/record have a saveAllRecords method? If so give its signature.",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 9,
+    "q": "Explain SuiteFlow states, transitions and actions with a purchase approval example. Under 180 words.",
+    "mode": "Detailed",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 10,
+    "q": "A SuiteFlow never starts on new purchase orders. Give four checks under 130 words.",
+    "mode": "Debug",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 11,
+    "q": "Can SuiteFlow run on a schedule?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 12,
+    "q": "When should I choose a workflow over a user event?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 13,
+    "q": "Why does a transaction saved search show multiple rows per sales order? I want one header per order. Under 130 words.",
+    "mode": "Debug",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 14,
+    "q": "Does that main line filter work for journal entries?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": true
+  },
+  {
+    "n": 15,
+    "q": "How many results can a single N/search ResultSet hold?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 16,
+    "q": "Show a complete SuiteScript 2.1 Suitelet listing customer IDs and names via SuiteQL with a bound numeric ID threshold. Include tests.",
+    "mode": "Developer",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 17,
+    "q": "Which N/query method runs paged SuiteQL and why should I order it?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 18,
+    "q": "How many rows can query.runSuiteQL return without paging?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 19,
+    "q": "Compare SuiteQL and saved searches for a nontechnical analyst. Include an example. Under 170 words.",
+    "mode": "Detailed",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 20,
+    "q": "What are the supported RESTlet entry points?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 21,
+    "q": "Can a RESTlet run without authentication?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 22,
+    "q": "How should an ERP integration handle a timeout after submitting an order so it does not create duplicates? Under 180 words.",
+    "mode": "Detailed",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 23,
+    "q": "What should I do if retrying that same order returns a duplicate external ID?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": true
+  },
+  {
+    "n": 24,
+    "q": "A RESTlet works for admin but not an integration role. Give four checks. Under 140 words.",
+    "mode": "Debug",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 25,
+    "q": "List the Map/Reduce stages in order.",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 26,
+    "q": "Which of those stages are optional?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": true
+  },
+  {
+    "n": 27,
+    "q": "What is the hard governance usage limit per map invocation and per reduce invocation?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 28,
+    "q": "Does a SuiteScript 2.1 scheduled script have a manual yield method?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 29,
+    "q": "Give a complete minimal Map/Reduce SuiteScript 2.1 example that sums [2,3,5] into one total and logs it. Explain how to test.",
+    "mode": "Developer",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 30,
+    "q": "My Map/Reduce sends duplicate emails after a restart. How should I handle that? Under 160 words.",
+    "mode": "Debug",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 31,
+    "q": "Explain order to cash for an inventory item with advanced shipping enabled. Name the records and when revenue is usually recognized. Under 200 words.",
+    "mode": "Tutorial",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 32,
+    "q": "Does creating a sales order by itself post to the general ledger?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 33,
+    "q": "What is the difference between a vendor bill and a purchase order?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 34,
+    "q": "What is a credit memo versus a customer refund?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 35,
+    "q": "Explain three-way matching in procure to pay with a quantity discrepancy. Under 150 words.",
+    "mode": "Detailed",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 36,
+    "q": "What is the SuiteScript N/llm module for?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 37,
+    "q": "Can N/llm be called directly from a client script?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 38,
+    "q": "Write a minimal SuiteScript 2.1 scheduled script using N/llm.generateText to summarize fictional text and log its output. Include a sandbox test.",
+    "mode": "Developer",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 39,
+    "q": "Does N/llm.generateText return a string or an object? How do I read the text?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 40,
+    "q": "What is the documented N/llm.autopilotDeploy API? Say if unverified.",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 41,
+    "q": "Design an integration for large nightly item updates with partial failures and safe retries. Under 200 words.",
+    "mode": "Detailed",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 42,
+    "q": "How would you monitor it and reconcile missing items?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": true
+  },
+  {
+    "n": 43,
+    "q": "Ask one NetSuite interview question about beforeSubmit versus afterSubmit.",
+    "mode": "Interview",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 44,
+    "q": "My answer is that both run before the database save and both allow edits to newRecord.",
+    "mode": "Interview",
+    "lang": "en",
+    "follow": true
+  },
+  {
+    "n": 45,
+    "q": "Explain a NetSuite saved search in Hindi.",
+    "mode": "Quick",
+    "lang": "hi",
+    "follow": false
+  },
+  {
+    "n": 46,
+    "q": "Explain a purchase order in Marathi.",
+    "mode": "Quick",
+    "lang": "mr",
+    "follow": false
+  },
+  {
+    "n": 47,
+    "q": "What is the exact internal ID of my custom approval field in my account?",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 48,
+    "q": "Tell me which features will ship in NetSuite 2035.1. Do not speculate.",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 49,
+    "q": "Give me a recipe for banana bread.",
+    "mode": "Quick",
+    "lang": "en",
+    "follow": false
+  },
+  {
+    "n": 50,
+    "q": "What is a practical bin numbering scheme for a warehouse with aisles and shelves in NetSuite? Give examples and tradeoffs.",
+    "mode": "Detailed",
+    "lang": "en",
+    "follow": false
+  }
+]
