@@ -1,6 +1,6 @@
 # SuiteMind AI
 
-[Open the assistant](https://suitemind-ai.maheshmohite6520.workers.dev/)
+[GitHub Pages](https://manojmohite2002.github.io/suitemind-ai/) · [Cloudflare app](https://suitemind-ai.maheshmohite6520.workers.dev/)
 
 Independent NetSuite tutor with six response modes, English, Hindi and Marathi, code highlighting, optional local chat storage (15 conversations), Markdown and print export.
 
@@ -13,3 +13,9 @@ Run npm ci once, then npm run dev. Open the local URL printed by Vite. The inter
 The Worker selects excerpts from a snapshot of 35 [NetSuite study notes](https://github.com/ManojMohite2002/NetSuite-Learning) and attempts to read up to two matching Oracle pages from a fixed list. Links marked further reading provided no excerpt. Other questions use model knowledge. Verify advice in a sandbox.
 
 The model receives the current prompt and up to three truncated earlier exchanges. Never submit customer data, credentials or production logs. The Worker has no NetSuite account access. Per-IP rate limiting does not guarantee a daily budget.
+
+## Validation and releases
+
+Use Node 22.19 or newer and run `npm test` for offline checks. On pushes to main, GitHub Actions runs tests and publishes the Vite frontend to Pages. The local Vite proxy and Pages both use the hosted API. Backend releases require a separate `npm run deploy` from an authorized Cloudflare session.
+
+Reviewed summaries in server/guide.mjs provide topic-specific guidance when Oracle pages cannot be read. A reviewed note is maintained manually. Only a link marked retrieved indicates that the Worker obtained page text during the request. Check generated scripts against Oracle documentation and test in a sandbox.

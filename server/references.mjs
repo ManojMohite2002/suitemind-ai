@@ -27,8 +27,9 @@ export async function passage(source){
  if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))return ''
  let text=''
  const collect={text(t){if(text.length<1800)text+=t.text+(t.lastInTextNode?' ':'')}}
- const page=new HTMLRewriter().on('article p, article li, main p, main li, .body p, .body li',collect).transform(r)
+ const page=new HTMLRewriter().on('p',collect).on('li',collect).on('td',collect).transform(r)
  await page.arrayBuffer()
+ if(text.length<100 || /access denied|request rejected|enable cookies/i.test(text))return ''
  return text.trim().replace(/\s+/g,' ').slice(0,1400)
  }catch{return ''}
 }

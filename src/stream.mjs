@@ -25,8 +25,8 @@ export async function streamText(response, update) {
         const msg = JSON.parse(payload);
         if (msg.error || msg.errors?.length)
           throw Error("Generation unavailable");
-        const part = msg.response ?? msg.choices?.[0]?.delta?.content;
-        if (typeof part === "string") {
+        const part = msg.choices?.[0]?.delta?.content ?? msg.response;
+        if (typeof part === "string" || typeof part === "number") {
           text += part;
           if (text.length > 24000) throw Error("Answer too long");
           update(text);

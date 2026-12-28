@@ -37,7 +37,7 @@ function App(){
  ctrl.current=new AbortController()
  try{
  const history=base.filter(x=>!x.error).slice(-3).map(x=>({q:x.q.slice(0,500),a:x.a.slice(0,1100)}))
- const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,mode:m,lang,history}),signal:ctrl.current.signal})
+ const r=await fetch(import.meta.env.BASE_URL === '/suitemind-ai/' ? 'https://suitemind-ai.maheshmohite6520.workers.dev/api/chat' : '/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,mode:m,lang,history}),signal:ctrl.current.signal})
  if(!r.ok){t.error=({422:'Remove personal data, credentials or long identifiers and try again.',429:'Please wait a minute before trying again.',413:'Shorten your question or start a new chat.'})[r.status];throw Error()}
  t.refs=JSON.parse(decodeURIComponent(r.headers.get('X-Reading')||'[]'))
  t.a=await streamText(r,a=>{t.a=a;update()})
@@ -47,7 +47,7 @@ function App(){
  function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([turns.map(t=>'## '+t.q+'\n\n'+t.a+'\n\n'+(t.error||'')+'\n'+t.refs.map(r=>r.url).join('\n')).join('\n\n')]));a.download='SuiteMind.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
  return <div className={'app '+(dark?'dark ':'')+(open?'open':'')}>
  {open&&<button className="veil" aria-label="Close menu" onClick={()=>O(false)}/>}
- <aside><strong><img src="/mark.svg"/>SuiteMind AI</strong>
+ <aside><strong><img src={import.meta.env.BASE_URL+"mark.svg"}/>SuiteMind AI</strong>
  <button className="new" disabled={busy} onClick={()=>switchTo()}><Plus/>New chat</button>
  <small>SAVED ON THIS DEVICE</small><nav>{saved.length===0&&'No saved chats yet.'}{saved.map(c=><div key={c.id}><button disabled={busy} onClick={()=>switchTo(c)}><span>{c.turns[0].q}</span></button><button title="Delete saved chat" onClick={()=>{if(id===c.id)K(false);save(saved.filter(x=>x!==c))}}><Trash2/></button></div>)}</nav>
  <label><input type="checkbox" checked={keep} onChange={e=>{K(e.target.checked);if(!e.target.checked)save(saved.filter(x=>x.id!==id))}}/> Save this chat locally</label>
@@ -60,8 +60,8 @@ function App(){
  <select aria-label="Answer language" value={lang} onChange={e=>L(e.target.value)}><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
  <button title="Switch theme" onClick={()=>D(!dark)}>{dark?<Sun/>:<Moon/>}</button></header>
  <div className="scroll" ref={panel}>{!turns.length?<div className="home">
- <img src="/mark.svg"/><h1>What would you like<br/>to <em>explore?</em></h1><p>Learn NetSuite, write SuiteScript or work through a problem.</p>
- <div className="grid">{prompts.map(([Icon,m,q])=><button key={m} onClick={()=>ask(q,m)}><strong><Icon/>{m}<ArrowUpRight/></strong>{q}</button>)}</div></div>:turns.map((t,i)=><article key={i}><h3>{t.q}</h3><strong><img src="/mark.svg"/>SuiteMind · {t.m}</strong>
+ <img src={import.meta.env.BASE_URL+"mark.svg"}/><h1>What would you like<br/>to <em>explore?</em></h1><p>Learn NetSuite, write SuiteScript or work through a problem.</p>
+ <div className="grid">{prompts.map(([Icon,m,q])=><button key={m} onClick={()=>ask(q,m)}><strong><Icon/>{m}<ArrowUpRight/></strong>{q}</button>)}</div></div>:turns.map((t,i)=><article key={i}><h3>{t.q}</h3><strong><img src={import.meta.env.BASE_URL+"mark.svg"}/>SuiteMind · {t.m}</strong>
  <Markdown skipHtml remarkPlugins={[gfm]} components={components}>{t.a}</Markdown>
  {t.error&&<p role="alert">{t.error}</p>}{!t.a&&!t.error&&<p role="status">Preparing your answer…</p>}
  {t.refs.map(r=><a key={r.url} href={r.url} target="_blank" rel="noreferrer">{r.kind} · {r.title} ↗</a>)}
