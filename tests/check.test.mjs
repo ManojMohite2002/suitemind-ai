@@ -24,3 +24,10 @@ test('unthrown errors',()=>assert.ok(review(sample('UserEventScript','return {be
 test('check request for bound parameters',()=>assert.ok(inspect('\x60\x60\x60js\n'+sample('Suitelet','return {onRequest(){}}')+'\n\x60\x60\x60','SuiteQL with bound id').some(x=>x.includes('bound'))))
 
 test('avoid mixing search and query results',()=>assert.ok(review(sample('Suitelet','return {onRequest(){const rows=q.runSuiteQL({});rows.each(fn)}}')).length))
+
+test('secondary snippets need no script header but must check environment correctly',()=>{
+ const prefix='\x60\x60\x60js\n'+sample('Suitelet','return {onRequest(){}}')+'\n\x60\x60\x60\n\x60\x60\x60js\n'
+ const suffix='\n\x60\x60\x60'
+ assert.deepEqual(inspect(prefix+'log.debug("test", 1)'+suffix),[])
+ assert.equal(inspect(prefix+'if(runtime.EnvType=="SANDBOX"){}'+suffix).length,1)
+})

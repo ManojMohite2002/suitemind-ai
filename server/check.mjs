@@ -5,11 +5,13 @@ const entries={
  Restlet:['get','post','put','delete'],
  MapReduceScript:['getInputData','map','reduce','summarize']
 }
-export function review(code){
+export function review(code,fragment=false){
  let tree
  try {tree=parse(code,{ecmaVersion:2022})}
  catch {return ['JavaScript syntax error']}
  const issues=[]
+ if(/runtime\.EnvType\s*[!=]=/.test(code))issues.push('Compare runtime.envType with runtime.EnvType.SANDBOX, not the enum itself')
+ if(fragment)return issues
  const type=code.match(/@NScriptType\s+(\w+)/)?.[1]
  if(!/@NApiVersion\s+2\.1\b/.test(code)||!type)issues.push('Check @NApiVersion 2.1 and @NScriptType')
  const def=tree.body.find(x=>x.expression?.callee?.name==='define')?.expression
@@ -44,7 +46,7 @@ export function review(code){
 export function inspect(answer,question=""){
  const blocks=[...answer.matchAll(/```(?:javascript|js|suitescript)?[ \t]*\r?\n([\s\S]*?)```/gi)]
  if(!blocks.length)return ['Missing complete fenced script']
- const issues=blocks.flatMap(m=>review(m[1]))
+ const issues=blocks.flatMap((m,i)=>review(m[1],i>0&&!/@NScriptType|define\s*\(/.test(m[1])))
  if(/bound|bind parameter/i.test(question)&&/suiteql/i.test(question)&&!blocks.some(m=>m[1].includes('?')&&/params/.test(m[1])))issues.push('Use a bound SuiteQL parameter with ? and params')
  return [...new Set(issues)]
 }
