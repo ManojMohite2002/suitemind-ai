@@ -20,16 +20,23 @@ export function relevant(question,previous,catalog,notes){
  return {official,lessons,notes:retrieveNotes(topic,notes,previous)}
 }
 // Never fetch visitor-supplied URLs. Only curated Oracle references can be read.
-export async function passage(source){
+export async function passage(source,report=()=>{}){
  try{
  if(!pages.some(([, ,id])=>source.url===docs+id+'.html'))return ''
- const r=await fetch(source.url,{redirect:'error',signal:AbortSignal.timeout(3200),cf:{cacheTtl:3600,cacheEverything:true}})
- if(!r.ok||!r.headers.get('content-type')?.includes('text/html'))return ''
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),5500)
+ let r
+ try{
+  r=await fetch(source.url,{redirect:'manual',headers:{Accept:'text/html'},signal:controller.signal})
+ }finally{clearTimeout(timer)}
+ if(!r.ok){report('HTTP '+r.status);return ''}
+ if(!r.headers.get('content-type')?.includes('text/html'))return ''
  let text=''
  const collect={text(t){if(text.length<1800)text+=t.text+(t.lastInTextNode?' ':'')}}
  const page=new HTMLRewriter().on('p',collect).on('li',collect).on('td',collect).transform(r)
  await page.arrayBuffer()
- if(text.length<100 || /access denied|request rejected|enable cookies/i.test(text))return ''
+ if(text.length<100){report('no excerpt');return ''}
+ if( /access denied|request rejected|enable cookies/i.test(text))return ''
  return text.trim().replace(/\s+/g,' ').slice(0,1400)
- }catch{return ''}
+ }catch(e){report(e.name==='AbortError'?'timeout':'unavailable');return ''}
 }

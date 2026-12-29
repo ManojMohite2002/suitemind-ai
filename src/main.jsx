@@ -63,7 +63,7 @@ function App(){
  <img src={import.meta.env.BASE_URL+"mark.svg"}/><h1>What would you like<br/>to <em>explore?</em></h1><p>Learn NetSuite, write SuiteScript or work through a problem.</p>
  <div className="grid">{prompts.map(([Icon,m,q])=><button key={m} onClick={()=>ask(q,m)}><strong><Icon/>{m}<ArrowUpRight/></strong>{q}</button>)}</div></div>:turns.map((t,i)=><article key={i}><h3>{t.q}</h3><strong><img src={import.meta.env.BASE_URL+"mark.svg"}/>SuiteMind · {t.m}</strong>
  <Markdown skipHtml remarkPlugins={[gfm]} components={components}>{t.a}</Markdown>
- {t.error&&<p role="alert">{t.error}</p>}{!t.a&&!t.error&&<p role="status">Preparing your answer…</p>}
+ {t.error&&<p role="alert">{t.error}</p>}{!t.a&&!t.error&&<p role="status">{t.m==='Developer'?'Preparing and checking your answer…':'Preparing your answer…'}</p>}
  {t.refs.map(r=><a key={r.url} href={r.url} target="_blank" rel="noreferrer">{r.kind} · {r.title} ↗</a>)}
  <div className="actions"><Clip value={t.a}/>{!busy&&i===turns.length-1&&<button onClick={()=>ask(t.q,mode,turns.slice(0,-1))}><RefreshCw/>Regenerate</button>}</div></article>)}</div>
  <footer><div className="box"><textarea aria-label="Question" maxLength={3000} placeholder="Ask anything about NetSuite…" value={input} onChange={e=>I(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();ask()}}}/>

@@ -22,3 +22,9 @@ Reviewed summaries in server/guide.mjs provide topic-specific guidance when Orac
 ## Repeating the quality audit
 
 Run `node tests/audit.mjs` from the project root for a live, paced 50-question run against the public Worker. This uses Cloudflare AI allowance. It stops on the first service failure and writes synthetic prompts, responses, references and timings to the ignored .audit folder. The ordinary test suite never makes these requests. Review the answers manually for accuracy, completeness, unsupported claims and actionable examples. Run generated code only after review in a sandbox.
+
+## Phase 1.2 checks
+
+Use `node tests/audit.mjs --phase12` for the second set of 50 questions. Both live suites consume the shared Workers AI quota. Offline tests use no quota.
+
+For recognized full-script requests in English, Developer mode waits for the full answer. Acorn parses fenced JavaScript without executing it. Heuristics check selected entry points, dependencies, and API patterns. The Worker can request one correction, using additional inference time and quota. A warning means the second result still needs attention. Even a clean check cannot establish NetSuite compatibility. Verify behavior in a sandbox. Other requests continue to stream.

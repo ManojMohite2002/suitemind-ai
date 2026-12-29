@@ -1,7 +1,7 @@
 // Opt-in live test. Uses Workers AI allowance. Output stays local.
 import fs from 'node:fs'
 import { streamText } from '../src/stream.mjs'
-const cases=JSON.parse(fs.readFileSync(new URL('./questions.json', import.meta.url),'utf8'))
+const cases=JSON.parse(fs.readFileSync(new URL(process.argv.includes('--phase12')?'./phase12.json':'./questions.json', import.meta.url),'utf8'))
 const origin='https://suitemind-ai.maheshmohite6520.workers.dev'
 const dir='.audit/'+Date.now()
 fs.mkdirSync(dir,{recursive:true})

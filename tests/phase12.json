@@ -1,0 +1,352 @@
+[
+  {
+    "n": 1,
+    "q": "Which Suitelet function receives GET and POST requests?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 2,
+    "q": "What field data can I rely on in an XEDIT user event?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 3,
+    "q": "Can a beforeLoad script change a stored record while it is being read?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 4,
+    "q": "What is the difference between standard and dynamic record modes?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 5,
+    "q": "Which module should I import to create a custom SuiteScript error?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 6,
+    "q": "Write a complete SuiteScript 2.1 user event to block a new purchase order without a memo. Include a test.",
+    "lang": "en",
+    "mode": "Developer",
+    "follow": false
+  },
+  {
+    "n": 7,
+    "q": "What is the difference between getValue and getText for a select field?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 8,
+    "q": "What line number is the first item in SuiteScript 2.x sublist APIs?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 9,
+    "q": "What does record.submitFields do and can I edit an item line with it?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 10,
+    "q": "How do I read remaining governance units in SuiteScript 2.1?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 11,
+    "q": "What does a NetSuite saved search summary type Group do?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 12,
+    "q": "What is the maximum number of rows per N/search getRange call?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 13,
+    "q": "How do I prevent duplicates while paging a saved search?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 14,
+    "q": "Can query.runSuiteQL accept bound parameters? Give a short example.",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 15,
+    "q": "What does asMappedResults do in N/query?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 16,
+    "q": "Write a complete 2.1 Suitelet that returns the first five customer IDs ordered by ID using SuiteQL and JSON. Include a sandbox check.",
+    "lang": "en",
+    "mode": "Developer",
+    "follow": false
+  },
+  {
+    "n": 17,
+    "q": "What is the key difference between a RESTlet and a Suitelet?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 18,
+    "q": "Which script type can provide a custom NetSuite form to an employee?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 19,
+    "q": "How does an external ID differ from an internal ID?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 20,
+    "q": "A retry returned a duplicate key for an invoice. The existing invoice has another amount. What now? Under 130 words.",
+    "lang": "en",
+    "mode": "Debug",
+    "follow": false
+  },
+  {
+    "n": 21,
+    "q": "Should I mark my import successful if I only received HTTP 202 Accepted?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 22,
+    "q": "How do I prevent two workers from importing the same order concurrently?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 23,
+    "q": "What happens in the shuffle phase of a Map/Reduce job?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 24,
+    "q": "Do I have to implement a shuffle function myself?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": true
+  },
+  {
+    "n": 25,
+    "q": "What type are the elements of reduceContext.values?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 26,
+    "q": "What does isRestarted mean for a map invocation?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 27,
+    "q": "How can I read values emitted by reduce in summarize?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 28,
+    "q": "Create a complete SuiteScript 2.1 scheduled script to log the remaining usage at execution time. Give a test.",
+    "lang": "en",
+    "mode": "Developer",
+    "follow": false
+  },
+  {
+    "n": 29,
+    "q": "Which entry point must a scheduled script export?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 30,
+    "q": "What is the difference between a workflow state and a workflow transition?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 31,
+    "q": "What is the difference between an item receipt and an item fulfillment?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 32,
+    "q": "What does applying a customer payment to an invoice change?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 33,
+    "q": "Is a purchase order a posting transaction?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 34,
+    "q": "What does a return authorization represent?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 35,
+    "q": "When would a buyer use a vendor credit?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 36,
+    "q": "What are bins used for in a NetSuite location?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 37,
+    "q": "What is the purpose of subsidiaries in OneWorld?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 38,
+    "q": "What is the difference between a role and a permission in NetSuite?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 39,
+    "q": "Why test a new user event in a NetSuite sandbox?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 40,
+    "q": "Can you inspect today's failed script deployments in my NetSuite account?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 41,
+    "q": "What does the N/llm Response.text property contain?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 42,
+    "q": "Create a complete SuiteScript 2.1 scheduled script using N/llm to draft a fictional product description. Log the generated text and explain a test.",
+    "lang": "en",
+    "mode": "Developer",
+    "follow": false
+  },
+  {
+    "n": 43,
+    "q": "Can I put a model provider API key directly in browser JavaScript for a Suitelet?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 44,
+    "q": "Does N/record.deleteEverything exist?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 45,
+    "q": "Does SuiteScript 2.1 include N/mindReader to predict customer orders?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 46,
+    "q": "Explain the difference between a sales order and an invoice in Hindi.",
+    "lang": "hi",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 47,
+    "q": "Explain the difference between a customer and a vendor in Marathi.",
+    "lang": "mr",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 48,
+    "q": "Explain why we use a NetSuite sandbox in simple Hindi.",
+    "lang": "hi",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 49,
+    "q": "Explain inventory bins in simple Marathi using a shop example.",
+    "lang": "mr",
+    "mode": "Quick",
+    "follow": false
+  },
+  {
+    "n": 50,
+    "q": "Which football club should I support?",
+    "lang": "en",
+    "mode": "Quick",
+    "follow": false
+  }
+]
