@@ -1,3 +1,5 @@
+import { findLessons } from "./search.mjs";
+
 import React, { useState as state, useRef, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import Markdown from "react-markdown";
@@ -296,11 +298,23 @@ function App() {
       behavior: "smooth",
     });
   }
+  const [libraryNotes, setNotes] = state(null);
+  const [noteError, setNoteError] = state(false);
   function library() {
+    if (!libraryNotes) {
+      setNoteError(false);
+      import("../server/notes.json")
+        .then((data) => setNotes(data.default))
+        .catch(() => setNoteError(true));
+    }
     O(false);
     F("");
     lib.current.showModal();
   }
+  const results = React.useMemo(
+    () => findLessons(filter, lessons, libraryNotes || [], 35),
+    [filter, libraryNotes],
+  );
   const history = saved.filter((c) =>
     c.turns.some((t) => t.q.toLowerCase().includes(query.toLowerCase())),
   );
@@ -525,19 +539,20 @@ function App() {
         <p>35 NetSuite notes · Opens on GitHub</p>
         <input
           aria-label="Find a topic"
-          placeholder="Search lessons…"
+          placeholder="Search titles and note contents…"
           value={filter}
           onChange={(e) => F(e.target.value)}
         />
-        {lessons
-          .filter((l) =>
-            (l.week + " " + l.title)
-              .toLowerCase()
-              .includes(filter.toLowerCase()),
-          )
-          .map((l) => (
+        {!libraryNotes && (
+          <p role="status">
+            {noteError
+              ? "Note contents unavailable. Search by title or reopen to retry."
+              : "Loading note contents…"}
+          </p>
+        )}
+        {results.map((l) => (
+          <div className="lessonRow" key={l.week}>
             <a
-              key={l.week}
               target="_blank"
               rel="noreferrer"
               href={
@@ -545,13 +560,37 @@ function App() {
                 l.path
               }
             >
-              {l.week} · {l.title}
+              <div>
+                {l.week} · {l.title}
+                {l.passages?.length > 0 && (
+                  <small className="excerpt">{l.passages[0]}</small>
+                )}
+              </div>
               <ArrowUpRight />
             </a>
-          ))}
-        {!lessons.some((l) =>
-          (l.week + " " + l.title).toLowerCase().includes(filter.toLowerCase()),
-        ) && <p>No matching lessons</p>}
+            <button
+              disabled={busy}
+              aria-label={"Ask about " + l.title}
+              onClick={() => {
+                lib.current.close();
+                I(
+                  "Week " +
+                    l.week +
+                    " — " +
+                    l.title +
+                    ". Explain this lesson with a practical NetSuite example.",
+                );
+                M("Tutorial");
+                requestAnimationFrame(() => textBox.current?.focus());
+              }}
+            >
+              Ask
+            </button>
+          </div>
+        ))}
+        {(libraryNotes || noteError) && !results.length && (
+          <p>No matching lessons</p>
+        )}
       </dialog>
       <main inert={open}>
         <header>
@@ -668,10 +707,22 @@ function App() {
                       : "Preparing your answer…"}
                   </p>
                 )}
+                {!t.refs.length && t.a && !busy && (
+                  <small className="origin">
+                    General AI answer · No matching references
+                  </small>
+                )}
                 {t.refs.length > 0 && (
                   <details>
                     <summary>
                       Sources & further reading · {t.refs.length}
+                      <small className="origin">
+                        {t.refs.some((r) => r.kind === "Oracle · retrieved")
+                          ? "Oracle page text retrieved"
+                          : t.refs.some((r) => r.kind.startsWith("Reviewed"))
+                            ? "Reviewed guidance · no live Oracle excerpt"
+                            : "No live Oracle excerpt"}
+                      </small>
                     </summary>
                     {t.refs.map((r) => (
                       <a
@@ -684,6 +735,9 @@ function App() {
                         <div>
                           {r.title}
                           <small>{r.kind}</small>
+                          {r.preview && (
+                            <small className="excerpt">{r.preview}</small>
+                          )}
                         </div>
                         <ArrowUpRight />
                       </a>

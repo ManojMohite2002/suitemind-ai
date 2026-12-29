@@ -28,3 +28,11 @@ Run `node tests/audit.mjs` from the project root for a live, paced 50-question r
 Use `node tests/audit.mjs --phase12` for the second set of 50 questions. Both live suites consume the shared Workers AI quota. Offline tests use no quota.
 
 For recognized full-script requests in English, Developer mode waits for the full answer. Acorn parses fenced JavaScript without executing it. Heuristics check selected entry points, dependencies, and API patterns. The Worker can request one correction, using additional inference time and quota. A warning means the second result still needs attention. Even a clean check cannot establish NetSuite compatibility. Verify behavior in a sandbox. Other requests continue to stream.
+
+## Knowledge retrieval
+
+Search the learning library by lesson number, title, abbreviation or words in the bundled notes. Choose **Ask** to draft a Tutorial prompt and edit it before sending. The library loads the 35 public lesson snapshots on demand. New GitHub changes require refreshing the snapshot and redeploying.
+
+The Worker ranks passages using word frequency, document frequency, passage length and title matches. A small English, Hindi and Marathi synonym list expands common terms. Follow-ups can reuse subjects from up to three prior questions. The Worker attempts at most two matching Oracle HTML pages per request from 38 approved URLs. It never follows user-provided URLs. Relevant paragraphs are selected from the first 48,000 extracted characters.
+
+The response distinguishes live Oracle text, manually reviewed guidance, links for further reading, and study notes. The library and sources panel show matching study-note excerpts. These references show what context was available to the model, not proof of every claim. Always verify scripts in a sandbox.

@@ -1,5 +1,5 @@
 // Reviewed summaries, independent of live HTML availability. Recheck when NetSuite changes.
-const topics = [
+export const topics = [
  [/summarize|summarycontext/i,'Reduce output iterator','section_4472729410','In summarize(summaryContext), call summaryContext.output.iterator().each((key,value)=>{ /* process */ return true; }). There is no values array on summaryContext.'],
  [/standard.*dynamic|dynamic.*standard|record modes?/i,'Record modes','section_1524156901','Standard defers field sourcing, calculation and validation until save. Dynamic mode performs them in real time, making field order important. Neither creates new record types.'],
  [/submitfields/i,'Body field updates','section_4267283788','record.submitFields updates eligible body fields ONLY. It cannot edit sublist item lines or subrecords. Load the record, edit the line with setSublistValue in standard mode and save.'],
