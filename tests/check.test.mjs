@@ -22,3 +22,5 @@ test('usage belongs to runtime script',()=>assert.ok(review(sample('ScheduledScr
 
 test('unthrown errors',()=>assert.ok(review(sample('UserEventScript','return {beforeSubmit(){error.create({})}}')).some(x=>x.includes('Throw'))))
 test('check request for bound parameters',()=>assert.ok(inspect('\x60\x60\x60js\n'+sample('Suitelet','return {onRequest(){}}')+'\n\x60\x60\x60','SuiteQL with bound id').some(x=>x.includes('bound'))))
+
+test('avoid mixing search and query results',()=>assert.ok(review(sample('Suitelet','return {onRequest(){const rows=q.runSuiteQL({});rows.each(fn)}}')).length))

@@ -38,6 +38,7 @@ export function review(code){
  if(/(?:scriptContext|context|ctx)[.]getRemainingUsage/i.test(code))issues.push('Read usage via N/runtime runtime.getCurrentScript().getRemainingUsage()')
  if(/(?:^|[;{}\n])\s*error\.create\s*\(/m.test(code))issues.push('Throw the result with throw error.create(...). Creating the error alone does not block saving')
  if(/(?:SELECT|WHERE)[^;]*\$\{/i.test(code))issues.push('Use a ? SQL placeholder and params array instead of interpolation')
+ if(/runSuiteQL\s*\(/.test(code)&&/\w+\.each\s*\(/.test(code)&&!code.includes('N/search'))issues.push('Use query.runSuiteQL({...}).asMappedResults() and array.map(row=>row.id). ResultSet.each is for N/search')
  return issues
 }
 export function inspect(answer,question=""){
