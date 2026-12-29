@@ -80,7 +80,10 @@ function Clip({ value }) {
     </button>
   );
 }
+const Playground = React.lazy(() => import("./Playground.jsx"));
+const EditContext = React.createContext(null);
 function Block({ children }) {
+  const sendToEditor = React.useContext(EditContext);
   const value = String(children?.props?.children ?? ""),
     lang = children?.props?.className
       ?.slice(9)
@@ -93,6 +96,12 @@ function Block({ children }) {
         <button aria-pressed={wrap} onClick={() => toggle(!wrap)}>
           {wrap ? "Unwrap" : "Wrap"}
         </button>
+        {sendToEditor && /^(javascript|js|suitescript)$/i.test(lang || "") && (
+          <button onClick={() => sendToEditor(value)}>
+            <Code2 />
+            Edit
+          </button>
+        )}
         <Clip value={value} />
       </div>
       <pre className={wrap ? "wrap" : ""}>
@@ -115,6 +124,32 @@ const components = {
   a: ({ children }) => children,
 };
 function App() {
+  const isStudio = () => location.hash === "#/playground";
+  const [play, show] = state(isStudio),
+    [mounted, mount] = state(isStudio),
+    [incoming, loadCode] = state(null);
+  function studio(text) {
+    O(false);
+    mount(true);
+    show(true);
+    if (text) loadCode({ text });
+    location.hash = "/playground";
+  }
+  function toChat() {
+    if (isStudio()) location.hash = "/";
+    show(false);
+    O(false);
+  }
+  useEffect(() => {
+    const sync = () => {
+      const selected = isStudio();
+      if (selected) mount(true);
+      show(selected);
+      O(false);
+    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
   const [turns, set] = state([]),
     [mode, M] = state("Detailed"),
     [lang, L] = state("en"),
@@ -151,6 +186,7 @@ function App() {
     }
   }
   function switchTo(c) {
+    toChat();
     if (busy) return;
     follow.current = true;
     showJump(false);
@@ -252,7 +288,7 @@ function App() {
     [jump, showJump] = state(false);
   const follow = useRef(true);
   useEffect(() => {
-    if (!turns.length || !follow.current) return;
+    if (play || !turns.length || !follow.current) return;
     const area = panel.current;
     if (
       turns.at(-1).m === "Developer" &&
@@ -279,7 +315,7 @@ function App() {
     window.addEventListener("resize", resize);
     const key = (e) => {
       if (e.key === "Escape") O(false);
-      if ((e.metaKey || e.ctrlKey) && e.key === "k") {
+      if (!isStudio() && (e.metaKey || e.ctrlKey) && e.key === "k") {
         e.preventDefault();
         O(false);
         textBox.current?.focus();
@@ -455,6 +491,10 @@ function App() {
           <Plus />
           New chat
         </button>
+        <button className={play ? "playLink" : ""} onClick={() => studio()}>
+          <Code2 />
+          Code playground
+        </button>
         <button onClick={library}>
           <Library />
           Learning library <em>{lessons.length}</em>
@@ -573,6 +613,7 @@ function App() {
               aria-label={"Ask about " + l.title}
               onClick={() => {
                 lib.current.close();
+                toChat();
                 I(
                   "Week " +
                     l.week +
@@ -604,8 +645,19 @@ function App() {
           >
             <PanelLeft />
           </button>
-          <b>{turns.length ? "Conversation" : "NetSuite workspace"}</b>
-          {turns.length > 0 && (
+          <b>
+            {play
+              ? "SuiteMind AI"
+              : turns.length
+                ? "Conversation"
+                : "NetSuite workspace"}
+          </b>
+          {!play && (
+            <button title="Open playground" onClick={() => studio()}>
+              <Code2 />
+            </button>
+          )}
+          {!play && turns.length > 0 && (
             <>
               <button
                 title="New chat"
@@ -639,144 +691,161 @@ function App() {
             {dark ? <Sun /> : <Moon />}
           </button>
         </header>
-        <div
-          className="scroll"
-          ref={panel}
-          onScroll={(e) => {
-            const el = e.currentTarget;
-            follow.current =
-              el.scrollHeight - el.scrollTop - el.clientHeight < 90;
-            showJump(!follow.current);
-          }}
-        >
-          {!turns.length ? (
-            <div className="home">
-              <div className="hero">
-                <div className="intro">
-                  <small>
-                    <Sparkles />
-                    NetSuite assistant
-                  </small>
-                  <h1>
-                    What would you
-                    <br />
-                    like to <em>explore?</em>
-                  </h1>
-                </div>
-              </div>
-              {composer}
-              <div className="ideas">
-                <h2>Try a prompt</h2>
-                <button onClick={() => rotate(1 - page)}>
-                  <RefreshCw />
-                  Shuffle
-                </button>
-              </div>
-              <div className="grid">
-                {sample.map(([Icon, m, q]) => (
-                  <button key={m} onClick={() => ask(q, m)}>
-                    <div>
-                      <Icon />
-                      <ArrowUpRight />
-                    </div>
-                    <strong>{m}</strong>
-                    {q}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            turns.map((t, i) => (
-              <article key={i}>
-                <h3>{t.q}</h3>
-                <strong className="author">
-                  {mark}SuiteMind <em>{t.m}</em>
-                </strong>
-                <Markdown
-                  skipHtml
-                  remarkPlugins={[gfm]}
-                  components={components}
-                >
-                  {t.a}
-                </Markdown>
-                {t.error && <p role="alert">{t.error}</p>}
-                {!t.a && !t.error && (
-                  <p role="status">
-                    {t.m === "Developer"
-                      ? "Preparing and checking your answer…"
-                      : "Preparing your answer…"}
-                  </p>
-                )}
-                {!t.refs.length && t.a && !busy && (
-                  <small className="origin">
-                    General AI answer · No matching references
-                  </small>
-                )}
-                {t.refs.length > 0 && (
-                  <details>
-                    <summary>
-                      Sources & further reading · {t.refs.length}
-                      <small className="origin">
-                        {t.refs.some((r) => r.kind === "Oracle · retrieved")
-                          ? "Oracle page text retrieved"
-                          : t.refs.some((r) => r.kind.startsWith("Reviewed"))
-                            ? "Reviewed guidance · no live Oracle excerpt"
-                            : "No live Oracle excerpt"}
-                      </small>
-                    </summary>
-                    {t.refs.map((r) => (
-                      <a
-                        key={r.url}
-                        href={r.url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <BookOpen />
-                        <div>
-                          {r.title}
-                          <small>{r.kind}</small>
-                          {r.preview && (
-                            <small className="excerpt">{r.preview}</small>
-                          )}
-                        </div>
-                        <ArrowUpRight />
-                      </a>
-                    ))}
-                  </details>
-                )}
-                <div className="actions">
-                  {t.a && <Clip value={t.a} />}
-                  <button
-                    onClick={() => {
-                      I(t.q);
-                      M(t.m);
-                      textBox.current.focus();
-                    }}
-                  >
-                    <Pencil />
-                    Edit question
-                  </button>
-                  {!busy && i === turns.length - 1 && (
-                    <button onClick={() => ask(t.q, mode, turns.slice(0, -1))}>
-                      <RefreshCw />
-                      Regenerate
-                    </button>
-                  )}
-                </div>
-              </article>
-            ))
-          )}
-        </div>
-        {turns.length > 0 && (
-          <>
-            {jump && (
-              <button className="jump" title="Latest answer" onClick={bottom}>
-                <ArrowDown />
-              </button>
-            )}
-            {composer}
-          </>
+        {mounted && (
+          <React.Suspense fallback={<p>Loading editor…</p>}>
+            <Playground
+              lang={lang}
+              back={toChat}
+              incoming={incoming}
+              components={components}
+              Clip={Clip}
+              visible={play}
+            />
+          </React.Suspense>
         )}
+        <EditContext.Provider value={studio}>
+          <div
+            style={play ? { display: "none" } : undefined}
+            className="scroll"
+            ref={panel}
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              follow.current =
+                el.scrollHeight - el.scrollTop - el.clientHeight < 90;
+              showJump(!follow.current);
+            }}
+          >
+            {!turns.length ? (
+              <div className="home">
+                <div className="hero">
+                  <div className="intro">
+                    <small>
+                      <Sparkles />
+                      NetSuite assistant
+                    </small>
+                    <h1>
+                      What would you
+                      <br />
+                      like to <em>explore?</em>
+                    </h1>
+                  </div>
+                </div>
+                {composer}
+                <div className="ideas">
+                  <h2>Try a prompt</h2>
+                  <button onClick={() => rotate(1 - page)}>
+                    <RefreshCw />
+                    Shuffle
+                  </button>
+                </div>
+                <div className="grid">
+                  {sample.map(([Icon, m, q]) => (
+                    <button key={m} onClick={() => ask(q, m)}>
+                      <div>
+                        <Icon />
+                        <ArrowUpRight />
+                      </div>
+                      <strong>{m}</strong>
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              turns.map((t, i) => (
+                <article key={i}>
+                  <h3>{t.q}</h3>
+                  <strong className="author">
+                    {mark}SuiteMind <em>{t.m}</em>
+                  </strong>
+                  <Markdown
+                    skipHtml
+                    remarkPlugins={[gfm]}
+                    components={components}
+                  >
+                    {t.a}
+                  </Markdown>
+                  {t.error && <p role="alert">{t.error}</p>}
+                  {!t.a && !t.error && (
+                    <p role="status">
+                      {t.m === "Developer"
+                        ? "Preparing and checking your answer…"
+                        : "Preparing your answer…"}
+                    </p>
+                  )}
+                  {!t.refs.length && t.a && !busy && (
+                    <small className="origin">
+                      General AI answer · No matching references
+                    </small>
+                  )}
+                  {t.refs.length > 0 && (
+                    <details>
+                      <summary>
+                        Sources & further reading · {t.refs.length}
+                        <small className="origin">
+                          {t.refs.some((r) => r.kind === "Oracle · retrieved")
+                            ? "Oracle page text retrieved"
+                            : t.refs.some((r) => r.kind.startsWith("Reviewed"))
+                              ? "Reviewed guidance · no live Oracle excerpt"
+                              : "No live Oracle excerpt"}
+                        </small>
+                      </summary>
+                      {t.refs.map((r) => (
+                        <a
+                          key={r.url}
+                          href={r.url}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <BookOpen />
+                          <div>
+                            {r.title}
+                            <small>{r.kind}</small>
+                            {r.preview && (
+                              <small className="excerpt">{r.preview}</small>
+                            )}
+                          </div>
+                          <ArrowUpRight />
+                        </a>
+                      ))}
+                    </details>
+                  )}
+                  <div className="actions">
+                    {t.a && <Clip value={t.a} />}
+                    <button
+                      onClick={() => {
+                        I(t.q);
+                        M(t.m);
+                        textBox.current.focus();
+                      }}
+                    >
+                      <Pencil />
+                      Edit question
+                    </button>
+                    {!busy && i === turns.length - 1 && (
+                      <button
+                        onClick={() => ask(t.q, mode, turns.slice(0, -1))}
+                      >
+                        <RefreshCw />
+                        Regenerate
+                      </button>
+                    )}
+                  </div>
+                </article>
+              ))
+            )}
+          </div>
+          {!play && turns.length > 0 && (
+            <>
+              {jump && (
+                <button className="jump" title="Latest answer" onClick={bottom}>
+                  <ArrowDown />
+                </button>
+              )}
+              {composer}
+            </>
+          )}
+        </EditContext.Provider>
       </main>
     </div>
   );

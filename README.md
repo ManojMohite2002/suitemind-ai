@@ -36,3 +36,11 @@ Search the learning library by lesson number, title, abbreviation or words in th
 The Worker ranks passages using word frequency, document frequency, passage length and title matches. A small English, Hindi and Marathi synonym list expands common terms. Follow-ups can reuse subjects from up to three prior questions. The Worker attempts at most two matching Oracle HTML pages per request from 38 approved URLs. It never follows user-provided URLs. Relevant paragraphs are selected from the first 48,000 extracted characters.
 
 The response distinguishes live Oracle text, manually reviewed guidance, links for further reading, and study notes. The library and sources panel show matching study-note excerpts. These references show what context was available to the model, not proof of every claim. Always verify scripts in a sandbox.
+
+## SuiteScript Playground
+
+[Open the editor](https://manojmohite2002.github.io/suitemind-ai/#/playground) or use **Edit** on a JavaScript answer in chat. Start from a template, paste a script, or open a local .js or .txt file up to 64 KiB. The editor loads on demand. Drafts live in memory while you switch between chat and the playground. Download a .js file before reloading or closing the tab.
+
+Checks run in the browser as you type. Use Validate or Ctrl/Cmd + Enter to check immediately. Click a line-specific issue to jump to its location. The editor does not execute or deploy scripts. Syntax and heuristic checks cannot guarantee that a script will work in your account.
+
+Explain and Debug send the current selection (or the full script if nothing is selected) and optional context to Cloudflare. The 3,000-character request limit includes the analysis instruction. Remove credentials, client data and confidential code before submitting. No AI output is applied automatically.
