@@ -36,19 +36,23 @@ export function review(code){
  if(type==='UserEventScript'&&/\b\w+\.(?:response|ResponseType)\b/.test(code))issues.push('No response object in user events. Reject invalid input by throwing an N/error error')
  if(/\bgetRemainingUsageUnits\s*\(/.test(code))issues.push('Use runtime.getCurrentScript().getRemainingUsage()')
  if(/(?:scriptContext|context|ctx)[.]getRemainingUsage/i.test(code))issues.push('Read usage via N/runtime runtime.getCurrentScript().getRemainingUsage()')
+ if(/(?:^|[;{}\n])\s*error\.create\s*\(/m.test(code))issues.push('Throw the result with throw error.create(...). Creating the error alone does not block saving')
+ if(/(?:SELECT|WHERE)[^;]*\$\{/i.test(code))issues.push('Use a ? SQL placeholder and params array instead of interpolation')
  return issues
 }
-export function inspect(answer){
+export function inspect(answer,question=""){
  const blocks=[...answer.matchAll(/```(?:javascript|js|suitescript)?[ \t]*\r?\n([\s\S]*?)```/gi)]
  if(!blocks.length)return ['Missing complete fenced script']
- return [...new Set(blocks.flatMap(m=>review(m[1])))]
+ const issues=blocks.flatMap(m=>review(m[1]))
+ if(/bound|bind parameter/i.test(question)&&/suiteql/i.test(question)&&!blocks.some(m=>m[1].includes('?')&&/params/.test(m[1])))issues.push('Use a bound SuiteQL parameter with ? and params')
+ return [...new Set(issues)]
 }
 export async function developerAnswer(generate,messages){
  let result=await generate(messages)
- let issues=inspect(result)
+ let issues=inspect(result,messages.at(-1)?.content)
  if(issues.length){
   result=await generate([...messages,{role:'assistant',content:result},{role:'user',content:'Correct this script and return the entire answer again. Static checks: '+issues.join('; ')}])
-  issues=inspect(result)
+  issues=inspect(result,messages.at(-1)?.content)
  }
  const note=issues.length?'**Static check warning** — '+issues.join('; ')+'. Do not deploy this example.':'**Static review only** — Test in a NetSuite sandbox before use.'
  return note+'\n\n'+result

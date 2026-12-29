@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {review,developerAnswer} from '../server/check.mjs'
+import {review,developerAnswer,inspect} from '../server/check.mjs'
 const sample=(type,body)=>'/** @NApiVersion 2.1\n * @NScriptType '+type+'\n */\ndefine([],function(){'+body+'});'
 test('wrong Suitelet entry',()=>assert.ok(review(sample('Suitelet','return {doGet(){}}')).length))
 test('missing dependency',()=>assert.ok(review(sample('UserEventScript','return {beforeSubmit(){throw error.create({})}}')).length))
@@ -19,3 +19,6 @@ test('API compatibility 2',()=>assert.ok(review(sample('Suitelet','const q="SELE
 test('API compatibility 3',()=>assert.ok(review(sample('Suitelet','const ctx=nlapiGetContext();return {beforeSubmit(){},execute(){},onRequest(){}}')).length))
 
 test('usage belongs to runtime script',()=>assert.ok(review(sample('ScheduledScript','return {execute(ctx){ctx.getRemainingUsage()}}')).length))
+
+test('unthrown errors',()=>assert.ok(review(sample('UserEventScript','return {beforeSubmit(){error.create({})}}')).some(x=>x.includes('Throw'))))
+test('check request for bound parameters',()=>assert.ok(inspect('\x60\x60\x60js\n'+sample('Suitelet','return {onRequest(){}}')+'\n\x60\x60\x60','SuiteQL with bound id').some(x=>x.includes('bound'))))
