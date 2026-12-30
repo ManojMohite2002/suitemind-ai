@@ -6,7 +6,7 @@ Independent NetSuite tutor with six response modes, English, Hindi and Marathi, 
 
 ## Development
 
-Run npm ci once, then npm run dev. Open the local URL printed by Vite. The interface runs locally and sends chat requests through Vite to the deployed Cloudflare Worker. Internet access is required for AI replies. Stop with Ctrl+C. For Worker development use Node 22.19+ and run npm run build followed by npx wrangler dev. Workers AI requires a connected Cloudflare account and consumes its allowance. Run npm run deploy to publish.
+Run npm ci once, then npm run dev. Open http://127.0.0.1:5174/ for development. The production preview runs at http://127.0.0.1:4174/. Both commands stop if their assigned port is busy. The interface runs locally and sends chat requests through Vite to the deployed Cloudflare Worker. Internet access is required for AI replies. Stop with Ctrl+C. For Worker development use Node 22.19+ and run npm run build followed by npx wrangler dev. Workers AI requires a connected Cloudflare account and consumes its allowance. Run npm run deploy to publish.
 
 ## How answers work
 

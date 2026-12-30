@@ -13,7 +13,10 @@ export default defineConfig({
       }
     }
   },
+  preview: { port: 4174, strictPort: true },
   server: {
+    port: 5174,
+    strictPort: true,
     host: '127.0.0.1',
     cors: false,
     proxy: {
