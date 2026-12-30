@@ -279,6 +279,7 @@ function App() {
         }[r.status];
         throw Error();
       }
+      t.sourceMode = r.headers.get("X-Answer-Mode");
       t.refs = JSON.parse(
         decodeURIComponent(r.headers.get("X-Reading") || "[]"),
       );
@@ -852,7 +853,12 @@ function App() {
                 <article key={i}>
                   <h3>{t.q}</h3>
                   <strong className="author">
-                    {mark}SuiteMind <em>{t.m}</em>
+                    {mark}SuiteMind <em>{t.m}</em>{" "}
+                    {t.sourceMode === "unit-table"
+                      ? " · Oracle usage table"
+                      : t.sourceMode === "expression"
+                        ? " · Checked expression"
+                        : ""}
                   </strong>
                   <Markdown
                     skipHtml
@@ -869,12 +875,16 @@ function App() {
                         : "Preparing your answer…"}
                     </p>
                   )}
-                  {!busy && !t.error && t.a && !t.refs.length && (
-                    <small className="origin">
-                      General guidance · no matching reference found. Verify
-                      account-specific details in Oracle Help.
-                    </small>
-                  )}
+                  {!busy &&
+                    !t.error &&
+                    !t.sourceMode &&
+                    t.a &&
+                    !t.refs.length && (
+                      <small className="origin">
+                        General guidance · no matching reference found. Verify
+                        account-specific details in Oracle Help.
+                      </small>
+                    )}
                   {t.refs.length > 0 && (
                     <details>
                       <summary>

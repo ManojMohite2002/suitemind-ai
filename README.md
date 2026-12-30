@@ -60,3 +60,9 @@ Run npm test locally, then npm run build. After publishing the Worker use npm ru
 Reviewed notes in server/knowledge.mjs supplement live Oracle text and are linked separately. Recheck the notes against the linked pages when releases change. Some English Detailed, Debug and Tutorial explanations use one bounded revision for missing concepts. This can increase latency. Full script requests can also trigger static checks. Always validate examples in a sandbox.
 
 For 429 wait a minute. For 503 check the AI binding and quota. If responses are incomplete, check the provider finish reason and stream termination. Never log real prompts, keys or chat history when reproducing problems.
+
+## Reference mode and quality checks
+
+The Worker ranks curated Oracle help notes by exact API name, aliases and document frequency, then fetches up to two allowlisted pages and relevant lesson passages. Inspect the linked documentation before relying on a result. Some usage-unit questions and one-expression requests are resolved directly. Code is parsed, never executed against an account.
+
+When model access fails the answer is marked as reference material, or explicitly unavailable. A quota signal pauses repeat model calls for 60 seconds per Worker isolate. Some Hindi and Marathi topics have localized notes. Other fallback material can be in English. Responses expose X-Answer-Mode, X-AI-Status and X-SuiteMind-Revision without provider error details. The live smoke test requires generated answers and will flag fallback mode. Run npm test for offline regression checks.

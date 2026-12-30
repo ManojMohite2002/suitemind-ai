@@ -1,3 +1,11 @@
+import { fragment } from "./library.mjs";
+import {
+  checked,
+  languageRule,
+  translation,
+  direct,
+  emergency,
+} from "./answer.mjs";
 import { developerAnswer } from "./check.mjs";
 import { advice } from "./knowledge.mjs";
 import { coverage, verifiedAnswer, deadline } from "./quality.mjs";
@@ -27,10 +35,11 @@ export const privateData = (s) =>
     s,
   );
 export function service(catalog, notes, read = passage) {
+  let quotaBackoffUntil = 0;
   return async (request, env) => {
     const headers = {
       "Cache-Control": "no-store",
-      "X-SuiteMind-Revision": "quality-3",
+      "X-SuiteMind-Revision": "quality-4",
       "X-Content-Type-Options": "nosniff",
     };
     const fail = (status) =>
@@ -98,6 +107,7 @@ export function service(catalog, notes, read = passage) {
           { role: "assistant", content: t.a },
         );
     }
+    let backup;
     try {
       if (
         !(
@@ -107,26 +117,42 @@ export function service(catalog, notes, read = passage) {
         ).success
       )
         return fail(429);
+      const translated = translation(q, lang);
       const ref = relevant(
-        q,
+        translated ? translated[1] + " " + q : q,
         turns.filter((t) => t.role === "user").map((t) => t.content),
         catalog,
         notes,
       );
       const guide = ref.guide;
       const reasons = [];
-      const excerpts = await Promise.all(
-        ref.official.map((source, i) =>
-          Promise.resolve()
-            .then(() =>
-              read(source, (reason) => (reasons[i] = reason), ref.topic),
-            )
-            .catch(() => {
-              reasons[i] = "unavailable";
-              return "";
-            }),
-        ),
+      const paused = Date.now() < quotaBackoffUntil;
+      const early = direct(
+        q,
+        lang,
+        mode,
+        headers,
+        guide.map(({ title, url }) => ({
+          title,
+          url,
+          kind: "Reviewed notes · Oracle reference",
+        })),
       );
+      if (early) return early;
+      const excerpts = paused
+        ? []
+        : await Promise.all(
+            ref.official.map((source, i) =>
+              Promise.resolve()
+                .then(() =>
+                  read(source, (reason) => (reasons[i] = reason), ref.topic),
+                )
+                .catch(() => {
+                  reasons[i] = "unavailable";
+                  return "";
+                }),
+            ),
+          );
       const refs = [
         ...ref.official.map((s, i) => ({
           ...s,
@@ -150,7 +176,18 @@ export function service(catalog, notes, read = passage) {
           })),
         ...ref.lessons.map((s) => ({ ...s, kind: "Study notes" })),
       ];
+      backup = { refs, guide, lang, translated, mode, q, headers };
+      if (paused) {
+        headers["X-AI-Status"] = "quota";
+        return emergency(backup);
+      }
+      const snippet = fragment(q) && mode !== "Quick";
       const instructions = [
+        languageRule(lang),
+        translated
+          ? "Language example, use only if relevant: " +
+            translated[lang === "hi" ? 2 : 3]
+          : "",
         "You are SuiteMind AI, an independent NetSuite technical and functional tutor. Respond in " +
           languages[lang] +
           ". Use Markdown headings, tables or fenced code as needed. Keep product terms and code in English.",
@@ -162,7 +199,10 @@ export function service(catalog, notes, read = passage) {
           guide.length || excerpts.some(Boolean) || ref.notes,
           lang,
         ),
-        modes[mode],
+        snippet
+          ? "Return just one expression using the named variables. Never wrap it in define or a complete script."
+          : modes[mode],
+        "For API questions verify names, arguments and return types against the supplied reference. When no supported match exists, acknowledge the gap. Do not invent an API, report name or configuration path.",
         "When sources conflict, prefer directly relevant Oracle excerpts over secondary notes. Do not treat links as evidence. Never invent a quotation or claim that you looked up pages not provided here.",
         !excerpts.some(Boolean)
           ? "No live Oracle passage was obtained. Do not claim live verification."
@@ -189,6 +229,7 @@ export function service(catalog, notes, read = passage) {
         { role: "user", content: q },
       ];
       const complete =
+        !snippet &&
         (mode === "Developer" ||
           (["Detailed", "Tutorial", "Debug"].includes(mode) &&
             /complete|full script/i.test(q))) &&
@@ -203,12 +244,18 @@ export function service(catalog, notes, read = passage) {
           ? coverage(q)
           : [];
       const run = (...args) => deadline(env.AI.run(...args), 25000);
-      if (complete || rules.length) {
+      const needsChecks =
+        snippet ||
+        lang !== "en" ||
+        /\b(?:governance|units|method|api|suitelet|netsuite limit|entry point|record\.|search\.|llm\.|page size)\b/i.test(
+          q,
+        );
+      if (complete || rules.length || needsChecks) {
         const generate = async (input) => {
           const result = await run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
             messages: input,
             temperature: 0.1,
-            max_tokens: 2400,
+            max_tokens: mode === "Quick" ? 300 : snippet ? 450 : 2400,
           });
           if (
             (result.finish_reason ?? result.choices?.[0]?.finish_reason) ===
@@ -222,7 +269,9 @@ export function service(catalog, notes, read = passage) {
         };
         const answer = complete
           ? await developerAnswer(generate, messages)
-          : await verifiedAnswer(generate, messages, rules);
+          : rules.length
+            ? await verifiedAnswer(generate, messages, rules)
+            : await checked(generate, messages, snippet, lang);
         return new Response(
           "data: " +
             JSON.stringify({ response: answer }) +
@@ -242,7 +291,7 @@ export function service(catalog, notes, read = passage) {
         max_tokens: mode === "Quick" ? 300 : mode === "Developer" ? 2400 : 1750,
         stream: true,
       });
-      if (!output?.getReader) return fail(502);
+      if (!output?.getReader) throw Error("Bad stream");
       return new Response(output, {
         headers: {
           ...headers,
@@ -250,7 +299,17 @@ export function service(catalog, notes, read = passage) {
           "X-Reading": encodeURIComponent(JSON.stringify(refs)),
         },
       });
-    } catch {
+    } catch (error) {
+      const reason = String(error?.message || "");
+      headers["X-AI-Status"] =
+        /neuron|quota|daily limit|free allocation|3036/i.test(reason)
+          ? "quota"
+          : /deadline/i.test(reason)
+            ? "timeout"
+            : "unavailable";
+      if (headers["X-AI-Status"] === "quota")
+        quotaBackoffUntil = Date.now() + 60000;
+      if (backup) return emergency(backup);
       return fail(503);
     }
   };

@@ -1,0 +1,1028 @@
+[
+  {
+    "terms": [
+      "customer deposit",
+      "customer prepay",
+      "advance payment",
+      "advance money",
+      "prepayment",
+      "advance from customer",
+      "customer advance",
+      "customer deposits"
+    ],
+    "text": "Customer Deposit records an advance as a liability. It does not reduce accounts receivable until applied. A cash sale is for a sale paid at the time of purchase.",
+    "title": "Customer Deposits",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1296349.html"
+  },
+  {
+    "terms": [
+      "apply deposit",
+      "applying a customer deposit",
+      "deposit application",
+      "applied deposit",
+      "customer deposit application",
+      "deposit applied"
+    ],
+    "text": "Applying a customer deposit reduces the invoice balance using money already received. No new cash is required to apply the deposit. Collect any remaining balance separately.",
+    "title": "Applying a Customer Deposit",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1299826.html"
+  },
+  {
+    "terms": [
+      "undeposited funds",
+      "bank deposit",
+      "make deposits"
+    ],
+    "text": "Use Make Deposits to move previously collected receipts from Undeposited Funds into the bank. This moves assets and does not create a new sale or require a credit memo.",
+    "title": "Making Deposits",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1542431.html"
+  },
+  {
+    "terms": [
+      "unpaid invoice",
+      "accounts receivable",
+      "customer invoice"
+    ],
+    "text": "Posting a customer invoice increases accounts receivable. Applying a payment or credit reduces the outstanding amount. Printing a posted invoice does not post it again.",
+    "title": "Invoices Overview",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/bridgehead_4438064774.html",
+    "related": [
+      "Accounts Receivable (A/R) Account Register",
+      "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1512589.html"
+    ]
+  },
+  {
+    "terms": [
+      "cash sale"
+    ],
+    "text": "A cash sale records payment and sale together. It is appropriate for immediate payment. A credit sale normally uses an invoice and a later payment.",
+    "title": "Cash Sales",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1244343.html"
+  },
+  {
+    "terms": [
+      "credit memo"
+    ],
+    "text": "An applied customer credit memo reduces the invoice balance and accounts receivable. It does not by itself refund cash.",
+    "title": "Applying a Customer Credit Memo",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1312521.html"
+  },
+  {
+    "terms": [
+      "receivables aging",
+      "ar aging",
+      "overdue invoice",
+      "past due customer",
+      "customer balances",
+      "collections team",
+      "outstanding customer",
+      "customer aging",
+      "aging of receivables"
+    ],
+    "text": "Use A/R Aging Summary for outstanding customer balances by age or A/R Aging Detail for individual open transactions. An overdue invoice remains unpaid after its due date.",
+    "title": "A/R Aging Summary Report",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1531392.html"
+  },
+  {
+    "terms": [
+      "base currency",
+      "foreign currency",
+      "subsidiary gl",
+      "base currencies"
+    ],
+    "text": "OneWorld subsidiaries may use different base currencies. A transaction in foreign currency is translated into the applicable subsidiary base currency using the transaction exchange rate for the primary book.",
+    "title": "Setting a Base Currency",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1397082.html"
+  },
+  {
+    "terms": [
+      "journal entry",
+      "journal debits"
+    ],
+    "text": "A balanced journal has equal total debits and credits. Check each line and the transaction currency before posting.",
+    "title": "Journal Entries Overview",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1468996.html"
+  },
+  {
+    "terms": [
+      "advanced receiving",
+      "receiving goods",
+      "receiving and billing",
+      "separate receipt",
+      "receipt and bill"
+    ],
+    "text": "With Advanced Receiving, receiving and billing are separate. Enter an Item Receipt for goods and a Vendor Bill for the supplier invoice. Receiving can precede billing.",
+    "title": "Item Receipt",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0817102411.html"
+  },
+  {
+    "terms": [
+      "partial receipt",
+      "partially receive",
+      "partial purchase order"
+    ],
+    "text": "Receive only delivered quantities against the purchase order. When lines remain open, the unreceived balance can be received later.",
+    "title": "Partially Receiving a Purchase Order",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2411754.html"
+  },
+  {
+    "terms": [
+      "vendor payment",
+      "paying a vendor bill",
+      "vendor bill payment"
+    ],
+    "text": "A vendor payment reduces accounts payable by the amount applied. It also reduces the paying bank balance in a simple cash payment.",
+    "title": "Vendor Payment",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_7095737506.html"
+  },
+  {
+    "terms": [
+      "payables aging",
+      "ap aging",
+      "supplier balances",
+      "supplier aging",
+      "vendor aging",
+      "suppliers in aging",
+      "vendor balances",
+      "outstanding supplier",
+      "payables by age"
+    ],
+    "text": "Use A/P Aging Summary for unpaid supplier balances by age and A/P Aging Detail to investigate individual vendor bills.",
+    "title": "A/P Aging Summary Report",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1529519.html"
+  },
+  {
+    "terms": [
+      "inventory adjustment"
+    ],
+    "text": "A negative inventory adjustment can reduce stock without a sale. Select an Adjustment Account, typically an inventory adjustment expense account. It is not fixed to cost of goods sold.",
+    "title": "Entering an Inventory Adjustment",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_161981111273.html"
+  },
+  {
+    "terms": [
+      "available stock",
+      "on hand",
+      "available quantity",
+      "inventory commitment",
+      "committed stock",
+      "committing inventory",
+      "available inventory",
+      "onhand",
+      "stock committed"
+    ],
+    "text": "On-hand is physically stocked quantity. Committing stock reserves it, decreasing available quantity without moving it. With no other restrictions, available equals on-hand minus committed. For example, 100 on hand minus 20 reserved leaves 80 available.",
+    "title": "Checking Item Availability on the Check Item Availability Page",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_163052295624.html"
+  },
+  {
+    "terms": [
+      "lot number",
+      "serial number",
+      "serializing",
+      "batch of",
+      "serialized inventory",
+      "unique serial",
+      "lot tracking",
+      "individual units",
+      "unique number",
+      "serialized item",
+      "lot vs serial"
+    ],
+    "text": "Lot numbering identifies units in a batch together. Serialized inventory assigns a unique serial number per unit. Use lot tracing for a batch recall and serial numbers for individual equipment.",
+    "title": "Creating Lot Numbered Items",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2236287.html",
+    "related": [
+      "Serialized Inventory Item",
+      "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0219024202.html"
+    ]
+  },
+  {
+    "terms": [
+      "assembly build",
+      "building an assembly",
+      "component inventory"
+    ],
+    "text": "An Assembly Build consumes component inventory and increases finished assembly stock. Check component availability and build location first.",
+    "title": "Assembly Build",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N3191937.html"
+  },
+  {
+    "terms": [
+      "kit item",
+      "kit parent",
+      "selling a kit",
+      "kit package"
+    ],
+    "text": "Kit inventory is tracked through the component items. Fulfilling a kit reduces stocked component quantities rather than a separate kit parent stock balance.",
+    "title": "Adding Components to Kits or Item Groups",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2170512.html"
+  },
+  {
+    "terms": [
+      "record.create",
+      "create a record",
+      "new record",
+      "record creation",
+      "record create"
+    ],
+    "text": "record.create({type: record.Type.CUSTOMER}) returns an unsaved Record. Standard mode is the default. Set isDynamic: true for dynamic mode and call save separately.",
+    "title": "record.create(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4267258059.html",
+    "units": [
+      10,
+      2,
+      5
+    ]
+  },
+  {
+    "terms": [
+      "record.copy",
+      "copy a record",
+      "duplicate a record",
+      "record copy",
+      "n/record copy"
+    ],
+    "text": "record.copy({type, id}) identifies the source by internal ID in id. It returns an unsaved Record. Edit the copy and call its save method to persist it.",
+    "title": "record.copy(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4267258260.html",
+    "units": [
+      10,
+      2,
+      5
+    ]
+  },
+  {
+    "terms": [
+      "record.save",
+      "rec.save",
+      "save return",
+      "saving a record"
+    ],
+    "text": "Record.save() persists edits and returns the numeric internal ID, not the Record. Standard mode sourcing may require reloading the saved record.",
+    "title": "Record.save(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4267286323.html",
+    "units": [
+      20,
+      4,
+      10
+    ]
+  },
+  {
+    "terms": [
+      "commitline",
+      "commit line",
+      "commit the current",
+      "commits the current",
+      "committing it",
+      "dynamic mode commit"
+    ],
+    "text": "In dynamic mode use rec.commitLine({sublistId: \"item\"}) after setting current line values. Save the parent record separately. commitLineItem is not a SuiteScript 2.x method.",
+    "title": "Record.commitLine(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4273168899.html"
+  },
+  {
+    "terms": [
+      "setsublistvalue",
+      "edit sublist",
+      "existing sublist",
+      "standard mode sublist",
+      "edit an existing sublist",
+      "edit sublist field"
+    ],
+    "text": "In standard mode edit an existing row with rec.setSublistValue({sublistId: \"item\", fieldId: \"quantity\", line: 0, value: 2}). Row indexing starts at zero. Use current-line APIs in dynamic mode.",
+    "title": "Record.setSublistValue(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4273166777.html",
+    "units": 0
+  },
+  {
+    "terms": [
+      "oldrecord",
+      "newrecord",
+      "standard mode",
+      "dynamic mode"
+    ],
+    "text": "User event context.newRecord and context.oldRecord always use standard mode. Standard mode defers sourcing and validation until save. Dynamic mode applies sourcing as you edit, so field order matters. By default, record.create, record.copy, record.load and record.transform use standard mode.",
+    "title": "SuiteScript 2.1 Standard and Dynamic Record Modes",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1524156901.html"
+  },
+  {
+    "terms": [
+      "getLineCount",
+      "count lines",
+      "count expense lines",
+      "line count",
+      "count item lines"
+    ],
+    "text": "Use rec.getLineCount({sublistId: \"item\"}) for item lines. For expense lines use rec.getLineCount({sublistId: \"expense\"}).",
+    "title": "Record.getLineCount(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4273157892.html"
+  },
+  {
+    "terms": [
+      "record.delete",
+      "delete return",
+      "deleting a record"
+    ],
+    "text": "record.delete({type, id}) removes a record and returns its internal ID. Unlike record.load, it changes persisted data. Check dependencies and test safely.",
+    "title": "record.delete(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4267283372.html",
+    "units": [
+      20,
+      4,
+      10
+    ]
+  },
+  {
+    "terms": [
+      "current user",
+      "current employee",
+      "user.id"
+    ],
+    "text": "runtime.getCurrentUser() from N/runtime returns the active User. Its id property identifies the user. Its role property identifies the current role.",
+    "title": "User.id",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4296670466.html"
+  },
+  {
+    "terms": [
+      "runtime.envType",
+      "environment type",
+      "sandbox vs production",
+      "sandbox from production",
+      "active environment",
+      "current environment",
+      "runtime environment"
+    ],
+    "text": "Read runtime.envType from N/runtime. Compare it with runtime.EnvType.SANDBOX or runtime.EnvType.PRODUCTION. The enum itself is not the current environment.",
+    "title": "runtime.envType",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4296531123.html"
+  },
+  {
+    "terms": [
+      "pageinit",
+      "form reset",
+      "form first loads",
+      "initialize a form",
+      "form initialization",
+      "form loads"
+    ],
+    "text": "The pageInit client entry point runs when an editable form loads or resets. Check scriptContext.mode to distinguish create, copy and edit.",
+    "title": "pageInit(scriptContext)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4410597671.html"
+  },
+  {
+    "terms": [
+      "fieldchanged",
+      "field changes",
+      "field change"
+    ],
+    "text": "Use fieldChanged(scriptContext) to respond to a field change. Use validateField for validation before accepting a change.",
+    "title": "fieldChanged(scriptContext)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4410692508.html"
+  },
+  {
+    "terms": [
+      "validateline",
+      "line validation"
+    ],
+    "text": "validateLine returns a boolean. Return true to allow the line and false to reject it.",
+    "title": "validateLine(scriptContext)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4410693302.html"
+  },
+  {
+    "terms": [
+      "currentrecord",
+      "browser record",
+      "current record"
+    ],
+    "text": "Outside a client entry point import N/currentRecord and call currentRecord.get(). Inside an entry point use scriptContext.currentRecord. N/record does not provide getCurrent().",
+    "title": "currentRecord.get()",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4637729624.html"
+  },
+  {
+    "terms": [
+      "createform",
+      "create a form",
+      "server side form"
+    ],
+    "text": "Import N/ui/serverWidget and call serverWidget.createForm({title: \"Example\"}). The title option is required.",
+    "title": "serverWidget.createForm(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4329245048.html"
+  },
+  {
+    "terms": [
+      "writepage",
+      "render a form",
+      "render an already",
+      "display a form",
+      "render form"
+    ],
+    "text": "In a Suitelet call context.response.writePage({pageObject: form}) to render a serverWidget Form.",
+    "title": "ServerResponse.writePage(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4426014272.html"
+  },
+  {
+    "terms": [
+      "request.method",
+      "get from post",
+      "suitelet request"
+    ],
+    "text": "For a Suitelet inspect context.request.method to distinguish GET and POST inside onRequest.",
+    "title": "ServerRequest.method",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4314807135.html"
+  },
+  {
+    "terms": [
+      "getparameter",
+      "deployment parameter",
+      "script parameter"
+    ],
+    "text": "From N/runtime call runtime.getCurrentScript().getParameter({name: \"custscript_example\"}). Replace the example with the parameter script ID. The option is name.",
+    "title": "Script.getParameter(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4296661592.html"
+  },
+  {
+    "terms": [
+      "task.checkStatus",
+      "task status",
+      "task id",
+      "task api",
+      "scheduled script task"
+    ],
+    "text": "Submitting a scheduled script task returns a task ID. Use task.checkStatus({taskId: id}) from N/task and read the returned status object's status property.",
+    "title": "ScheduledScriptTask.submit()",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_460871520995.html",
+    "related": [
+      "task.checkStatus(options)",
+      "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4345805891.html"
+    ]
+  },
+  {
+    "terms": [
+      "log.audit",
+      "audit level"
+    ],
+    "text": "Use log.audit({title: \"Step\", details: \"Completed\"}) to log at audit level. Avoid logging sensitive data.",
+    "title": "log.audit(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4430384449.html"
+  },
+  {
+    "terms": [
+      "record.load",
+      "load a record",
+      "load record",
+      "loading a record"
+    ],
+    "text": "record.load({type, id}) returns a Record in memory. Standard mode is the default. Set isDynamic: true to work in dynamic mode.",
+    "title": "record.load(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4267258486.html",
+    "units": [
+      10,
+      2,
+      5
+    ]
+  },
+  {
+    "terms": [
+      "submitFields",
+      "body field update"
+    ],
+    "text": "record.submitFields edits supported body fields without loading and saving the entire record. It cannot edit sublist lines or subrecords.",
+    "title": "record.submitFields(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4267283788.html",
+    "units": [
+      10,
+      2,
+      5
+    ]
+  },
+  {
+    "terms": [
+      "lookupFields"
+    ],
+    "text": "search.lookupFields({type, id, columns}) returns selected body fields in an object. Select fields may include value and text. Check the shape before consuming.",
+    "title": "search.lookupFields(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4345776651.html",
+    "units": 1
+  },
+  {
+    "terms": [
+      "suitelet governance",
+      "suitelet execution",
+      "suitelet usage"
+    ],
+    "text": "A Suitelet execution has a hard limit of 1,000 usage units. Check remaining usage before expensive work.",
+    "title": "Script Type Usage Unit Limits",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N3351480.html"
+  },
+  {
+    "terms": [
+      "scheduled script execution",
+      "scheduled script governance",
+      "scheduled script usage"
+    ],
+    "text": "A scheduled script execution allows 10,000 usage units. Consider Map/Reduce for workloads that need automatic yielding.",
+    "title": "Scheduled Script Governance",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/bridgehead_1506711317.html"
+  },
+  {
+    "terms": [
+      "persisted data",
+      "map reduce governance"
+    ],
+    "text": "Map/Reduce permits up to 200 MB of persisted data at a time. Reduce input columns and intermediate data. This is distinct from per-invocation usage units.",
+    "title": "Map/Reduce Governance",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4480364878.html"
+  },
+  {
+    "terms": [
+      "search.runPaged",
+      "runpaged",
+      "page size",
+      "pagesize",
+      "search paging",
+      "search pagination",
+      "paged search"
+    ],
+    "text": "search.runPaged defaults to 50 entries per page. Minimum 5, maximum 1,000. It returns at most 1,000 pages. Provide an unambiguous unique sort order. Page size and page count are distinct.",
+    "title": "Search.runPaged(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4486596158.html",
+    "units": 5
+  },
+  {
+    "terms": [
+      "search.run",
+      "searchresultset"
+    ],
+    "text": "Search.run() returns a search.ResultSet, not an array. Use its each or getRange methods, or use Search.runPaged for paging.",
+    "title": "Search.run()",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_452292724609.html"
+  },
+  {
+    "terms": [
+      "resultset.each",
+      "each callback",
+      "resultset each",
+      "iteration callback"
+    ],
+    "text": "In search.ResultSet.each return true from the callback to continue and false to stop processing.",
+    "title": "ResultSet.each(callback)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_457160888671.html"
+  },
+  {
+    "terms": [
+      "search.load",
+      "load a saved search"
+    ],
+    "text": "Use search.load({id: \"customsearch_example\"}) with the saved search script ID or internal ID. Use run or runPaged to execute the loaded search.",
+    "title": "search.load(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4345775360.html",
+    "units": 5
+  },
+  {
+    "terms": [
+      "tax line"
+    ],
+    "text": "To exclude tax rows use Tax Line = false in the transaction search. Main Line = false by itself does not remove tax rows.",
+    "title": "Open Sales Orders Lines",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1548363056.html"
+  },
+  {
+    "terms": [
+      "summary type",
+      "saved search group",
+      "maximum amount",
+      "sum versus count"
+    ],
+    "text": "MAX returns the highest value. SUM adds values. COUNT counts populated values. Use GROUP for the grouping column in a saved search.",
+    "title": "Summary Type Descriptions",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N659383.html"
+  },
+  {
+    "terms": [
+      "pageddata.fetch",
+      "page index",
+      "first page",
+      "second page"
+    ],
+    "text": "Use pagedData.fetch({index: 0}) for the first page and index: 1 for the second page. N/search uses index, not pageIndex.",
+    "title": "PagedData.fetch(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_163482652383.html",
+    "units": 0
+  },
+  {
+    "terms": [
+      "builtin.df",
+      "display value",
+      "human readable"
+    ],
+    "text": "Use BUILTIN.DF(field) in SuiteQL to display a referenced field value without writing an explicit join. Verify field names in the Records Catalog.",
+    "title": "BUILTIN.DF",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_1029114613.html"
+  },
+  {
+    "terms": [
+      "sql 92",
+      "suiteql syntax",
+      "oracle sql"
+    ],
+    "text": "SuiteQL accepts either Oracle SQL or SQL-92 syntax. Choose one dialect per query. Do not mix both syntaxes in a single query.",
+    "title": "SuiteQL Syntax and Examples",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_156257790831.html"
+  },
+  {
+    "terms": [
+      "asmappedresults",
+      "mapped suiteql",
+      "suiteql alias",
+      "alias casing",
+      "mapped results"
+    ],
+    "text": "In N/query, asMappedResults() produces mapped rows. SuiteQL aliases can come back in lowercase. Normalize keys instead of depending on capitalization.",
+    "title": "SuiteQL Limitations and Exceptions",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_156257796125.html"
+  },
+  {
+    "terms": [
+      "rest patch",
+      "rest record service",
+      "partially update"
+    ],
+    "text": "Use PATCH on the existing REST record URL to update specified fields. Verify the response and reread affected values where needed.",
+    "title": "Updating a Record Instance",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1545142173.html"
+  },
+  {
+    "terms": [
+      "retrieve a single",
+      "get a customer",
+      "rest get"
+    ],
+    "text": "Use GET on a single REST record URL to read a record without modifying it.",
+    "title": "Getting a Record Instance",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1545141500.html"
+  },
+  {
+    "terms": [
+      "external id path",
+      "external id marked",
+      "external id prefix",
+      "rest external id",
+      "external id url"
+    ],
+    "text": "Use eid: before the external ID in a REST record path, for example /customer/eid:demo123. Verify record support and encode path data correctly.",
+    "title": "Using External IDs",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_156334828635.html"
+  },
+  {
+    "terms": [
+      "rest query service",
+      "suiteql rest",
+      "rest suiteql",
+      "rest query",
+      "prefer transient",
+      "query service",
+      "suiteql endpoint",
+      "suiteql via rest"
+    ],
+    "text": "Send POST to /services/rest/query/v1/suiteql with the header Prefer: transient and a JSON body whose q property contains the SuiteQL query. Authentication and content type are still required.",
+    "title": "Using SuiteQL with SuiteTalk REST Web Services",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_158394344595.html"
+  },
+  {
+    "terms": [
+      "http 429",
+      "rate limit",
+      "concurrency limit"
+    ],
+    "text": "On 429, reduce request concurrency and use bounded exponential backoff with jitter. Honor Retry-After when available. Reconcile ambiguous writes before retrying.",
+    "title": "Concurrency Governance and Session Management",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/subsect_1559222360.html"
+  },
+  {
+    "terms": [
+      "validation error",
+      "invalid payload",
+      "rest validation"
+    ],
+    "text": "Stop automatic retries for deterministic validation failures. Correct the invalid field or reference and resubmit only after verifying the previous outcome.",
+    "title": "Error Handling in REST Web Services",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_156570709583.html"
+  },
+  {
+    "terms": [
+      "client credentials",
+      "certificate mapping",
+      "machine to machine",
+      "oauth certificate",
+      "oauth mapping",
+      "m2m oauth"
+    ],
+    "text": "Configure the OAuth 2.0 client credentials mapping separately in each account, including a refreshed sandbox. Upload the public certificate only. Keep the signing private key with the integration.",
+    "title": "OAuth 2.0 Client Credentials Setup",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_162686838198.html"
+  },
+  {
+    "terms": [
+      "metadata catalog",
+      "schema metadata"
+    ],
+    "text": "Use GET /services/rest/record/v1/metadata-catalog to discover REST record schemas rather than reading business rows.",
+    "title": "Getting Metadata",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1540810174.html"
+  },
+  {
+    "terms": [
+      "least privilege",
+      "administrator access",
+      "granting all permissions",
+      "integration role",
+      "reporting user"
+    ],
+    "text": "Use a dedicated custom role with only required record permissions and appropriate restrictions. Test as that role rather than granting Administrator access.",
+    "title": "Customizing or Creating NetSuite Roles",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N285937.html"
+  },
+  {
+    "terms": [
+      "deployment audience",
+      "restlet caller",
+      "restlet audience"
+    ],
+    "text": "Deployment audience controls access to the RESTlet. It does not replace the caller's record permissions. Check both deployment and role restrictions.",
+    "title": "Defining Script Audience",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_N2999041.html",
+    "related": [
+      "RESTlet Authentication",
+      "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_1529417663.html"
+    ]
+  },
+  {
+    "terms": [
+      "system notes",
+      "old and new",
+      "changed a record",
+      "field history",
+      "before and after field",
+      "record edits",
+      "field values changed"
+    ],
+    "text": "Check System Notes for who changed a tracked field, when, the execution context and the old and new values.",
+    "title": "System Notes Overview",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_158644279544.html"
+  },
+  {
+    "terms": [
+      "login audit",
+      "failed login",
+      "failed sign",
+      "unsuccessful attempts",
+      "sign in failures",
+      "unsuccessful login",
+      "login attempts"
+    ],
+    "text": "Use View Login Audit Trail under Setup > Users/Roles > User Management for failed authentication. Record System Notes track different events.",
+    "title": "Using the Login Audit Trail",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_1521211724.html"
+  },
+  {
+    "terms": [
+      "sandbox refresh",
+      "refreshing the sandbox",
+      "sandbox only",
+      "refresh sandbox",
+      "sandbox refreshed"
+    ],
+    "text": "Refreshing a sandbox replaces sandbox data with a snapshot. Preserve sandbox-only customizations first by exporting or versioning them and plan to reapply them.",
+    "title": "Refreshing Sandbox Accounts",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N334348.html"
+  },
+  {
+    "terms": [
+      "csv add",
+      "csv import",
+      "import assistant"
+    ],
+    "text": "CSV Import Assistant Add creates records. Update matches existing records and changes mapped values. Validate the matching key and test a small batch before a full run.",
+    "title": "Choose Data Handling for Import",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N345294.html"
+  },
+  {
+    "terms": [
+      "csv reference",
+      "csv records",
+      "ambiguous names"
+    ],
+    "text": "Target the existing record by its internal ID in that account or a verified unique external ID where supported. Select the corresponding reference type rather than relying on display names.",
+    "title": "Select Reference Types",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N349594.html"
+  },
+  {
+    "terms": [
+      "subsidiary restrictions",
+      "one subsidiary",
+      "selected subsidiaries",
+      "role subsidiary",
+      "role subsidiaries"
+    ],
+    "text": "Check Subsidiary Restrictions on the role form. Compare allowed subsidiaries with the intended scope. Review record permissions separately.",
+    "title": "Restricting Role Access to Subsidiaries (OneWorld Only)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/bridgehead_N286421.html"
+  },
+  {
+    "terms": [
+      "text enhance",
+      "product blurb"
+    ],
+    "text": "Text Enhance drafts or refines business text, such as a product description. Review details against approved product information before publishing.",
+    "title": "Text Enhance",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_2171112518.html"
+  },
+  {
+    "terms": [
+      "warranty",
+      "product claims",
+      "ai generated marketing"
+    ],
+    "text": "Verify generated claims against approved product information. Remove unsupported claims before publication and require review for sensitive claims.",
+    "title": "Enhancing Selected Text Using AI",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_9171159135.html"
+  },
+  {
+    "terms": [
+      "prompt studio",
+      "manage prompts",
+      "reusable ai prompts"
+    ],
+    "text": "Use Prompt Studio to manage generative AI prompts, including prompts for Text Enhance. Access depends on role permissions.",
+    "title": "Manage Prompts",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_231233812.html"
+  },
+  {
+    "terms": [
+      "llm.embed",
+      "generateembeddings",
+      "vector embeddings",
+      "embedding",
+      "embeddings",
+      "text vectors"
+    ],
+    "text": "For text embeddings use llm.embed({inputs: [\"sample\"]}) from N/llm. It returns an EmbedResponse with numeric vectors for tasks such as semantic search. generateEmbeddings is not the documented method. Generated prose uses generateText instead.",
+    "title": "llm.embed(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_76083302199.html",
+    "related": [
+      "N/llm Module",
+      "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_9123730083.html"
+    ]
+  },
+  {
+    "terms": [
+      "user.role",
+      "role id",
+      "role internal id"
+    ],
+    "text": "runtime.getCurrentUser().role returns the role's internal ID. The id property identifies the user instead.",
+    "title": "User.role",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4296669948.html"
+  },
+  {
+    "terms": [
+      "record.getvalue",
+      "getvalue"
+    ],
+    "text": "Use rec.getValue({fieldId: \"memo\"}) for a body field. The option identifying the field is fieldId.",
+    "title": "Record.getValue(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4273154686.html"
+  },
+  {
+    "terms": [
+      "getsublistvalue",
+      "third item line",
+      "get a line field"
+    ],
+    "text": "Use rec.getSublistValue({sublistId: \"item\", fieldId: \"quantity\", line: 2}) for third-line quantity. Line indexes start at zero. This works in standard and dynamic mode.",
+    "title": "Record.getSublistValue(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4273166148.html",
+    "units": 0
+  },
+  {
+    "terms": [
+      "record.setvalue",
+      "rec.setvalue"
+    ],
+    "text": "Use rec.setValue({fieldId: \"memo\", value: \"Demo\"}) to edit the in-memory record. Persist separately where required. A user event beforeSubmit can edit the pending record directly.",
+    "title": "Record.setValue(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4273155868.html"
+  },
+  {
+    "terms": [
+      "search.create",
+      "unsaved search",
+      "create a saved search",
+      "create a search"
+    ],
+    "text": "Use search.create({type: search.Type.CUSTOMER, filters: [[\"isinactive\",\"is\",\"F\"]]}) to build an unsaved active customer search. Call run to execute.",
+    "title": "search.create(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4345171487.html"
+  },
+  {
+    "terms": [
+      "record.transform",
+      "transform a record"
+    ],
+    "text": "record.transform({fromType, fromId, toType}) creates an unsaved target Record from a supported source. Check eligibility and save separately, for example when transforming a billable sales order to an invoice.",
+    "title": "record.transform(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4267258715.html",
+    "units": [
+      10,
+      2,
+      5
+    ]
+  },
+  {
+    "terms": [
+      "createcolumn",
+      "search column"
+    ],
+    "text": "Use search.createColumn({name: \"internalid\"}) from N/search to define a search column.",
+    "title": "search.createColumn(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4345776927.html",
+    "units": 0
+  },
+  {
+    "terms": [
+      "selectline",
+      "select a line"
+    ],
+    "text": "rec.selectLine({sublistId: \"item\", line: 0}) is for dynamic mode. In standard mode address an existing line directly using setSublistValue.",
+    "title": "Record.selectLine(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4273169163.html",
+    "units": 0
+  },
+  {
+    "terms": [
+      "n/cache",
+      "cached data",
+      "temporary cache",
+      "caching",
+      "cache module"
+    ],
+    "text": "Use N/cache for temporary server-side cached data. A cache is not durable storage.",
+    "title": "N/cache Module",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4642573343.html"
+  },
+  {
+    "terms": [
+      "n/file",
+      "file cabinet"
+    ],
+    "text": "Use N/file for File Cabinet operations, such as file.load({id}) to retrieve a file.",
+    "title": "N/file Module",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4205693274.html"
+  },
+  {
+    "terms": [
+      "n/https",
+      "https request"
+    ],
+    "text": "Use N/https for HTTPS requests to an external service. Keep credentials server-side and out of logs.",
+    "title": "N/https Module",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4418229131.html"
+  },
+  {
+    "terms": [
+      "n/url",
+      "resolvescript"
+    ],
+    "text": "N/url provides url.resolveScript for resolving script deployment URLs.",
+    "title": "N/url Module",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4358552918.html"
+  },
+  {
+    "terms": [
+      "n/email",
+      "send email"
+    ],
+    "text": "Use N/email for email operations such as email.send. Consider recipient privacy, permissions and duplicate prevention.",
+    "title": "N/email Module",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4358552361.html"
+  },
+  {
+    "terms": [
+      "n/format",
+      "format module"
+    ],
+    "text": "N/format parses formatted strings into values and formats values using preference-aware representations, such as dates.",
+    "title": "N/format Module",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_4388721627.html"
+  },
+  {
+    "terms": [
+      "query.runSuiteQL"
+    ],
+    "title": "query.runSuiteQL(options)",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157960542026.html",
+    "text": "query.runSuiteQL returns up to 5,000 rows per call. Use bound parameters for data values.",
+    "units": 10
+  }
+]

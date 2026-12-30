@@ -19,7 +19,8 @@ export default {
       "Access-Control-Allow-Origin": pages,
       "Access-Control-Allow-Methods": "POST",
       "Access-Control-Allow-Headers": "Content-Type, Authorization",
-      "Access-Control-Expose-Headers": "X-Reading",
+      "Access-Control-Expose-Headers":
+        "X-Reading, X-AI-Status, X-Answer-Mode, X-SuiteMind-Revision, Retry-After",
       Vary: "Origin",
     };
     if (req.method === "OPTIONS")

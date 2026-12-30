@@ -1,3 +1,4 @@
+import { lookup, sources } from "./library.mjs";
 import { topics, guidance } from "./guide.mjs";
 import { words, expand, findLessons, bestPassages } from "../src/search.mjs";
 const docs = "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/";
@@ -32,7 +33,9 @@ export const pages = [
 const allowed = new Set(
   [...pages, ...topics].map(([, , id]) => docs + id + ".html"),
 );
+for (const url of sources) allowed.add(url);
 const specificity = [
+  [/remaining.*(?:usage|units)|getRemainingUsage/i, "section_4296661153"],
   [/restart|duplicate email/i, "section_4540852756"],
   [/suiteql/i, "section_156257770590"],
   [/restlet/i, "section_4618456517"],
@@ -86,7 +89,10 @@ export function relevant(question, previous, catalog, notes) {
     ? previous.reduce((prev, text) => selectTopic(text, prev), "")
     : previous;
   const topic = selectTopic(question, context);
-  const guide = guidance(topic);
+  const raw = [...lookup(topic), ...guidance(topic)];
+  const guide = raw
+    .filter((g, i) => raw.findIndex((x) => x.url === g.url) === i)
+    .slice(0, 6);
   const generic = pages
     .filter(([re]) => re.test(topic))
     .map(([, title, id]) => ({ title, url: docs + id + ".html" }));
@@ -111,6 +117,7 @@ export function relevant(question, previous, catalog, notes) {
   const official = [...unique.values()]
     .sort((a, b) => score(b) - score(a))
     .slice(0, 2);
+  guide.sort((a, b) => score(b) - score(a));
   const pin = topic.match(/^week\s+(\d{1,2})\s*[-—:]/i);
   const pinned = pin && catalog.find((c) => Number(c.week) === Number(pin[1]));
   const hits = findLessons(topic, pinned ? [pinned] : catalog, notes, 2).filter(

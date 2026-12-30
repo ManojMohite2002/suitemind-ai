@@ -1,3 +1,4 @@
+import {issues as apiIssues} from "./validation.mjs"
 import {parse} from 'acorn'
 const entries={
  UserEventScript:['beforeLoad','beforeSubmit','afterSubmit'],
@@ -9,7 +10,7 @@ export function review(code,fragment=false){
  let tree
  try {tree=parse(code,{ecmaVersion:2022})}
  catch {return ['JavaScript syntax error']}
- const issues=[]
+ const issues=apiIssues(code)
  if(/runtime\.EnvType\s*[!=]=/.test(code))issues.push('Compare runtime.envType with runtime.EnvType.SANDBOX, not the enum itself')
  if(fragment)return issues
  const type=code.match(/@NScriptType\s+(\w+)/)?.[1]
@@ -57,6 +58,7 @@ export async function developerAnswer(generate,messages){
   result=await generate([...messages,{role:'assistant',content:result},{role:'user',content:'Correct this script and return the entire answer again. Static checks: '+issues.join('; ')}])
   issues=inspect(result,messages.at(-1)?.content)
  }
+ if(issues.some(x=>x.includes("exact SuiteScript")))return "**Static check warning** — Unverified API in the generated example. Code withheld. Check the Oracle API reference.";
  const note=issues.length?'**Static check warning** — '+issues.join('; ')+'. Do not deploy this example.':'**Static review only** — Test in a NetSuite sandbox before use.'
  return note+'\n\n'+result
 }
