@@ -1,6 +1,11 @@
 // Coverage checks for specific English explanations, not a truth classifier.
 const checks = [
   [
+    /inventory transfer.*transfer order|transfer order.*inventory transfer/i,
+    /^(?=[\s\S]*immediate)(?=[\s\S]*fulfill)(?=[\s\S]*transit)(?=[\s\S]*(?:receipt|receiv))/i,
+    "Compare immediate inventory transfer with transfer order fulfillment, transit and receipt. Approval alone does not ship goods. Use a quantity example.",
+  ],
+  [
     /map.?reduce.*(?:stages|sequence|order of execution)|stages.*map.?reduce/i,
     /getInputData[\s\S]*\bmap\b[\s\S]*shuffle[\s\S]*\breduce\b[\s\S]*\bsummarize\b/i,
     "List getInputData, map, automatic shuffle, reduce, summarize in order. Distinguish optional entry points.",
@@ -17,8 +22,8 @@ const checks = [
   ],
   [
     /(?:workflow|suiteflow)[\s\S]{0,160}(?:doesn.t start|never starts|won.t start|not starting|fails to start|does not start|isn.t starting|not triggering)/i,
-    /^(?![\s\S]*after record submit)(?=[\s\S]*release)(?=[\s\S]*context)(?=[\s\S]*(?:create|creation|event))(?=[\s\S]*condition)/i,
-    "Check release status and eligibility, initiation event (creation versus update), execution context and conditions. Do not prescribe a fixed submit trigger. Compare a sandbox UI creation with the failing path and inspect workflow history.",
+    /^(?![\s\S]*after record submit)(?=[\s\S]*release)(?=[\s\S]*context)(?=[\s\S]*(?:user interface|\bUI\b|CSV import|web services))(?=[\s\S]*(?:create|creation|event))(?=[\s\S]*condition)/i,
+    "Check release status and eligibility, initiation event (creation versus update), execution context (User Interface vs CSV Import) and conditions. Never use role or subsidiary as execution context examples. Do not prescribe a fixed submit trigger. Compare a sandbox UI creation with the failing path and inspect workflow history.",
   ],
 ];
 export function coverage(topic) {

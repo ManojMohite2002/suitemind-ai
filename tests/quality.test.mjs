@@ -32,7 +32,7 @@ for (const [q, a] of [
   ["Map/Reduce stages", "getInputData map automatic shuffle reduce summarize"],
   ["order to cash", "fulfill invoice payment apply"],
   ["duplicate external ID", "compare external ID, payload and status"],
-  ["SuiteFlow never starts", "release context event conditions"],
+  ["SuiteFlow never starts", "release context UI event conditions"],
 ])
   test("single correction for " + q, async () => {
     let n = 0;
@@ -110,3 +110,18 @@ test("withhold a prescriptive trigger when repair fails", async () => {
   assert.doesNotMatch(result, /always use/i);
   assert.match(result, /execution context/);
 });
+
+test("workflow context needs a concrete channel", () =>
+  assert.equal(
+    coverage("SuiteFlow never starts")[0][1].test(
+      "release event conditions context role",
+    ),
+    false,
+  ));
+test("approval alone does not explain transfers", () =>
+  assert.equal(
+    coverage("inventory transfer vs transfer order")[0][1].test(
+      "immediate approval transit receipt",
+    ),
+    false,
+  ));

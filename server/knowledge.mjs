@@ -2,6 +2,18 @@
 // Diagnostic and reconciliation steps are engineering recommendations.
 export const knowledge = [
   [
+    /suiteflow|workflow|execution context/i,
+    "Execution contexts and workflows",
+    "section_4080817850",
+    "Execution context identifies the initiating channel or operation, such as User Interface, CSV Import or REST Web Services. Role and subsidiary are separate restrictions or criteria, never examples of execution contexts.",
+  ],
+  [
+    /transfer order|in.transit inventory/i,
+    "Fulfilling transfer orders",
+    "section_N2312176",
+    "Approval and item commitment are not shipment. Fulfillment records shipping from the source. Track the shipped quantity in transit until destination receipt. For example, fulfill 8 of 10 and receive 5 of those 8: 3 remain in transit, 2 have not shipped.",
+  ],
+  [
     /external[ -]?id|upsert|duplicate.*order|order.*(?:timeout|retry)|timeout.*order|idempoten/i,
     "REST web services upsert",
     "article_0807093604",

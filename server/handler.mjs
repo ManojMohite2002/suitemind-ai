@@ -30,7 +30,7 @@ export function service(catalog, notes, read = passage) {
   return async (request, env) => {
     const headers = {
       "Cache-Control": "no-store",
-      "X-SuiteMind-Revision": "quality-2",
+      "X-SuiteMind-Revision": "quality-3",
       "X-Content-Type-Options": "nosniff",
     };
     const fail = (status) =>

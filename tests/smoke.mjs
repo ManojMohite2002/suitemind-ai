@@ -40,14 +40,25 @@ for (const [q, pattern, source] of [
     );
     const answer = await streamText(r, () => {});
     const ok =
-      r.headers.get("X-SuiteMind-Revision") === "quality-2" &&
+      r.headers.get("X-SuiteMind-Revision") === "quality-3" &&
       pattern.test(answer) &&
       !answer.includes("Check before relying") &&
       coverage(q).every(([, re]) => re.test(answer)) &&
       refs.some((x) => x.url.endsWith(source + ".html"));
     console.log(ok ? "PASS" : "CHECK", q, refs[0]?.kind, answer.length);
     if (process.argv.includes("--show")) console.log(answer);
-    if (!ok) process.exitCode = 1;
+    if (!ok) {
+      console.error("Review", {
+        revision: r.headers.get("X-SuiteMind-Revision"),
+        pattern: pattern.test(answer),
+        warned: answer.includes("Check before relying"),
+        missing: coverage(q)
+          .filter(([, re]) => !re.test(answer))
+          .map((x) => x[2]),
+        sources: refs.map((x) => x.url),
+      });
+      process.exitCode = 1;
+    }
   } catch (e) {
     console.error(q, e.message);
     process.exitCode = 1;
