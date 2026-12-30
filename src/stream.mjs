@@ -23,6 +23,7 @@ export async function streamText(response, update) {
         }
         if (!payload) continue;
         const msg = JSON.parse(payload);
+        if ((msg.finish_reason ?? msg.choices?.[0]?.finish_reason) === "length") throw Error("Incomplete stream");
         if (msg.error || msg.errors?.length)
           throw Error("Generation unavailable");
         const part = msg.choices?.[0]?.delta?.content ?? msg.response;
@@ -34,8 +35,7 @@ export async function streamText(response, update) {
       }
       if (done) break;
     }
-    if (!text.trim()) throw Error("Empty answer");
-    return text.trim();
+    throw Error("Incomplete stream");
   } finally {
     await reader.cancel().catch(() => {});
   }

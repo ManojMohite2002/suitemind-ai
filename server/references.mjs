@@ -182,7 +182,9 @@ export async function passage(source, report = () => {}, topic = "") {
       report("no excerpt");
       return "";
     }
-    return bestPassages(text, topic);
+    const excerpt = bestPassages(text, topic);
+    if (!excerpt) report("no relevant excerpt");
+    return excerpt;
   } catch (e) {
     report(e.name === "AbortError" ? "timeout" : "unavailable");
     return "";

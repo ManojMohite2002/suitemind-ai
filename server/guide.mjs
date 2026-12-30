@@ -1,5 +1,7 @@
 // Reviewed summaries, independent of live HTML availability. Recheck when NetSuite changes.
+import { knowledge } from "./knowledge.mjs";
 export const topics = [
+ ...knowledge,
  [/summarize|summarycontext/i,'Reduce output iterator','section_4472729410','In summarize(summaryContext), call summaryContext.output.iterator().each((key,value)=>{ /* process */ return true; }). There is no values array on summaryContext.'],
  [/standard.*dynamic|dynamic.*standard|record modes?/i,'Record modes','section_1524156901','Standard defers field sourcing, calculation and validation until save. Dynamic mode performs them in real time, making field order important. Neither creates new record types.'],
  [/submitfields/i,'Body field updates','section_4267283788','record.submitFields updates eligible body fields ONLY. It cannot edit sublist item lines or subrecords. Load the record, edit the line with setSublistValue in standard mode and save.'],
@@ -9,7 +11,7 @@ export const topics = [
  [/suiteql/i,'SuiteQL syntax','section_156257790831','For a fixed small row limit use SELECT TOP n and deterministic ORDER BY rather than LIMIT.'],
  [/scheduled script/i,'Scheduled entry point','section_4407979858','Always export execute from the factory. Do not invoke it at module load.'],
  [/n\/llm/i,'Model selection','article_1014101247','Omit optional modelFamily to use the default. If explicitly choosing a model use llm.ModelFamily constants.'],
- [/user event|block|reject/i,'Validation errors','section_4243803203','To prevent saving throw error.create({name:"INVALID_INPUT",message:"Required value missing"}) after importing N/error in beforeSubmit. No context.response or ResponseType object exists for user events.'],
+ [/user event|block saving|reject.*(?:record|memo|save)/i,'Validation errors','section_4243803203','To prevent saving throw error.create({name:"INVALID_INPUT",message:"Required value missing"}) after importing N/error in beforeSubmit. No context.response or ResponseType object exists for user events.'],
  [/aftersubmit|user event|newrecord/i,'afterSubmit','section_4407992281','afterSubmit runs AFTER persistence. Both context records are read-only. Correct users who say otherwise. For same-record edits avoid a second save by assigning fields before submission.'],
  [/beforesubmit|user event|second save|memo/i,'beforeSubmit','section_4407992070','Before persistence use context.newRecord.setValue({fieldId:"memo",value:"..."}) without calling save. No ignoreUserAccess switch. For required fields guard DELETE and partial XEDIT. Target CREATE and EDIT explicitly.'],
  [/throw|reject|validation|validate|blank/i,'Throwing SuiteScript errors','section_4243803203','In a UserEventScript import N/error and throw error.create({name:"MISSING_VALUE",message:"Required"}). No context.throwError. Check null and whitespace with String(value || "").trim().'],

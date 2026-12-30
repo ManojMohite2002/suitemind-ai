@@ -250,6 +250,11 @@ function App() {
     update();
     follow.current = true;
     ctrl.current = new AbortController();
+    const active = ctrl.current;
+    const timeout = setTimeout(() => {
+      t.error = "Answer timed out. Try a shorter question.";
+      active.abort();
+    }, 65000);
     try {
       const history = base
         .filter((x) => !x.error)
@@ -284,10 +289,13 @@ function App() {
     } catch (e) {
       t.error =
         t.error ||
-        (e.name === "AbortError"
-          ? "Stopped."
-          : "Answer unavailable. Please retry later or browse the lessons.");
+        (e.message === "Incomplete stream"
+          ? "Incomplete answer. Retry before using these steps or code."
+          : e.name === "AbortError"
+            ? "Stopped."
+            : "Answer unavailable. Please retry later or browse the lessons.");
     } finally {
+      clearTimeout(timeout);
       update();
       B(false);
     }
@@ -861,9 +869,10 @@ function App() {
                         : "Preparing your answer…"}
                     </p>
                   )}
-                  {!t.refs.length && t.a && !busy && (
+                  {!busy && !t.error && t.a && !t.refs.length && (
                     <small className="origin">
-                      General AI answer · No matching references
+                      General guidance · no matching reference found. Verify
+                      account-specific details in Oracle Help.
                     </small>
                   )}
                   {t.refs.length > 0 && (

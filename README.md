@@ -52,3 +52,11 @@ Open #/learn to explore 35 lessons across six tracks. Bookmark lessons, mark the
 Cloud history is optional. Store the generated sign-in key in a password manager. Anyone with the key can open the backup and lost keys cannot be recovered. Save or update individual chats (up to 15) and back up progress separately. Sign in with the same key to restore on another device. Signing out leaves local copies on the device.
 
 The browser encrypts backups with AES-GCM before sending them to /api/vault. The Worker stores encrypted snapshots in the SuiteVault Durable Object. AI requests are separate and send prompt content to the model provider. Keep company data and credentials out of prompts.
+
+## Answer quality and release checks
+
+Run npm test locally, then npm run build. After publishing the Worker use npm run smoke for five synthetic live questions (uses provider quota). Add -- --show for manual review. Wait at least a minute between runs. These probes verify transport, reference selection and expected concepts, not factual correctness.
+
+Reviewed notes in server/knowledge.mjs supplement live Oracle text and are linked separately. Recheck the notes against the linked pages when releases change. Some English Detailed, Debug and Tutorial explanations use one bounded revision for missing concepts. This can increase latency. Full script requests can also trigger static checks. Always validate examples in a sandbox.
+
+For 429 wait a minute. For 503 check the AI binding and quota. If responses are incomplete, check the provider finish reason and stream termination. Never log real prompts, keys or chat history when reproducing problems.

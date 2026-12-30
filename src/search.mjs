@@ -1,5 +1,9 @@
 // Shared by the local learning library and the Worker. No external search service.
 const aliases = [
+  [/\b(?:suitetalk rest|rest record api)\b/i,"REST web services"],
+  [/\b(?:externalid|eid:)\b/i,"external id"],
+  [/\b(?:oauth2|oauth 2\.0)\s+m2m/i,"client credentials"],
+  [/बैंक मिलान|बँक ताळमेळ/i,"bank reconciliation"],
   [/\bo2c\b|ऑर्डर टू कैश|ऑर्डर टू कॅश/i, "order to cash"],
   [/\bp2p\b|खरेदी प्रक्रिया|खरीद प्रक्रिया/i, "procure to pay"],
   [/\br2r\b/i, "record to report"],
@@ -155,10 +159,11 @@ export function bestPassages(text, q) {
     score: [...new Set(words(body))].filter((x) => terms.has(x)).length,
   }));
   return ranked
+    .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, 4)
     .sort((a, b) => a.i - b.i)
     .map((x) => x.body)
-    .join("")
+    .join(" … ")
     .trim();
 }
