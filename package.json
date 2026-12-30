@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test tests/chat.test.mjs tests/regression.test.mjs tests/check.test.mjs tests/search.test.mjs tests/playground.test.mjs",
+    "test": "node --test tests/chat.test.mjs tests/regression.test.mjs tests/check.test.mjs tests/search.test.mjs tests/playground.test.mjs tests/finish.test.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy"
   },

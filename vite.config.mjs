@@ -17,7 +17,7 @@ export default defineConfig({
     host: '127.0.0.1',
     cors: false,
     proxy: {
-      '^/api/chat$': {
+      '^/api/(chat|vault)$': {
         target,
         changeOrigin: true,
         headers: { Origin: target }

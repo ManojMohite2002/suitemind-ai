@@ -1,3 +1,8 @@
+import Learn from "./Learn.jsx";
+import CloudPanel from "./Cloud.jsx";
+import { Cloud, GraduationCap } from "lucide-react";
+import { normalize } from "./learn.mjs";
+import "./extras.css";
 import { findLessons } from "./search.mjs";
 
 import React, { useState as state, useRef, useEffect } from "react";
@@ -124,6 +129,32 @@ const components = {
   a: ({ children }) => children,
 };
 function App() {
+  const isLearn = () => location.hash === "#/learn";
+  const [learn, setLearn] = state(isLearn),
+    [progress, setProgress] = state(() => {
+      try {
+        return normalize(JSON.parse(localStorage.suiteProgress));
+      } catch {
+        return normalize();
+      }
+    }),
+    [signed, onSign] = state(null),
+    [cloudVisible, displayCloud] = state(false),
+    [cloudChat, fromCloud] = state(false);
+  const cloud = useRef();
+  function change(p) {
+    setProgress(p);
+    try {
+      localStorage.suiteProgress = JSON.stringify(p);
+    } catch {
+      alert("Progress is only available in this tab.");
+    }
+  }
+  function showCloud() {
+    O(false);
+    displayCloud(true);
+    cloud.current.showModal();
+  }
   const isStudio = () => location.hash === "#/playground";
   const [play, show] = state(isStudio),
     [mounted, mount] = state(isStudio),
@@ -136,13 +167,15 @@ function App() {
     location.hash = "/playground";
   }
   function toChat() {
-    if (isStudio()) location.hash = "/";
+    if (isStudio() || isLearn()) location.hash = "/";
+    setLearn(false);
     show(false);
     O(false);
   }
   useEffect(() => {
     const sync = () => {
       const selected = isStudio();
+      setLearn(isLearn());
       if (selected) mount(true);
       show(selected);
       O(false);
@@ -185,7 +218,7 @@ function App() {
       alert("Browser storage unavailable. Download your chat to keep it.");
     }
   }
-  function switchTo(c) {
+  function switchTo(c, remote = false) {
     toChat();
     if (busy) return;
     follow.current = true;
@@ -196,7 +229,8 @@ function App() {
       M(c.turns.at(-1).m || "Detailed");
       L(c.turns.at(-1).lang || "en");
     }
-    K(!!c);
+    K(!!c && !remote);
+    fromCloud(remote);
     I("");
     O(false);
   }
@@ -288,7 +322,7 @@ function App() {
     [jump, showJump] = state(false);
   const follow = useRef(true);
   useEffect(() => {
-    if (play || !turns.length || !follow.current) return;
+    if (learn || play || !turns.length || !follow.current) return;
     const area = panel.current;
     if (
       turns.at(-1).m === "Developer" &&
@@ -315,7 +349,12 @@ function App() {
     window.addEventListener("resize", resize);
     const key = (e) => {
       if (e.key === "Escape") O(false);
-      if (!isStudio() && (e.metaKey || e.ctrlKey) && e.key === "k") {
+      if (
+        !isStudio() &&
+        !isLearn() &&
+        (e.metaKey || e.ctrlKey) &&
+        e.key === "k"
+      ) {
         e.preventDefault();
         O(false);
         textBox.current?.focus();
@@ -491,6 +530,16 @@ function App() {
           <Plus />
           New chat
         </button>
+        <button
+          className={learn ? "playLink" : ""}
+          onClick={() => {
+            O(false);
+            location.hash = "/learn";
+          }}
+        >
+          <GraduationCap />
+          Learning dashboard
+        </button>
         <button className={play ? "playLink" : ""} onClick={() => studio()}>
           <Code2 />
           Code playground
@@ -550,6 +599,10 @@ function App() {
             ))
           )}
         </nav>
+        <button onClick={showCloud}>
+          <Cloud />
+          Cloud history <em>{signed ? "Signed in" : "Sign in"}</em>
+        </button>
         <label className="persist">
           <Bookmark />
           Save this chat locally
@@ -571,6 +624,19 @@ function App() {
           <ArrowUpRight />
         </a>
       </aside>
+      <dialog ref={cloud} onClose={() => displayCloud(false)}>
+        {cloudVisible && (
+          <CloudPanel
+            {...{ turns, id, busy, progress, change, signed, onSign }}
+            close={() => cloud.current.close()}
+            openChat={(c) => switchTo(c, true)}
+            leave={() => {
+              onSign(null);
+              if (cloudChat) switchTo();
+            }}
+          />
+        )}
+      </dialog>
       <dialog ref={lib}>
         <button onClick={() => lib.current.close()} aria-label="Close">
           <X />
@@ -646,18 +712,20 @@ function App() {
             <PanelLeft />
           </button>
           <b>
-            {play
-              ? "SuiteMind AI"
-              : turns.length
-                ? "Conversation"
-                : "NetSuite workspace"}
+            {learn
+              ? "Learning"
+              : play
+                ? "SuiteMind AI"
+                : turns.length
+                  ? "Conversation"
+                  : "NetSuite workspace"}
           </b>
           {!play && (
             <button title="Open playground" onClick={() => studio()}>
               <Code2 />
             </button>
           )}
-          {!play && turns.length > 0 && (
+          {!play && !learn && turns.length > 0 && (
             <>
               <button
                 title="New chat"
@@ -691,6 +759,26 @@ function App() {
             {dark ? <Sun /> : <Moon />}
           </button>
         </header>
+        {learn && (
+          <Learn
+            progress={progress}
+            change={change}
+            busy={busy}
+            back={toChat}
+            ask={(l) => {
+              toChat();
+              I(
+                "Week " +
+                  l.week +
+                  " — " +
+                  l.title +
+                  ". Explain this lesson with a practical NetSuite example.",
+              );
+              M("Tutorial");
+              requestAnimationFrame(() => textBox.current?.focus());
+            }}
+          />
+        )}
         {mounted && (
           <React.Suspense fallback={<p>Loading editor…</p>}>
             <Playground
@@ -705,7 +793,7 @@ function App() {
         )}
         <EditContext.Provider value={studio}>
           <div
-            style={play ? { display: "none" } : undefined}
+            style={play || learn ? { display: "none" } : undefined}
             className="scroll"
             ref={panel}
             onScroll={(e) => {
@@ -835,7 +923,7 @@ function App() {
               ))
             )}
           </div>
-          {!play && turns.length > 0 && (
+          {!play && !learn && turns.length > 0 && (
             <>
               {jump && (
                 <button className="jump" title="Latest answer" onClick={bottom}>

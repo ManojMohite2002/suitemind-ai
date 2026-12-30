@@ -44,3 +44,11 @@ The response distinguishes live Oracle text, manually reviewed guidance, links f
 Checks run in the browser as you type. Use Validate or Ctrl/Cmd + Enter to check immediately. Click a line-specific issue to jump to its location. The editor does not execute or deploy scripts. Syntax and heuristic checks cannot guarantee that a script will work in your account.
 
 Explain and Debug send the current selection (or the full script if nothing is selected) and optional context to Cloudflare. The 3,000-character request limit includes the analysis instruction. Remove credentials, client data and confidential code before submitting. No AI output is applied automatically.
+
+## Learning and cloud history
+
+Open #/learn to explore 35 lessons across six tracks. Bookmark lessons, mark them complete and try each track's knowledge check. Guest progress stays in this browser.
+
+Cloud history is optional. Store the generated sign-in key in a password manager. Anyone with the key can open the backup and lost keys cannot be recovered. Save or update individual chats (up to 15) and back up progress separately. Sign in with the same key to restore on another device. Signing out leaves local copies on the device.
+
+The browser encrypts backups with AES-GCM before sending them to /api/vault. The Worker stores encrypted snapshots in the SuiteVault Durable Object. AI requests are separate and send prompt content to the model provider. Keep company data and credentials out of prompts.

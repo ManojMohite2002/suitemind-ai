@@ -1,0 +1,310 @@
+.learning {
+  flex: 1;
+  overflow: auto;
+  padding: 32px 4%;
+  min-height: 0;
+}
+.learnInner {
+  max-width: 1000px;
+  margin: auto;
+}
+.learnTitle,
+.next,
+.step,
+.cloudChat,
+.authTabs,
+.sessionBar,
+.signKey,
+.cloudBody h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.learnTitle h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  color: var(--ink);
+  margin: 10px 0 24px;
+}
+.learnTitle small,
+.next small,
+.step small {
+  display: block;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--sub);
+}
+.learnTitle button,
+.quiz button,
+.authTabs button,
+.sessionBar button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13px;
+}
+.next {
+  background:
+    linear-gradient(95deg, #174d42 27%, #163f38bb),
+    url("./valley.svg") center/cover;
+  color: white;
+  padding: 26px 32px;
+  border-radius: 22px;
+  flex-wrap: wrap;
+}
+.next small {
+  color: #b9e7ce;
+}
+.next h2 {
+  margin: 7px 0 14px;
+  font-size: 24px;
+}
+.next button,
+.cloudPrimary {
+  background: #d3f0d6;
+  color: #164332;
+  padding: 10px 16px;
+}
+.next button:hover {
+  background: #fff;
+}
+.meter {
+  width: min(280px, 100%);
+  font-size: 13px;
+}
+.meter strong {
+  font-size: 21px;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  accent-color: #9bdfb4;
+  margin: 12px 0;
+}
+.path {
+  display: grid;
+  grid-template-columns: minmax(210px, 29%) 1fr;
+  gap: 24px;
+  margin-top: 25px;
+}
+.tracks,
+.lessonGroup {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  align-self: start;
+}
+.tracks h2,
+.lessonGroup h2 {
+  margin: 2px 6px 14px;
+}
+.tracks button {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.tracks button small {
+  margin-left: auto;
+}
+.learning [aria-pressed="true"],
+.cloudBody [aria-pressed="true"],
+.authTabs button:hover,
+.quiz button:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.step {
+  gap: 4px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.step a {
+  flex: 1;
+}
+.step svg {
+  width: 16px;
+}
+.step button {
+  font-size: 12px;
+  gap: 5px;
+}
+.step button[aria-pressed="true"] svg {
+  fill: var(--accent);
+  stroke: var(--card);
+}
+.quiz {
+  background: var(--bg);
+  padding: 20px;
+  margin-top: 16px;
+  border-radius: 14px;
+}
+.quiz button {
+  width: 100%;
+  margin-top: 6px;
+  text-align: left;
+}
+.where,
+.cloudBody p {
+  font-size: 13px;
+  color: var(--sub);
+}
+.cloudBody h2 {
+  justify-content: start;
+}
+.cloudBody .exit {
+  float: right;
+}
+.cloudBody fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.cloudBody input:not([type="checkbox"]) {
+  display: block;
+  margin: 9px 0;
+  min-width: 0;
+  flex: 1;
+  cursor: text;
+}
+.cloudBody label {
+  margin-top: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.cloudBody input[type="checkbox"] {
+  width: auto;
+}
+.authTabs button {
+  flex: 1;
+  justify-content: center;
+}
+.cloudBody .cloudPrimary {
+  width: 100%;
+  background: #205e4b;
+  color: white;
+  justify-content: center;
+  margin: 14px 0;
+}
+.cloudBody .cloudPrimary:hover {
+  background: #174435;
+}
+.cloudBody [role="status"] {
+  font-weight: bold;
+  color: var(--accent);
+}
+.cloudChat {
+  border-bottom: 1px solid var(--line);
+}
+.cloudChat button:first-child {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.signKey button,
+.sessionBar button,
+.cloudChat button {
+  float: none;
+}
+.sessionBar {
+  justify-content: flex-start;
+}
+.sessionBar button:first-of-type {
+  margin-left: auto;
+}
+.cloudBody .danger {
+  color: #b44439;
+  font-size: 12px;
+}
+.dark .danger {
+  color: #ffab97;
+}
+@media (max-width: 1050px) {
+  .path {
+    display: block;
+  }
+  .tracks {
+    display: flex;
+    overflow: auto;
+    margin-bottom: 16px;
+    padding: 8px;
+    gap: 4px;
+  }
+  .tracks h2 {
+    display: none;
+  }
+  .tracks button {
+    white-space: nowrap;
+    width: auto;
+    margin: 0;
+  }
+  .learning {
+    padding: 20px 3%;
+  }
+}
+@media (max-width: 680px) {
+  .next {
+    padding: 20px;
+  }
+  .learnTitle button {
+    font-size: 11px;
+    flex: none;
+  }
+  .lessonGroup {
+    padding: 12px;
+  }
+  .step button,
+  .step a {
+    padding: 6px;
+  }
+  .step a {
+    font-size: 13px;
+  }
+  .step a svg,
+  .step button:last-child svg {
+    display: none;
+  }
+  .learning .next h2 {
+    font-size: 20px;
+  }
+  .cloudBody .sessionBar {
+    gap: 5px;
+  }
+  .quiz {
+    padding: 12px;
+  }
+  .cloudBody h2 {
+    font-size: 16px;
+  }
+}
+aside {
+  gap: 2px;
+  padding-top: 16px;
+}
+aside .new {
+  margin: 14px 0 4px;
+}
+aside > button,
+aside > a {
+  padding-block: 10px;
+}
+.history {
+  margin-top: 9px;
+  padding-top: 12px;
+}
+.persist {
+  padding-block: 9px;
+}
+.cloudBody fieldset button {float:none}
+.cloudBody fieldset{display:flex;flex-direction:column;gap:6px}
+.cloudBody fieldset>*{min-width:0}
+.cloudBody fieldset label>input:not([type=checkbox]){flex-basis:100%}
+.cloudBody h3{font-size:15px;margin:10px 0 0}
+.cloudBody .cloudPrimary{margin:8px 0}
+.cloudBody fieldset p{margin:5px 0}
+.cloudChat button:first-child{max-width:calc(100% - 45px)}
+.cloudBody .danger{align-self:flex-start}
+.cloudBody{overflow-wrap:anywhere}

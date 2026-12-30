@@ -21,7 +21,7 @@ const modes = {
     "Ask one interview question at a time. On follow-up, assess the technical answer against explicit criteria, give a model answer and a deeper question. Do not evaluate personal traits.",
 };
 export const privateData = (s) =>
-  /-----BEGIN|\b(?:password|secret|api[_ -]?key|authorization|token)\s*[:=]\s*\S+|\bBearer\s+[\w.-]{8,}|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b\d{10,}\b/i.test(
+  /sm1_[A-Za-z0-9_-]{43}|-----BEGIN|\b(?:password|secret|api[_ -]?key|authorization|token)\s*[:=]\s*\S+|\bBearer\s+[\w.-]{8,}|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b\d{10,}\b/i.test(
     s,
   );
 export function service(catalog, notes, read = passage) {
