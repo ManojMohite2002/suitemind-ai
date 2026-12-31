@@ -7,7 +7,11 @@ import catalog from "../src/lessons.json";
 import notes from "./notes.json";
 const chat = service(catalog, notes);
 const pages = "https://manojmohite2002.github.io";
+import { collect, expireSQL } from "./collector.mjs";
 export default {
+  async scheduled(_event, env) {
+    await env.ANALYTICS.prepare(expireSQL).run();
+  },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method !== "OPTIONS" && url.pathname.startsWith("/api/")) {
@@ -48,10 +52,13 @@ export default {
     const cloud = url.pathname === "/api/vault";
     if (cloud && ![pages, url.origin].includes(req.headers.get("origin")))
       return new Response(null, { status: 403 });
-    const handler = cloud
-      ? vaultRequest
-      : (request, bindings) => chat(request, bindings, true);
-    if (!cloud && url.pathname !== "/api/chat")
+    const metrics = url.pathname === "/api/metrics";
+    const handler = metrics
+      ? collect
+      : cloud
+        ? vaultRequest
+        : (request, bindings) => chat(request, bindings, true);
+    if (!metrics && !cloud && url.pathname !== "/api/chat")
       return new Response("Not found", { status: 404 });
     if (req.headers.get("origin") !== pages) return handler(req, env);
     const cors = {

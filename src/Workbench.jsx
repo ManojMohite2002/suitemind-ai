@@ -1,3 +1,4 @@
+import { track } from "./analytics.mjs";
 import { authorize } from "./Privacy.jsx";
 import { Capacity, limited, counted } from "./Capacity.jsx";
 import React, { useEffect, useState as state, useMemo, useRef } from "react";
@@ -163,6 +164,7 @@ function Documents({ lang }) {
         throw Error(
           "No selectable text found. Try a text-based PDF or TXT file.",
         );
+      track({ kind: "use", feature: "Documents" });
       save({ name: file.name, count: pages.length, unit, chunks });
     } catch (e) {
       tell(e.message);
@@ -282,7 +284,10 @@ function Architecture({ lang }) {
         <button
           className="solid"
           disabled={!text.trim()}
-          onClick={() => update(blueprint(text))}
+          onClick={() => {
+            track({ kind: "use", feature: "Architecture" });
+            update(blueprint(text));
+          }}
         >
           <Workflow />
           Generate diagram
@@ -497,6 +502,7 @@ function Coach({ lang, progress }) {
             className="solid"
             disabled={!draft.trim()}
             onClick={() => {
+              track({ kind: "use", feature: "Interview" });
               grade(draft);
               score([
                 ...scores,
@@ -705,6 +711,7 @@ function Sandbox() {
                   typeof data.record !== "string"
                 )
                   throw Error();
+                track({ kind: "use", feature: "Sandbox" });
                 set(data);
               } catch {
                 show("Choose a SuiteMind sandbox field list.");

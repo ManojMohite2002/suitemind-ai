@@ -5,12 +5,15 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test tests/chat.test.mjs tests/regression.test.mjs tests/check.test.mjs tests/search.test.mjs tests/playground.test.mjs tests/finish.test.mjs tests/quality.test.mjs tests/seven.test.mjs tests/desk.test.mjs tests/budget.test.mjs tests/privacy.test.mjs",
+    "test": "node --test tests/chat.test.mjs tests/regression.test.mjs tests/check.test.mjs tests/search.test.mjs tests/playground.test.mjs tests/finish.test.mjs tests/quality.test.mjs tests/seven.test.mjs tests/desk.test.mjs tests/budget.test.mjs tests/privacy.test.mjs tests/metrics.test.mjs",
     "sandbox": "node tools/sandbox.mjs",
     "smoke": "node tests/smoke.mjs",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
-    "audit:model": "node tools/model-audit.mjs"
+    "audit:model": "node tools/model-audit.mjs",
+    "report:daily": "wrangler d1 execute suitemind-beta-metrics --remote --command \"SELECT day,metric,label,total,CASE WHEN metric='outcome' THEN round(seconds*1.0/total,1) END AS avg_seconds FROM daily_metrics ORDER BY 1 DESC,2,4 DESC\"",
+    "report:weekly": "wrangler d1 execute suitemind-beta-metrics --remote --command \"SELECT week_start,metric,label,total,CASE WHEN metric='outcome' THEN round(seconds*1.0/total,1) END AS avg_seconds FROM weekly_metrics ORDER BY 1 DESC,2,4 DESC\"",
+    "report:monthly": "wrangler d1 execute suitemind-beta-metrics --remote --command \"SELECT month,metric,label,total,CASE WHEN metric='outcome' THEN round(seconds*1.0/total,1) END AS avg_seconds FROM monthly_metrics ORDER BY 1 DESC,2,4 DESC\""
   },
   "dependencies": {
     "@codemirror/lang-javascript": "^6.2.5",

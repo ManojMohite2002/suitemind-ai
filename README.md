@@ -96,4 +96,19 @@ Open [Privacy & terms](https://manojmohite2002.github.io/suitemind-ai/#/privacy)
 
 Device reset removes local chats, progress, theme and this tab's activity on the current origin. Repeat on other sites or browsers. Close other tabs first. Keep your sign-in key and separately delete optional backups in Cloud history before discarding it. Downloaded copies are outside the app.
 
-The Worker checks origins and applies an outer 90 requests per minute per IP guard in addition to chat and vault limits. Shared networks can hit limits. Keep noindex during the pilot. Before wider promotion verify the contact route, review the notices for your intended users and check live AI capacity. No admin analytics or feedback collection is enabled.
+The Worker checks origins and applies an outer 90 requests per minute per IP guard in addition to chat and vault limits. Shared networks can hit limits. Keep noindex during the pilot. Before wider promotion verify the contact route, review the notices for your intended users and check live AI capacity. Feedback collection remains disabled.
+
+## Opt-in beta analytics
+
+In Privacy & terms, select **Share anonymous analytics** to participate for this tab. Stop sharing there at any time. Clearing device data also stops sharing. Consent is independent of AI permission. No prior activity is replayed. No reporting endpoint is publicly exposed.
+
+With Cloudflare D1 access, run `npm run report:daily`, `npm run report:weekly` or `npm run report:monthly` from the project folder. These are read-only queries on the deployed database. Daily rows use UTC. Weeks begin Monday. Periods can be incomplete at either end of the retention window.
+
+- session counts opt-ins once per tab storage context, not unique people. For a LinkedIn campaign use the link https://manojmohite2002.github.io/suitemind-ai/?utm_source=linkedin before any hash. Allowed tags are linkedin, portfolio and github. Without a tag, browser referrer restrictions may classify a visit as Direct.
+- requests counts completed attempts by tool including errors. outcome counts model replies, reviewed facts, reference fallbacks, unanswered attempts and errors, with average client time rounded from whole seconds capped at 90. These are separate breakdowns of the same attempts. Do not add them together. Check /api/status for shared AI budget usage.
+- topic uses a browser keyword estimate for chat only. use counts selected local actions (document load, diagram generation, practice review, sandbox import and learning navigation).
+- Reports reflect voluntary browser submissions. Failures, blockers and automated submissions can skew results. Do not use them for billing or verified accuracy.
+
+The database holds daily category totals only. A scheduled Worker at 00:12 UTC removes days older than the current and preceding 89 UTC dates. The cleanup query is in server/collector.mjs. Revoke consent to stop future submissions. No identifier exists to delete a single person's past contributions. Infrastructure backup retention is separate.
+
+For a separate environment bind your own D1 database as ANALYTICS and apply analytics/schema.sql. The local Vite proxy uses the production Worker, so keep sharing off during development. Run npm test for isolated SQLite tests.

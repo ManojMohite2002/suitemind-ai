@@ -16,6 +16,8 @@
   "ai": {
     "binding": "AI",
   },
+  "d1_databases": [{"binding":"ANALYTICS","database_name":"suitemind-beta-metrics","database_id":"c3cbb506-7e90-41b3-a882-27e4f696e9dc"}],
+  "triggers":{"crons":["12 0 * * *"]},
   "ratelimits": [
     {"name":"EDGE_LIMIT","namespace_id":"74263","simple":{"limit":90,"period":60}},
     {

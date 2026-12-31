@@ -1,3 +1,4 @@
+import { consent, enabled } from "./analytics.mjs";
 import React, { useEffect, useRef, useState } from "react";
 import { privateData, clearDevice } from "./privacy.mjs";
 import "./privacy.css";
@@ -26,6 +27,7 @@ export function authorize(kind, ...parts) {
   );
 }
 export function Privacy() {
+  const [stats, setStats] = useState(enabled);
   const dialog = useRef(),
     pending = useRef();
   const [kind, set] = useState(""),
@@ -93,7 +95,8 @@ export function Privacy() {
             </button>
           </div>
           <p>
-            By sending, you accept the beta terms below. Cancel to keep working
+            Analytics are optional and managed separately in Privacy & terms. By
+            sending, you accept the beta terms below. Cancel to keep working
             locally.
           </p>
         </>
@@ -103,6 +106,23 @@ export function Privacy() {
           <button className="agree" onClick={() => finish()}>
             Done
           </button>
+          <h3>Optional anonymous analytics</h3>
+          <p>
+            Share this tab’s broad traffic source, feature usage, chat topics,
+            response outcomes and rounded wait times. No question text or
+            visitor ID is saved in the analytics database.
+          </p>
+          <button
+            aria-pressed={stats}
+            onClick={() => setStats(consent(!stats))}
+          >
+            {stats ? "Stop sharing analytics" : "Share anonymous analytics"}
+          </button>
+          <p role="status">
+            {stats
+              ? "Sharing for this tab. Stop at any time."
+              : "Off. All tools remain available."}
+          </p>
           <h3>AI permissions</h3>
           <p>
             {allowed.size
@@ -126,7 +146,7 @@ export function Privacy() {
         </>
       )}
       <details open={!kind} key={kind}>
-        <summary>Privacy policy · version 1</summary>
+        <summary>Privacy policy · version 2</summary>
         <p>
           Manoj Mohite operates this independent educational beta. GitHub Pages
           and Cloudflare handle network requests, including IP addresses. We use
@@ -139,6 +159,16 @@ export function Privacy() {
           AI receives selected passages. Other AI tools send your submitted
           work. Even reference-only chat sends your question to the Worker. The
           app does not maintain a central chat log or advertising profiles.
+        </p>
+        <p>
+          Optional analytics are off by default. The setting lasts for this tab.
+          If you opt in, Cloudflare receives short category labels and rounded
+          durations. We add these to separate daily totals in D1, without
+          storing IP addresses, identifiers, URLs, filenames or message text in
+          the analytics database. Totals are scheduled for removal after 90 UTC
+          days. Providers may maintain recovery copies. Stopping sharing
+          prevents future events. We cannot isolate your contribution to past
+          totals.
         </p>
         <p>
           Saved chats (optional), learning progress and theme stay in this
@@ -206,6 +236,7 @@ export function Privacy() {
                 )
               ) {
                 try {
+                  consent(false);
                   clearDevice(localStorage, sessionStorage);
                   location.reload();
                 } catch {

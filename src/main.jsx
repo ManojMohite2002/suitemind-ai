@@ -1,3 +1,5 @@
+import { classify } from "./metrics.mjs";
+import { track } from "./analytics.mjs";
 import { authorize, Privacy } from "./Privacy.jsx";
 import { privateData, safeSource } from "./privacy.mjs";
 import { Capacity, limited, counted } from "./Capacity.jsx";
@@ -195,6 +197,7 @@ function App() {
       navigate(pageKey());
       const selected = isStudio();
       setLearn(isLearn());
+      if (isLearn()) track({ kind: "use", feature: "Learning" });
       if (selected) mount(true);
       show(selected);
       O(false);
@@ -330,6 +333,7 @@ function App() {
         performance.now() - began,
         t.sourceMode || "model",
         !t.error,
+        classify(q),
       );
       update();
       B(false);

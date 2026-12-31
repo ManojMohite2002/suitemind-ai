@@ -261,7 +261,10 @@ export function readStats() {
     return [];
   }
 }
-export function recordActivity(type, ms, source, ok = true) {
+import { track } from "./analytics.mjs";
+import { responseEvent } from "./metrics.mjs";
+export function recordActivity(type, ms, source, ok = true, topic = "Other") {
+  track(responseEvent(type, ms, source, ok, topic));
   try {
     sessionStorage.setItem(
       "sm.activity",
