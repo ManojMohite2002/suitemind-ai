@@ -40,7 +40,7 @@ for (const [q, pattern, source] of [
     );
     const answer = await streamText(r, () => {});
     const ok =
-      r.headers.get("X-SuiteMind-Revision") === "quality-4" &&
+      r.headers.get("X-SuiteMind-Revision") === "quality-5" &&
       !r.headers.get("X-Answer-Mode") &&
       pattern.test(answer) &&
       !answer.includes("Check before relying") &&

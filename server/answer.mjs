@@ -5,9 +5,47 @@ import {
   unitAnswer,
   lookup,
 } from "./library.mjs";
+import { parse } from "acorn";
 import { review } from "./check.mjs";
 
 const local = [
+  [
+    /sandbox|सैंडबॉक्स|सँडबॉक्स/i,
+    "sandbox",
+    "Sandbox में आप असली कामकाज को बदले बिना नए बदलाव जाँच सकते हैं। परीक्षण से पहले ईमेल और बाहरी सेवाओं की सेटिंग जाँचें।",
+    "Sandbox मध्ये प्रत्यक्ष कामकाजावर परिणाम न करता बदल तपासता येतात. चाचणीपूर्वी ईमेल आणि बाह्य सेवांची जोडणी तपासा.",
+  ],
+  [
+    /sales order|बिक्री आदेश|विक्री आदेश/i,
+    "sales order",
+    "Sales Order में ग्राहक का ऑर्डर दर्ज होता है। इससे अपने आप खाते में रकम दर्ज नहीं होती। उधार बिक्री में Invoice बनने पर ग्राहक की देनदारी दर्ज होती है।",
+    "Sales Order मध्ये ग्राहकाची मागणी नोंदवली जाते. यामुळे खात्यात लगेच रक्कम नोंदवली जात नाही. उधारीचे बिल तयार केल्यावर ग्राहकाकडून येणे असलेली रक्कम नोंदवली जाते.",
+  ],
+  [
+    /suitelet|सूटलेट/i,
+    "Suitelet",
+    "Suitelet सर्वर पर चलता है। इसका onRequest फ़ंक्शन GET या POST अनुरोध लेकर जवाब भेजता है। उदाहरण के लिए, कर्मचारी को एक फ़ॉर्म दिखाया जा सकता है।",
+    "Suitelet सर्व्हरवर चालते. त्यातील onRequest फंक्शन GET किंवा POST विनंती स्वीकारून उत्तर पाठवते. उदाहरणार्थ, कर्मचाऱ्याला फॉर्म दाखवता येतो.",
+  ],
+  [
+    /map.?reduce|मैप रिड्यूस|मॅप रिड्यूस/i,
+    "Map/Reduce",
+    "Map/Reduce बड़े काम को छोटे हिस्सों में बाँटता है। getInputData के बाद map और reduce में से कम से कम एक ज़रूरी है। shuffle एक जैसी कुंजियों को अपने आप समूहों में रखता है। अंत में summarize वैकल्पिक है।",
+    "Map/Reduce मोठे काम लहान भागांत विभागते. getInputData नंतर map आणि reduce यांपैकी किमान एक आवश्यक आहे. shuffle समान कळांच्या नोंदी आपोआप एकत्र करते. शेवटी summarize ऐच्छिक आहे.",
+  ],
+  [
+    /workflow|suiteflow|वर्कफ्लो|वर्कफ़्लो/i,
+    "SuiteFlow",
+    "SuiteFlow में नियम बनाकर काम के चरण तय कर सकते हैं। उदाहरण के लिए, तय सीमा से बड़े खरीद आदेश को प्रबंधक की मंज़ूरी के लिए भेजें।",
+    "SuiteFlow मध्ये नियम वापरून कामाचे टप्पे ठरवता येतात. उदाहरणार्थ, ठरावीक मर्यादेपेक्षा मोठा खरेदी आदेश व्यवस्थापकाकडे मंजुरीसाठी पाठवता येतो.",
+  ],
+  [
+    /credit memo|क्रेडिट मेमो/i,
+    "credit memo",
+    "Credit Memo से ग्राहक की बकाया राशि घट सकती है। ₹500 के बिल पर ₹100 का क्रेडिट लगाने से ₹400 बाकी रहते हैं।",
+    "Credit Memo बिलाला लागू केल्यावर ग्राहकाची थकबाकी कमी होते. ₹500 च्या बिलावर ₹100 जमा केल्यास ₹400 बाकी राहतात.",
+  ],
+
   [
     /ग्राहक.*(?:थकीत|बाकी|बकाया)|receivables aging|overdue|past due|बकाया.*इनवॉइस/i,
     "A/R Aging",
@@ -15,13 +53,13 @@ const local = [
     "ग्राहकाकडून येणे बाकी असलेली रक्कम A/R Aging Summary अहवालात दिसते. उदाहरणार्थ, १० मेपर्यंत देय असलेले बिल ११ मेलाही न भरल्यास ते थकीत आहे.",
   ],
   [
-    /विक्रेता|आपूर्तिकर्ता|पुरवठादार|vendor bill|vendor payment/i,
+    /विक्रेता.*(?:भुगतान|बिल)|आपूर्तिकर्ता.*भुगतान|पुरवठादार.*(?:बिल|देय)|vendor bill|vendor payment/i,
     "Vendor Payment",
     "विक्रेता का बिल चुकाने पर देनदारी घटती है। ₹500 के बिल पर ₹200 चुकाने से ₹300 बाकी रहते हैं।",
     "पुरवठादाराचे बिल भरल्यावर देणे कमी होते. ₹500 पैकी ₹200 भरले तर ₹300 देणे राहते.",
   ],
   [
-    /साठा|स्टॉक|आरक्षित|inventory|on.hand|available stock/i,
+    /साठा|स्टॉक|आरक्षित|available inventory|inventory availability|on.hand|available stock/i,
     "available quantity",
     "गोदाम में 100 इकाइयाँ हैं और 20 पहले से आरक्षित हैं। माल अभी गोदाम में है, लेकिन नए ऑर्डर के लिए केवल 80 इकाइयाँ उपलब्ध हैं।",
     "गोदामात 100 नग आहेत. 20 नग आधीच्या ऑर्डरसाठी राखीव आहेत. ते अजून गोदामात आहेत, पण नवीन ऑर्डरसाठी फक्त 80 नग उपलब्ध आहेत.",
@@ -78,10 +116,45 @@ const labels = {
   hi: "संदर्भ मोड · AI उपलब्ध नहीं है",
   mr: "संदर्भ मोड · AI उपलब्ध नाही",
 };
+const practiceNotes = [
+  [
+    /\b(?:hallucinat\w*|unsupported (?:facts?|claims?)|factual (?:invention|error)s?)\b/i,
+    "Check each draft against an approved source. Divide the number of drafts containing at least one unsupported claim by the total reviewed, then multiply by 100. Count each draft once. Track severity separately.",
+  ],
+  [
+    /\b(?:embedding|vectoriz\w+|vector)s?\b.*(?:privacy|anonymous|anonymi\w+|sensitive)/i,
+    "Embedding text is not a guarantee of anonymity. Minimize the input and protect stored vectors with the same access and retention controls as sensitive source material.",
+  ],
+  [
+    /(?:bank|payment).{0,40}(?:change|update|instruction)|(?:change|update).{0,40}(?:bank|payment)/i,
+    "For changes to supplier payment details, require an authorized human reviewer and verify the request using a known independent contact channel before making any change. Model confidence cannot authorize payment changes.",
+  ],
+  [
+    /untrusted|prompt injection/i,
+    "Treat imported text as data. Separate instructions from source material, allow only approved tools and require human confirmation for consequential changes.",
+  ],
+];
+export function practiceGuide(q) {
+  return practiceNotes.find(([match]) => match.test(q))?.[1] || "";
+}
 export function emergency({ refs, guide, lang, translated, mode, q, headers }) {
-  const title = labels[lang];
+  const title =
+    headers["X-AI-Status"] === "verification" && lang === "en"
+      ? "Reference mode · generated draft failed a validation check"
+      : labels[lang];
+  const practice =
+    lang === "en" && practiceNotes.find(([test]) => test.test(q));
+  if (practice)
+    return referenceResponse(
+      headers,
+      [],
+      title + "\n\n**Engineering guidance**\n\n" + practice[1],
+      "reference",
+    );
   if (
-    /\b(?:your|my|our) (?:live |production )?(?:account|tenant)\b/i.test(q) &&
+    /\b(?:can you|are you able to|please|directly)\b.{0,80}\b(?:your|my|our) (?:live |production )?(?:account|tenant)\b/i.test(
+      q,
+    ) &&
     lang === "en"
   )
     return referenceResponse(
@@ -105,7 +178,7 @@ export function emergency({ refs, guide, lang, translated, mode, q, headers }) {
       : 2,
   );
   const lines = selected.map((g) => "**" + g.title + "**\n\n" + g.text);
-  if (!lines.length) {
+  if (!lines.length && /week\s*\d+|lesson|study note/i.test(q)) {
     const lesson = refs.find((r) => r.kind === "Study notes" && r.preview);
     if (lesson) lines.push(lesson.title + "\n\n" + lesson.preview + "…");
   }
@@ -171,6 +244,20 @@ export function direct(q, lang, mode, headers, refs) {
 export async function checked(generate, messages, isFragment, lang) {
   const validate = (t) => {
     const errors = issues(t);
+    const prompt = messages.at(-1)?.content || "";
+    if (
+      lang === "en" &&
+      /workflow|suiteflow/i.test(prompt) &&
+      /release status|new instances|initiation status|not initiating|suspended/i.test(
+        prompt,
+      ) &&
+      (!/release status/i.test(t) ||
+        !/not initiating|released|suspended|testing/i.test(t))
+    ) {
+      errors.push(
+        "Use the actual Release Status field and relevant NetSuite values. Explain which modes allow new instances.",
+      );
+    }
     if (isFragment) {
       const code = t
         .trim()
@@ -180,6 +267,14 @@ export async function checked(generate, messages, isFragment, lang) {
       if (/define\s*\(|@NScriptType/.test(code))
         errors.push("Only one expression.");
       errors.push(...review(code, true));
+      if (
+        !errors.length &&
+        /\b(?:one|single|only|just)\b/i.test(messages.at(-1)?.content || "")
+      ) {
+        const { body } = parse(code, { ecmaVersion: 2022 });
+        if (body.length !== 1 || body[0].type !== "ExpressionStatement")
+          errors.push("Return only a single expression.");
+      }
     }
     if (
       lang !== "en" &&

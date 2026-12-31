@@ -2,6 +2,7 @@ import { fragment } from "./library.mjs";
 import {
   checked,
   languageRule,
+  practiceGuide,
   translation,
   direct,
   emergency,
@@ -39,7 +40,7 @@ export function service(catalog, notes, read = passage) {
   return async (request, env) => {
     const headers = {
       "Cache-Control": "no-store",
-      "X-SuiteMind-Revision": "quality-4",
+      "X-SuiteMind-Revision": "quality-5",
       "X-Content-Type-Options": "nosniff",
     };
     const fail = (status) =>
@@ -184,6 +185,7 @@ export function service(catalog, notes, read = passage) {
       const snippet = fragment(q) && mode !== "Quick";
       const instructions = [
         languageRule(lang),
+        practiceGuide(q),
         translated
           ? "Language example, use only if relevant: " +
             translated[lang === "hi" ? 2 : 3]
@@ -247,7 +249,7 @@ export function service(catalog, notes, read = passage) {
       const needsChecks =
         snippet ||
         lang !== "en" ||
-        /\b(?:governance|units|method|api|suitelet|netsuite limit|entry point|record\.|search\.|llm\.|page size)\b/i.test(
+        /\b(?:governance|units|method|api|workflow|suiteflow|suitelet|netsuite limit|entry point|record\.|search\.|llm\.|page size)\b/i.test(
           q,
         );
       if (complete || rules.length || needsChecks) {
@@ -302,11 +304,13 @@ export function service(catalog, notes, read = passage) {
     } catch (error) {
       const reason = String(error?.message || "");
       headers["X-AI-Status"] =
-        /neuron|quota|daily limit|free allocation|3036/i.test(reason)
-          ? "quota"
-          : /deadline/i.test(reason)
-            ? "timeout"
-            : "unavailable";
+        reason === "Verification failed"
+          ? "verification"
+          : /neuron|quota|daily limit|free allocation|3036/i.test(reason)
+            ? "quota"
+            : /deadline/i.test(reason)
+              ? "timeout"
+              : "unavailable";
       if (headers["X-AI-Status"] === "quota")
         quotaBackoffUntil = Date.now() + 60000;
       if (backup) return emergency(backup);

@@ -14,7 +14,7 @@ export const knowledge = [
     "Approval and item commitment are not shipment. Fulfillment records shipping from the source. Track the shipped quantity in transit until destination receipt. For example, fulfill 8 of 10 and receive 5 of those 8: 3 remain in transit, 2 have not shipped.",
   ],
   [
-    /external[ -]?id|upsert|duplicate.*order|order.*(?:timeout|retry)|timeout.*order|idempoten/i,
+    /external[ -]?id|external (?:record )?key|\bput\b.*(?:record|rest)|rest.*\bput\b|upsert|duplicate.*order|order.*(?:timeout|retry)|timeout.*order|idempoten/i,
     "REST web services upsert",
     "article_0807093604",
     "For supported REST web services records, PUT with an external ID can create OR update. This is not a generic RESTlet guarantee. Persist a stable operation key before sending. On timeout or duplicate ID, look up that same key, compare payload and status before confirming. Stop on mismatches or uncertain outcomes. Never blindly overwrite. Retry only transient failures with bounds and backoff.",
@@ -26,10 +26,10 @@ export const knowledge = [
     "Check target record type and subtype, event initiation (create versus update), execution context and initiation conditions. Never require a particular submit trigger for every workflow. Entering a state happens after initiation. Compare a UI creation with an integration creation under the affected role. Use a workflow for supported declarative approvals and a script when custom logic or APIs require it.",
   ],
   [
-    /workflow.*(?:start|release|run|trigger)|suiteflow.*(?:start|release|run|trigger)/i,
+    /workflow|suiteflow/i,
     "Workflow release status",
     "section_N2779229",
-    "Check release status and testing eligibility before debugging state actions. Compare an eligible test with a failing case and inspect workflow history.",
+    "Check Release Status on the workflow definition. Suspended stops new and running instances. Not Initiating blocks new starts but lets existing instances continue. Testing permits owner initiation only and excludes scheduled workflows. Released allows eligible users and scheduled execution subject to conditions and context. Active and Inactive are not the four Release Status options.",
   ],
   [
     /restlet.*(?:role|access|permission|admin|audience|403)|(?:role|access|403).*restlet|deployment audience/i,

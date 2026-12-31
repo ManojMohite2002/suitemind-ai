@@ -279,6 +279,7 @@ function App() {
         }[r.status];
         throw Error();
       }
+      t.aiStatus = r.headers.get("X-AI-Status");
       t.sourceMode = r.headers.get("X-Answer-Mode");
       t.refs = JSON.parse(
         decodeURIComponent(r.headers.get("X-Reading") || "[]"),
@@ -867,6 +868,15 @@ function App() {
                   >
                     {t.a}
                   </Markdown>
+                  {t.aiStatus === "quota" && (
+                    <small className="origin">
+                      {t.lang === "hi"
+                        ? "आज की AI सीमा पूरी हुई।"
+                        : t.lang === "mr"
+                          ? "आजची AI मर्यादा संपली आहे."
+                          : "Daily AI allowance reached. Try generated answers again after 00:00 UTC."}
+                    </small>
+                  )}
                   {t.error && <p role="alert">{t.error}</p>}
                   {!t.a && !t.error && (
                     <p role="status">

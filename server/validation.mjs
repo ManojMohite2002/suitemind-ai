@@ -28,5 +28,33 @@ export function issues(text) {
     )
   )
     list.push("Check N/search page size against Oracle.");
+  for (const [subject, limit, expected] of [
+    [
+      "Suitelet",
+      /\bsuitelet(?: execution)? (?:has|allows|is limited to|limit is|can use)(?: a)?(?: maximum of| up to)? ([\d,]+) (?:usage )?units/gi,
+      1000,
+    ],
+    [
+      "Scheduled script",
+      /\bscheduled script(?: execution)? (?:has|allows|is limited to|limit is|can use)(?: a)?(?: maximum of| up to)? ([\d,]+) (?:usage )?units/gi,
+      10000,
+    ],
+    [
+      "Map/Reduce",
+      /persisted data (?:limit is|is capped at|is limited to) ([\d,]+)\s*MB/gi,
+      200,
+    ],
+  ]) {
+    for (const m of text.matchAll(limit)) {
+      if (Number(m[1].replaceAll(",", "")) !== expected)
+        list.push("Verify " + subject + " limit. Expected " + expected + ".");
+    }
+  }
+  if (
+    /\bsuitelet.{0,30}(?:no fixed|unlimited) (?:hard )?(?:usage|governance)/i.test(
+      text,
+    )
+  )
+    list.push("Suitelet limit is 1000 units.");
   return list;
 }

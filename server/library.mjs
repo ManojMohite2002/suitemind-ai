@@ -13,6 +13,9 @@ const synonyms = (s) =>
     .replace(/\ba p\b/g, "ap")
     .replace(/\brec /g, "record ")
     .replace(/\bnon transaction/g, "nontransaction")
+    .replace(/\blimiting\b/g, "limit")
+    .replace(/\bapplications?\b/g, "application")
+    .replace(/\bvs\.?\b/g, "versus")
     .replace(/\b(?:a|an|the|my|our|this|your)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim()
@@ -55,7 +58,12 @@ export function lookup(q) {
       const score =
         (exact ? 15 + Math.min(15, exact.length) : 0) +
         overlap.reduce((n, w) => n + weight(w), 0) / Math.sqrt(tokens.size) +
-        (api.includes(aliases[0]) ? 45 : 0);
+        (api.includes(aliases[0]) ? 45 : 0) +
+        (exact &&
+        /[.(]/.test(c.title) &&
+        (aliases[0] === exact || aliases[0].endsWith(" " + exact))
+          ? 18
+          : 0);
       const strong =
         !!exact ||
         (overlap.length >= 2 &&
@@ -125,7 +133,10 @@ export function expression(q) {
         : /invoice/i.test(q)
           ? "INVOICE"
           : "";
-  if (/current user|current role|user.s role/i.test(q))
+  if (
+    /current user|current role|user.s role/i.test(q) &&
+    /\bid\b|role/i.test(q)
+  )
     code = "runtime.getCurrentUser()." + (/role/i.test(q) ? "role" : "id");
   else if (/\bload(?:ing)?\b/i.test(q) && type && id)
     code =
@@ -144,9 +155,11 @@ export function expression(q) {
       (/\binactive\b/i.test(q) ? "T" : "F") +
       '"]]})';
   else if (field && /\bset(?:ting)?\b/i.test(q) && !line) {
-    const val = q.match(
-      /\bto\s+["']?([\p{L}\d _-]{1,50}?)(?=["'.!?,\n]|\s+on rec\b|$)/iu,
-    );
+    const val = q
+      .slice(q.search(/\bset(?:ting)?\b/i))
+      .match(
+        /\bmemo(?:\s+field)?\s+(?:to|as)\s+["']?([\p{L}\d _-]{1,50}?)(?=["'.!?,\n]|\s+on rec\b|$)/iu,
+      );
     if (val && field === "memo")
       code =
         "rec.setValue({fieldId: " +
@@ -167,7 +180,10 @@ export function expression(q) {
         '", line: ' +
         row +
         "})";
-  } else if (field && !/line|row|update|delete|search/i.test(q))
+  } else if (
+    field &&
+    !/line|row|update|delete|search|sublist|text|set|change/i.test(q)
+  )
     code = "rec.getValue({fieldId: " + body + "})";
   return code && !review(code, true).length ? code : "";
 }

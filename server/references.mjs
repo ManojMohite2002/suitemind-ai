@@ -90,6 +90,19 @@ export function relevant(question, previous, catalog, notes) {
     : previous;
   const topic = selectTopic(question, context);
   const raw = [...lookup(topic), ...guidance(topic)];
+  const promote = (pattern) =>
+    raw.sort(
+      (a, b) => Number(pattern.test(b.title)) - Number(pattern.test(a.title)),
+    );
+  if (/\bPUT\b/.test(topic) || /upsert|http put|put request/i.test(topic))
+    promote(/upsert/i);
+  if (
+    /workflow|suiteflow/i.test(topic) &&
+    /initiat|release|status|start|instance/i.test(topic)
+  )
+    promote(/release status/i);
+  if (/transform|convert.*(?:record|order|invoice)/i.test(topic))
+    promote(/record\.transform/i);
   const guide = raw
     .filter((g, i) => raw.findIndex((x) => x.url === g.url) === i)
     .slice(0, 6);

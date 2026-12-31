@@ -92,3 +92,182 @@ test("2.1 is not the record ID", () =>
     ),
     /id: 139/,
   ));
+
+test("memo values exclude imperative text", () => {
+  assert.equal(
+    expression("Write one expression to set memo to Delivered on rec."),
+    'rec.setValue({fieldId: "memo", value: "Delivered"})',
+  );
+});
+test("usage claims checked against hard limits", () => {
+  for (const claim of [
+    "A Suitelet execution allows 999 units",
+    "A scheduled script can use 1000 units",
+    "Persisted data is capped at 500 MB",
+  ])
+    assert.ok(issues(claim).length);
+  assert.deepEqual(issues("Suitelet limit is 1,000 units"), []);
+});
+test("enforce a single expression on correction", async () => {
+  await assert.rejects(
+    checked(
+      async () => "rec.getValue({fieldId:'memo'}); rec.save()",
+      [{ role: "user", content: "Give one expression" }],
+      true,
+      "en",
+    ),
+  );
+});
+test("single method match outranks a general mode", () =>
+  assert.match(lookup("selectLine in dynamic mode")[0].title, /selectLine/));
+test("one quota error pauses new AI calls, while direct facts still work", async () => {
+  let count = 0;
+  const origin = "https://example.org",
+    chat = service([], [], async () => "");
+  const invoke = (q) =>
+    chat(
+      new Request(origin + "/api/chat", {
+        method: "POST",
+        headers: { origin, "content-type": "application/json" },
+        body: JSON.stringify({ q, lang: "en", mode: "Quick" }),
+      }),
+      {
+        LIMIT: { limit: () => ({ success: true }) },
+        AI: {
+          run: () => {
+            count++;
+            throw Error("neuron quota");
+          },
+        },
+      },
+    );
+  for (const q of ["record.copy", "record.create"]) {
+    const r = await invoke(q);
+    assert.equal(r.headers.get("X-AI-Status"), "quota");
+    assert.match(await streamText(r, () => {}), /Reference mode/);
+  }
+  assert.equal(
+    (await invoke("what is record.load usage?")).headers.get("X-Answer-Mode"),
+    "unit-table",
+  );
+  assert.equal(count, 1);
+});
+test("model messages are grounded, user instructions stay separate", async () => {
+  const origin = "https://example.org",
+    q = "What does record.save return?";
+  let messages;
+  const r = await service(
+    [],
+    [],
+    async () => "Test excerpt about save",
+  )(
+    new Request(origin + "/api/chat", {
+      method: "POST",
+      headers: { origin, "content-type": "application/json" },
+      body: JSON.stringify({ q, lang: "en", mode: "Detailed" }),
+    }),
+    {
+      LIMIT: { limit: () => ({ success: true }) },
+      AI: {
+        run: (_, req) => {
+          messages = req.messages;
+          return { response: "Numeric internal ID." };
+        },
+      },
+    },
+  );
+  assert.equal(await streamText(r, () => {}), "Numeric internal ID.");
+  assert.match(messages[0].content, /numeric internal ID/);
+  assert.match(messages[0].content, /Test excerpt/);
+  assert.equal(messages.at(-1).content, q);
+});
+
+test("ordinary put is not a REST operation", async () => {
+  const { relevant } = await import("../server/references.mjs");
+  const pick = (q) => relevant(q, [], [], []).guide[0].title;
+  assert.match(
+    pick("What should I put in a REST external ID path?"),
+    /External IDs/,
+  );
+  assert.match(
+    pick("Is REST PUT for an external ID always a new record?"),
+    /upsert/,
+  );
+  assert.match(pick("convert sales order to invoice"), /record.transform/);
+});
+test("language examples remain separate", () => {
+  const q = "explain Suitelet";
+  assert.equal(translation(q, "en"), null);
+  assert.match(translation(q, "hi")[2], /अनुरोध/);
+  assert.match(translation(q, "mr")[3], /विनंती/);
+});
+test("read fallback does not claim verification of an arbitrary lesson", async () => {
+  const { emergency } = await import("../server/answer.mjs");
+  const r = emergency({
+    headers: {},
+    guide: [],
+    lang: "en",
+    q: "unrelated",
+    mode: "Quick",
+    refs: [{ kind: "Study notes", title: "Tangential", preview: "some text" }],
+  });
+  assert.equal(r.headers.get("X-Answer-Mode"), "unanswered");
+  assert.doesNotMatch(await streamText(r, () => {}), /Tangential/);
+});
+test("a failed generated check is distinguished from a quota failure", async () => {
+  const origin = "https://example.org",
+    chat = service([], [], async () => "");
+  let attempts = 0;
+  const r = await chat(
+    new Request(origin + "/api/chat", {
+      method: "POST",
+      headers: { origin, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        q: "What does record.save return?",
+        mode: "Detailed",
+        lang: "en",
+      }),
+    }),
+    {
+      LIMIT: { limit: () => ({ success: true }) },
+      AI: {
+        run: () => {
+          attempts++;
+          return { response: "Record.save returns the record" };
+        },
+      },
+    },
+  );
+  assert.equal(attempts, 2);
+  assert.equal(r.headers.get("X-AI-Status"), "verification");
+  assert.match(await streamText(r, () => {}), /numeric internal ID/);
+});
+
+test("workflow checks reject invented active/inactive release modes", async () => {
+  let calls = 0;
+  const result = await checked(
+    async () =>
+      ++calls === 1
+        ? "Check active or inactive"
+        : "Release Status set to Not Initiating blocks new instances.",
+    [
+      {
+        role: "user",
+        content: "Which workflow release status prevents new starts?",
+      },
+    ],
+    false,
+    "en",
+  );
+  assert.equal(calls, 2);
+  assert.match(result, /Not Initiating/);
+});
+
+test("supplier payment changes need independent verification", async () => {
+  const { practiceGuide } = await import("../server/answer.mjs");
+  assert.match(
+    practiceGuide("AI change to a vendor bank account"),
+    /independent contact channel/,
+  );
+  assert.equal(practiceGuide("How to search for customers?"), "");
+});

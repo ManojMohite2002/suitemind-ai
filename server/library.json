@@ -8,9 +8,11 @@
       "prepayment",
       "advance from customer",
       "customer advance",
-      "customer deposits"
+      "customer deposits",
+      "prepaid order",
+      "customer prepayment"
     ],
-    "text": "Customer Deposit records an advance as a liability. It does not reduce accounts receivable until applied. A cash sale is for a sale paid at the time of purchase.",
+    "text": "Customer Deposit records an advance as a liability. It does not reduce accounts receivable until applied. A cash sale is for a sale paid at the time of purchase. Applying the deposit reduces the open invoice balance without receiving cash a second time.",
     "title": "Customer Deposits",
     "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N1296349.html"
   },
@@ -21,7 +23,10 @@
       "deposit application",
       "applied deposit",
       "customer deposit application",
-      "deposit applied"
+      "deposit applied",
+      "apply customer deposit",
+      "applying customer deposit",
+      "deposit to invoice"
     ],
     "text": "Applying a customer deposit reduces the invoice balance using money already received. No new cash is required to apply the deposit. Collect any remaining balance separately.",
     "title": "Applying a Customer Deposit",
@@ -509,7 +514,10 @@
     "terms": [
       "suitelet governance",
       "suitelet execution",
-      "suitelet usage"
+      "suitelet usage",
+      "suitelet units",
+      "units for suitelet",
+      "suitelet limit"
     ],
     "text": "A Suitelet execution has a hard limit of 1,000 usage units. Check remaining usage before expensive work.",
     "title": "Script Type Usage Unit Limits",
@@ -519,7 +527,9 @@
     "terms": [
       "scheduled script execution",
       "scheduled script governance",
-      "scheduled script usage"
+      "scheduled script usage",
+      "units for scheduled script",
+      "scheduled script limit"
     ],
     "text": "A scheduled script execution allows 10,000 usage units. Consider Map/Reduce for workloads that need automatic yielding.",
     "title": "Scheduled Script Governance",
@@ -592,9 +602,16 @@
       "summary type",
       "saved search group",
       "maximum amount",
-      "sum versus count"
+      "sum versus count",
+      "max versus sum",
+      "sum versus max",
+      "max or sum",
+      "aggregate functions",
+      "highest amount",
+      "minimum amount",
+      "summary types"
     ],
-    "text": "MAX returns the highest value. SUM adds values. COUNT counts populated values. Use GROUP for the grouping column in a saved search.",
+    "text": "MIN returns the lowest value. MAX returns the highest value. SUM adds values. COUNT counts populated values. Use GROUP for the grouping column in a saved search.",
     "title": "Summary Type Descriptions",
     "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N659383.html"
   },
@@ -693,7 +710,9 @@
     "terms": [
       "http 429",
       "rate limit",
-      "concurrency limit"
+      "concurrency limit",
+      "throttling",
+      "rate limits"
     ],
     "text": "On 429, reduce request concurrency and use bounded exponential backoff with jitter. Honor Retry-After when available. Reconcile ambiguous writes before retrying.",
     "title": "Concurrency Governance and Session Management",
@@ -779,7 +798,11 @@
       "unsuccessful attempts",
       "sign in failures",
       "unsuccessful login",
-      "login attempts"
+      "login attempts",
+      "failed user logins",
+      "unsuccessful sign in",
+      "access attempts",
+      "login failures"
     ],
     "text": "Use View Login Audit Trail under Setup > Users/Roles > User Management for failed authentication. Record System Notes track different events.",
     "title": "Using the Login Audit Trail",
@@ -1024,5 +1047,41 @@
     "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_157960542026.html",
     "text": "query.runSuiteQL returns up to 5,000 rows per call. Use bound parameters for data values.",
     "units": 10
+  },
+  {
+    "title": "NetSuite Sandbox",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_N333400.html",
+    "terms": [
+      "sandbox",
+      "test environment"
+    ],
+    "text": "A sandbox is an isolated copy for development and testing. Test customizations there before deployment. Check integration endpoints and email preferences before testing any external effects."
+  },
+  {
+    "title": "Sales Orders",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_N1215966.html",
+    "terms": [
+      "sales order",
+      "sales orders"
+    ],
+    "text": "A sales order records a commitment to sell goods or services. It does not post to the general ledger. A later invoice records an amount owed."
+  },
+  {
+    "title": "Entering a Purchase Order",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_N2400504.html",
+    "terms": [
+      "purchase order",
+      "purchase orders"
+    ],
+    "text": "A purchase order is a nonposting record of a planned purchase from a vendor. A vendor bill records a payable. Match quantities, prices and receipts before payment."
+  },
+  {
+    "title": "Saved Searches",
+    "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/chapter_N675442.html",
+    "terms": [
+      "saved search",
+      "saved searches"
+    ],
+    "text": "A saved search stores reusable criteria and result columns. Run it again to see matching records. For example, filter for open invoices and include the customer, due date and amount remaining."
   }
 ]
