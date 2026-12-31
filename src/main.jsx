@@ -1,3 +1,4 @@
+import { Capacity, limited, counted } from "./Capacity.jsx";
 import { contextFor, routes, pageKey, recordActivity } from "./desk.mjs";
 import {
   Files,
@@ -282,10 +283,17 @@ function App() {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ q, mode: m, lang, history }),
+          body: JSON.stringify({
+            q,
+            mode: m,
+            lang,
+            history,
+            referenceOnly: limited(),
+          }),
           signal: ctrl.current.signal,
         },
       );
+      counted(r);
       if (!r.ok) {
         t.error = {
           422: "Remove personal data, credentials or long identifiers and try again.",
@@ -448,6 +456,7 @@ function App() {
     : prompts;
   const composer = (
     <footer>
+      <Capacity />
       {memory && pinned !== null && turns[pinned] && (
         <button className="pinNote" onClick={() => pin(null)}>
           <Pin />
@@ -948,6 +957,14 @@ function App() {
                   >
                     {t.a}
                   </Markdown>
+                  {["session", "budget", "cooldown"].includes(t.aiStatus) && (
+                    <small>
+                      AI paused ·{" "}
+                      {t.aiStatus === "cooldown"
+                        ? "Try again in a minute."
+                        : "Try a shorter request or return after 00:00 UTC."}
+                    </small>
+                  )}
                   {t.aiStatus === "quota" && (
                     <small className="origin">
                       {t.lang === "hi"

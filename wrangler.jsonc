@@ -34,8 +34,10 @@
       },
     },
   ],
+  "vars":{"DAILY_BUDGET":"8000"},
   "durable_objects": {
     "bindings": [
+      {"name":"BUDGET","class_name":"SuiteBudget"},
       {
         "name": "VAULT",
         "class_name": "SuiteVault",
@@ -47,5 +49,6 @@
       "tag": "v1",
       "new_sqlite_classes": ["SuiteVault"],
     },
+    {"tag":"v2","new_sqlite_classes":["SuiteBudget"]},
   ],
 }

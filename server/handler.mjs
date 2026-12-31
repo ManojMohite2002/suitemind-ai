@@ -1,3 +1,4 @@
+import { guarded } from "./budget.mjs";
 import { compactRequest } from "./library.mjs";
 import { fragment } from "./library.mjs";
 import {
@@ -38,10 +39,10 @@ export const privateData = (s) =>
   );
 export function service(catalog, notes, read = passage) {
   let quotaBackoffUntil = 0;
-  return async (request, env) => {
+  return async (request, env, enforce = false) => {
     const headers = {
       "Cache-Control": "no-store",
-      "X-SuiteMind-Revision": "workspace-1",
+      "X-SuiteMind-Revision": "budget-1",
       "X-Content-Type-Options": "nosniff",
     };
     const fail = (status) =>
@@ -121,6 +122,11 @@ export function service(catalog, notes, read = passage) {
           { role: "assistant", content: t.a },
         );
     }
+    const local = body.referenceOnly === true;
+    const invoke =
+      enforce || env.BUDGET
+        ? guarded(env, headers)
+        : (...args) => deadline(env.AI.run(...args), 25000);
     let backup;
     try {
       if (
@@ -132,10 +138,13 @@ export function service(catalog, notes, read = passage) {
       )
         return fail(429);
       if (documentText !== undefined) {
-        if (quotaBackoffUntil > Date.now()) return fail(503);
+        if (local || quotaBackoffUntil > Date.now()) {
+          headers["X-AI-Status"] = local ? "session" : "quota";
+          return fail(503);
+        }
         try {
           const result = await deadline(
-            env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
+            invoke("@cf/meta/llama-3.3-70b-instruct-fp8-fast", {
               messages: [
                 {
                   role: "system",
@@ -155,7 +164,7 @@ export function service(catalog, notes, read = passage) {
               temperature: 0.1,
               max_tokens: 850,
             }),
-            25000,
+            34000,
           );
           const answer =
             result.response ?? result.choices?.[0]?.message?.content;
@@ -192,7 +201,7 @@ export function service(catalog, notes, read = passage) {
             },
           );
         } catch (e) {
-          if (/quota|neuron|3036/i.test(String(e.message)))
+          if (!env.BUDGET && /quota|neuron|3036/i.test(String(e.message)))
             quotaBackoffUntil = Date.now() + 60000;
           return fail(503);
         }
@@ -207,7 +216,7 @@ export function service(catalog, notes, read = passage) {
       );
       const guide = ref.guide;
       const reasons = [];
-      const paused = Date.now() < quotaBackoffUntil;
+      const paused = local || Date.now() < quotaBackoffUntil;
       const early = direct(
         q,
         lang,
@@ -259,7 +268,7 @@ export function service(catalog, notes, read = passage) {
       ];
       backup = { refs, guide, lang, translated, mode, q, headers };
       if (paused) {
-        headers["X-AI-Status"] = "quota";
+        headers["X-AI-Status"] = local ? "session" : "quota";
         return emergency(backup);
       }
       const snippet = (fragment(q) || compactRequest(q)) && mode !== "Quick";
@@ -325,7 +334,7 @@ export function service(catalog, notes, read = passage) {
         lang === "en" && ["Detailed", "Tutorial", "Debug"].includes(mode)
           ? coverage(q)
           : [];
-      const run = (...args) => deadline(env.AI.run(...args), 25000);
+      const run = invoke;
       const needsChecks =
         snippet ||
         lang !== "en" ||
@@ -383,7 +392,7 @@ export function service(catalog, notes, read = passage) {
       });
     } catch (error) {
       const reason = String(error?.message || "");
-      headers["X-AI-Status"] =
+      headers["X-AI-Status"] ??=
         reason === "Verification failed"
           ? "verification"
           : /neuron|quota|daily limit|free allocation|3036/i.test(reason)
@@ -391,7 +400,7 @@ export function service(catalog, notes, read = passage) {
             : /deadline/i.test(reason)
               ? "timeout"
               : "unavailable";
-      if (headers["X-AI-Status"] === "quota")
+      if (!env.BUDGET && headers["X-AI-Status"] === "quota")
         quotaBackoffUntil = Date.now() + 60000;
       if (backup) return emergency(backup);
       return fail(503);

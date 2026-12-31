@@ -79,3 +79,13 @@ When model access fails the answer is marked as reference material, or explicitl
 ## Manual model evaluation
 
 With Node 22.19+ run `npm run audit:model` from the repository root only when ready to spend live Workers AI allowance. This sends 100 fixed prompts sequentially to production over about 18 minutes. It stops on quota. Inspect the new ignored .audit-* folder for each answer, mode, response time and expected concept. Grade manually, separating unavailable or fallback replies from generated answers. These repeated prompts measure regression on known examples. They do not estimate accuracy on new questions.
+
+## Shared AI budget
+
+The Worker uses a single SQLite-backed SuiteBudget Durable Object. GET /api/status shows the UTC reset timestamp (milliseconds), estimated remaining units, daily limit, model attempts and pause reason. No prompts, user IDs or documents are sent to this counter. It begins empty on first deployment. It cannot see other applications or earlier provider usage.
+
+DAILY_BUDGET in wrangler.jsonc defaults to 8000 estimated Neurons. Set it to 0 and redeploy to disable generation. Each model attempt reserves estimated input (UTF-8 bytes divided by three plus 128 tokens) and maximum output at the [model rates](https://developers.cloudflare.com/workers-ai/platform/pricing/). Provider usage replaces the estimate when supplied. Streams and failed calls keep their reservation. Recheck rates when switching models. Compare against the Cloudflare dashboard before raising the limit. This is not a billing guarantee.
+
+The app switches to reference responses for exhausted budgets or unavailable accounting. Document AI pauses while local reading remains available. A provider quota error pauses generation until midnight UTC. Three consecutive invocation failures trigger a one-minute pause. Late stream interruptions still need a manual retry. The six-per-minute IP limit remains active. The browser asks for references after ten generated replies per tab per UTC day. Clearing storage or switching tabs can reset this courtesy limit.
+
+After deployment check /api/status, test a short question, and confirm the counter changes. Run npm run smoke only when provider capacity is available. The 100-prompt audit also uses the shared allowance and can return references when it runs out.

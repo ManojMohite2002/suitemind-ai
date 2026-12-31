@@ -1,3 +1,4 @@
+import { Capacity, limited, counted } from "./Capacity.jsx";
 import React, { useEffect, useState as state, useMemo, useRef } from "react";
 import {
   Files,
@@ -64,16 +65,22 @@ function Assist({ q, lang, action, excerpts, kind }) {
             lang,
             mode: "Detailed",
             history: [],
+            referenceOnly: limited(),
             excerpts,
           }),
         },
       );
+      counted(r);
       if (!r.ok)
         throw Error(
           {
             422: "Remove sensitive information from the request.",
             429: "Rate limit reached. Try again in a minute.",
-            503: "AI unavailable. Local tools are still available.",
+            503: ["quota", "budget", "session"].includes(
+              r.headers.get("X-AI-Status"),
+            )
+              ? "AI allowance reached. Local tools remain available. Reset at 00:00 UTC."
+              : "AI unavailable. Local tools are still available.",
           }[r.status] || "Could not complete the request. Try again.",
         );
       const a = await streamText(r, () => {});
@@ -98,6 +105,7 @@ function Assist({ q, lang, action, excerpts, kind }) {
   }
   return (
     <div className="assistantBox">
+      <Capacity />
       <button
         className="solid"
         disabled={!q || q.length > 3000}
