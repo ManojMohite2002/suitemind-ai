@@ -33,16 +33,14 @@ const modes = {
   Interview:
     "Ask one interview question at a time. On follow-up, assess the technical answer against explicit criteria, give a model answer and a deeper question. Do not evaluate personal traits.",
 };
-export const privateData = (s) =>
-  /sm1_[A-Za-z0-9_-]{43}|-----BEGIN|\b(?:password|secret|api[_ -]?key|authorization|token)\s*[:=]\s*\S+|\bBearer\s+[\w.-]{8,}|[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b\d{10,}\b/i.test(
-    s,
-  );
+import { privateData } from "../src/privacy.mjs";
+export { privateData };
 export function service(catalog, notes, read = passage) {
   let quotaBackoffUntil = 0;
   return async (request, env, enforce = false) => {
     const headers = {
       "Cache-Control": "no-store",
-      "X-SuiteMind-Revision": "budget-1",
+      "X-SuiteMind-Revision": "privacy-1",
       "X-Content-Type-Options": "nosniff",
     };
     const fail = (status) =>

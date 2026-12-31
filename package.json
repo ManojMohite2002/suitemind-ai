@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "test": "node --test tests/chat.test.mjs tests/regression.test.mjs tests/check.test.mjs tests/search.test.mjs tests/playground.test.mjs tests/finish.test.mjs tests/quality.test.mjs tests/seven.test.mjs tests/desk.test.mjs tests/budget.test.mjs",
+    "test": "node --test tests/chat.test.mjs tests/regression.test.mjs tests/check.test.mjs tests/search.test.mjs tests/playground.test.mjs tests/finish.test.mjs tests/quality.test.mjs tests/seven.test.mjs tests/desk.test.mjs tests/budget.test.mjs tests/privacy.test.mjs",
     "sandbox": "node tools/sandbox.mjs",
     "smoke": "node tests/smoke.mjs",
     "preview": "vite preview",

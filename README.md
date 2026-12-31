@@ -89,3 +89,11 @@ DAILY_BUDGET in wrangler.jsonc defaults to 8000 estimated Neurons. Set it to 0 a
 The app switches to reference responses for exhausted budgets or unavailable accounting. Document AI pauses while local reading remains available. A provider quota error pauses generation until midnight UTC. Three consecutive invocation failures trigger a one-minute pause. Late stream interruptions still need a manual retry. The six-per-minute IP limit remains active. The browser asks for references after ten generated replies per tab per UTC day. Clearing storage or switching tabs can reset this courtesy limit.
 
 After deployment check /api/status, test a short question, and confirm the counter changes. Run npm run smoke only when provider capacity is available. The 100-prompt audit also uses the shared allowance and can return references when it runs out.
+
+## Beta privacy controls
+
+Open [Privacy & terms](https://manojmohite2002.github.io/suitemind-ai/#/privacy) or use the sidebar. Approval is held in memory separately for chat, code, documents, architecture and interview. Cancel prevents that submission. Revoking applies to future requests. Reload to discard approvals. Browser controls are not API authentication. Only use synthetic, non-confidential examples. Pattern detection can miss sensitive data and can reject legitimate examples.
+
+Device reset removes local chats, progress, theme and this tab's activity on the current origin. Repeat on other sites or browsers. Close other tabs first. Keep your sign-in key and separately delete optional backups in Cloud history before discarding it. Downloaded copies are outside the app.
+
+The Worker checks origins and applies an outer 90 requests per minute per IP guard in addition to chat and vault limits. Shared networks can hit limits. Keep noindex during the pilot. Before wider promotion verify the contact route, review the notices for your intended users and check live AI capacity. No admin analytics or feedback collection is enabled.

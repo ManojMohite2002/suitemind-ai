@@ -17,6 +17,7 @@
     "binding": "AI",
   },
   "ratelimits": [
+    {"name":"EDGE_LIMIT","namespace_id":"74263","simple":{"limit":90,"period":60}},
     {
       "name": "LIMIT",
       "namespace_id": "74261",

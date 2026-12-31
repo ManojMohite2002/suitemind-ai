@@ -1,3 +1,5 @@
+import { authorize, Privacy } from "./Privacy.jsx";
+import { privateData, safeSource } from "./privacy.mjs";
 import { Capacity, limited, counted } from "./Capacity.jsx";
 import { contextFor, routes, pageKey, recordActivity } from "./desk.mjs";
 import {
@@ -258,7 +260,7 @@ function App() {
   }, [turns, busy, keep]);
   async function ask(question = input, m = mode, base = turns) {
     const q = question.trim();
-    if (busy || !q) return;
+    if (busy || !q || !(await authorize("Chat", q))) return;
     M(m);
     I("");
     B(true);
@@ -275,7 +277,9 @@ function App() {
       active.abort();
     }, 65000);
     try {
-      const history = contextFor(base, q, pinned, memory);
+      const history = contextFor(base, q, pinned, memory).filter(
+        (t) => !privateData(t.q) && !privateData(t.a),
+      );
       const r = await fetch(
         import.meta.env.BASE_URL === "/suitemind-ai/"
           ? "https://suitemind-ai.maheshmohite6520.workers.dev/api/chat"
@@ -560,6 +564,7 @@ function App() {
         (turns.length ? "active" : "start")
       }
     >
+      <Privacy />
       {open && (
         <button
           className="veil"
@@ -673,6 +678,14 @@ function App() {
             ))
           )}
         </nav>
+        <button
+          onClick={() => {
+            O(false);
+            window.dispatchEvent(new CustomEvent("sm-review"));
+          }}
+        >
+          Privacy &amp; terms
+        </button>
         <button onClick={showCloud}>
           <Cloud />
           Cloud history <em>{signed ? "Signed in" : "Sign in"}</em>
@@ -1007,7 +1020,7 @@ function App() {
                       {t.refs.map((r) => (
                         <a
                           key={r.url}
-                          href={r.url}
+                          href={safeSource(r.url)}
                           target="_blank"
                           rel="noreferrer"
                         >

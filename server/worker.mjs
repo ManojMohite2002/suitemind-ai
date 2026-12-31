@@ -10,6 +10,28 @@ const pages = "https://manojmohite2002.github.io";
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (req.method !== "OPTIONS" && url.pathname.startsWith("/api/")) {
+      const origin = req.headers.get("origin");
+      if (origin && ![url.origin, pages].includes(origin))
+        return new Response(null, { status: 403 });
+      const headers = {
+        "Cache-Control": "no-store",
+        "Access-Control-Allow-Origin": pages,
+        "Retry-After": "60",
+      };
+      try {
+        if (
+          !(
+            await env.EDGE_LIMIT.limit({
+              key: req.headers.get("cf-connecting-ip") || "unknown",
+            })
+          ).success
+        )
+          return new Response(null, { status: 429, headers });
+      } catch {
+        return new Response(null, { status: 503, headers });
+      }
+    }
     if (url.pathname === "/api/status" && req.method === "GET") {
       const headers = {
         "Access-Control-Allow-Origin": pages,

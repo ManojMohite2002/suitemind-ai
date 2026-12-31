@@ -1,0 +1,55 @@
+.privacyPanel {
+  width: min(540px, 94vw);
+  line-height: 1.6;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.privacyPanel h2 {
+  margin: 6px 0;
+  font-size: 25px;
+}
+.privacyPanel small,
+.privacyPanel a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.privacyPanel details {
+  margin: 16px 0;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.privacyPanel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.privacyPanel button {
+  float: none;
+  display: inline-flex;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--side);
+  color: var(--ink);
+}
+.privacyPanel button.agree {
+  background: #20654f;
+  color: white;
+}
+.privacyActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.privacyPanel a {
+  display: inline;
+  text-decoration: underline;
+}
+.privacyPanel p {
+  white-space: normal;
+  font-size: 14px;
+}
+.privacyPanel button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

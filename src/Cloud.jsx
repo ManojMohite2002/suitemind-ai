@@ -144,8 +144,10 @@ export default function CloudPanel({
             {make ? (
               <>
                 <p>
-                  Save this private key in your password manager. Anyone with it
-                  can open your history. A lost key cannot be recovered.
+                  Your encrypted backup stays on Cloudflare until you delete the
+                  cloud account. Save this private key in your password manager.
+                  Anyone with it can open your history. A lost key cannot be
+                  recovered.
                 </p>
                 <div className="signKey">
                   <input

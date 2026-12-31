@@ -1,3 +1,4 @@
+import { authorize } from "./Privacy.jsx";
 import { Capacity, limited, counted } from "./Capacity.jsx";
 import React, { useEffect, useState as state, useMemo, useRef } from "react";
 import {
@@ -45,6 +46,7 @@ function Assist({ q, lang, action, excerpts, kind }) {
     return () => current.current?.abort();
   }, [q, excerpts]);
   async function send() {
+    if (!(await authorize(kind, q, excerpts))) return;
     const controller = new AbortController();
     current.current = controller;
     const begin = performance.now(),

@@ -1,3 +1,6 @@
+import { authorize } from "./Privacy.jsx";
+import { safeSource } from "./privacy.mjs";
+import { limited, counted } from "./Capacity.jsx";
 import { inspectCalls } from "./cost.mjs";
 import { recordActivity } from "./desk.mjs";
 import React, { useState, useEffect, useRef } from "react";
@@ -220,6 +223,7 @@ export default function Playground({
       );
       return;
     }
+    if (!(await authorize("Code", q))) return;
     const began = performance.now();
     const controller = new AbortController();
     const expiry = setTimeout(() => controller.abort(), 65000);
@@ -245,9 +249,11 @@ export default function Playground({
             q,
             lang,
             history: [],
+            referenceOnly: limited(),
           }),
         },
       );
+      counted(r);
       if (!r.ok) {
         result.error = {
           422: "Remove credentials, personal information or long numeric IDs.",
@@ -545,7 +551,12 @@ export default function Playground({
               </Markdown>
               {answer.error && <p role="alert">{answer.error}</p>}
               {answer.refs.map((r) => (
-                <a key={r.url} href={r.url} target="_blank" rel="noreferrer">
+                <a
+                  key={r.url}
+                  href={safeSource(r.url)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {r.kind} · {r.title} ↗
                 </a>
               ))}
