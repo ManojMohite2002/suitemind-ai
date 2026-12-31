@@ -1,3 +1,4 @@
+import { compactRequest } from "./library.mjs";
 import { fragment } from "./library.mjs";
 import {
   checked,
@@ -261,7 +262,7 @@ export function service(catalog, notes, read = passage) {
         headers["X-AI-Status"] = "quota";
         return emergency(backup);
       }
-      const snippet = fragment(q) && mode !== "Quick";
+      const snippet = (fragment(q) || compactRequest(q)) && mode !== "Quick";
       const instructions = [
         languageRule(lang),
         practiceGuide(q),

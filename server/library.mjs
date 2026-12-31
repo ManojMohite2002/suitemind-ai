@@ -96,6 +96,14 @@ export function unitAnswer(q, hits) {
   );
   return valid.map((c) => c.title + " —" + cost(c)).join("\n");
 }
+export const compactRequest = (q) =>
+  q.length <= 250 &&
+  /\bonly (?:java)?script\b|\bonly (?:js|code)\b/i.test(q) &&
+  /\b(?:rec|record|runtime|search|current user)\b/i.test(q) &&
+  !/\b(?:complete|full|suitelet|restlet|user event|scheduled|map.?reduce|client script|function|define|and then)\b/i.test(
+    q,
+  );
+
 export const fragment = (q) =>
   /\b(expression|one[- ]liner|snippet|one line|single line|just the call|only the call|without a full script)\b/i.test(
     q,

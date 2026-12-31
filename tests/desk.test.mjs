@@ -165,3 +165,14 @@ test("document page citations validated", async () => {
     /No answer/,
   );
 });
+
+import { compactRequest } from "../server/library.mjs";
+test("compact code requests preserve supplied variables without forcing entry points", () => {
+  assert.ok(compactRequest("Return only JavaScript to read memo on rec."));
+  assert.ok(
+    !compactRequest(
+      "Return only JavaScript for a full user event using record.",
+    ),
+  );
+  assert.ok(!compactRequest("Explain record.load."));
+});
