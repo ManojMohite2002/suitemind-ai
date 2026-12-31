@@ -329,7 +329,7 @@ export function service(catalog, notes, read = passage) {
       const needsChecks =
         snippet ||
         lang !== "en" ||
-        /\b(?:governance|units|method|api|workflow|suiteflow|suitelet|netsuite limit|entry point|record\.|search\.|llm\.|page size)\b/i.test(
+        /\b(?:governance|units|method|api|workflow|suiteflow|suitelet|netsuite limit|entry point|record\.|search\.|llm\.|transfer orders?|page\s*size)\b/i.test(
           q,
         );
       if (complete || rules.length || needsChecks) {

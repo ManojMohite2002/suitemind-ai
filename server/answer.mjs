@@ -258,6 +258,30 @@ export async function checked(generate, messages, isFragment, lang) {
         "Use the actual Release Status field and relevant NetSuite values. Explain which modes allow new instances.",
       );
     }
+    const size = prompt.match(/\bpage\s*size\s*(?:of|=|:)?\s*(\d+)\b/i);
+    if (
+      lang === "en" &&
+      size &&
+      /search\.runPaged|N\/search/i.test(prompt) &&
+      !/suiteql|N\/query|from\s+(?:a\s+)?page/i.test(prompt) &&
+      /\b(?:can i|is it legal|is it valid)\b/i.test(prompt) &&
+      (+size[1] < 5 || +size[1] > 1000) &&
+      /^\s*(?:\*\*)?yes\b/i.test(t)
+    ) {
+      errors.push(
+        "Answer No. N/search Search.runPaged accepts 5 through 1000. The requested size is outside this range.",
+      );
+    }
+    if (
+      lang === "en" &&
+      /\bwhy\b.*\btransfer orders?\b/i.test(prompt) &&
+      /warehouse|locations?/i.test(prompt) &&
+      !/transit|recei(?:pt|v)/i.test(t)
+    ) {
+      errors.push(
+        "Explain tracking from shipment through in-transit inventory to receipt.",
+      );
+    }
     if (isFragment) {
       const code = t
         .trim()

@@ -176,3 +176,30 @@ test("compact code requests preserve supplied variables without forcing entry po
   );
   assert.ok(!compactRequest("Explain record.load."));
 });
+
+import { checked } from "../server/answer.mjs";
+test("correct contradictory paging advice and incomplete stock tracking", async () => {
+  for (const [content, bad, good] of [
+    [
+      "Can I use page size of 2 in N/search runPaged?",
+      "Yes, the minimum is 5.",
+      "No. The minimum is 5.",
+    ],
+    [
+      "Why use a transfer order between locations?",
+      "To move stock.",
+      "Track transit and receipt.",
+    ],
+  ]) {
+    const answers = [bad, good];
+    assert.equal(
+      await checked(
+        async () => answers.shift(),
+        [{ role: "user", content }],
+        false,
+        "en",
+      ),
+      good,
+    );
+  }
+});
