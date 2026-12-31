@@ -1,4 +1,5 @@
 import { track } from "./analytics.mjs";
+import { Rate } from "./Feedback.jsx";
 import { authorize } from "./Privacy.jsx";
 import { Capacity, limited, counted } from "./Capacity.jsx";
 import React, { useEffect, useState as state, useMemo, useRef } from "react";
@@ -136,6 +137,7 @@ function Assist({ q, lang, action, excerpts, kind }) {
           >
             {response.a}
           </Markdown>
+          <Rate feature={kind} />
         </div>
       )}
     </div>

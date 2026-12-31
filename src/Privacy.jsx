@@ -146,7 +146,7 @@ export function Privacy() {
         </>
       )}
       <details open={!kind} key={kind}>
-        <summary>Privacy policy · version 2</summary>
+        <summary>Privacy policy · version 3</summary>
         <p>
           Manoj Mohite operates this independent educational beta. GitHub Pages
           and Cloudflare handle network requests, including IP addresses. We use
@@ -159,6 +159,16 @@ export function Privacy() {
           AI receives selected passages. Other AI tools send your submitted
           work. Even reference-only chat sends your question to the Worker. The
           app does not maintain a central chat log or advertising profiles.
+        </p>
+        <p>
+          Feedback is voluntary and independent of analytics. The owner can
+          review ratings, category, tool, comment and any chat excerpts you
+          explicitly include. A separate Cloudflare D1 database holds reports,
+          timestamps, receipt hashes and status. Use Feedback &amp; requests →
+          Check a receipt to check or delete yours. Keep the receipt private.
+          Device reset does not delete reports. Daily cleanup removes entries
+          older than 90 days. Provider backups may last longer. Never include
+          real personal or business information.
         </p>
         <p>
           Optional analytics are off by default. The setting lasts for this tab.

@@ -16,9 +16,10 @@
   "ai": {
     "binding": "AI",
   },
-  "d1_databases": [{"binding":"ANALYTICS","database_name":"suitemind-beta-metrics","database_id":"c3cbb506-7e90-41b3-a882-27e4f696e9dc"}],
+  "d1_databases": [{"binding":"FEEDBACK","database_name":"suitemind-beta-feedback","database_id":"e8ef0bb4-ae3a-4d22-b353-924404246b86"},{"binding":"ANALYTICS","database_name":"suitemind-beta-metrics","database_id":"c3cbb506-7e90-41b3-a882-27e4f696e9dc"}],
   "triggers":{"crons":["12 0 * * *"]},
   "ratelimits": [
+    {"name":"FEEDBACK_LIMIT","namespace_id":"74264","simple":{"limit":8,"period":60}},
     {"name":"EDGE_LIMIT","namespace_id":"74263","simple":{"limit":90,"period":60}},
     {
       "name": "LIMIT",

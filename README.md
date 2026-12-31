@@ -96,7 +96,7 @@ Open [Privacy & terms](https://manojmohite2002.github.io/suitemind-ai/#/privacy)
 
 Device reset removes local chats, progress, theme and this tab's activity on the current origin. Repeat on other sites or browsers. Close other tabs first. Keep your sign-in key and separately delete optional backups in Cloud history before discarding it. Downloaded copies are outside the app.
 
-The Worker checks origins and applies an outer 90 requests per minute per IP guard in addition to chat and vault limits. Shared networks can hit limits. Keep noindex during the pilot. Before wider promotion verify the contact route, review the notices for your intended users and check live AI capacity. Feedback collection remains disabled.
+The Worker checks origins and applies an outer 90 requests per minute per IP guard in addition to chat and vault limits. Shared networks can hit limits. Keep noindex during the pilot. Before wider promotion verify the contact route, review the notices for your intended users and check live AI capacity. Feedback is separate and voluntary.
 
 ## Opt-in beta analytics
 
@@ -112,3 +112,19 @@ With Cloudflare D1 access, run `npm run report:daily`, `npm run report:weekly` o
 The database holds daily category totals only. A scheduled Worker at 00:12 UTC removes days older than the current and preceding 89 UTC dates. The cleanup query is in server/collector.mjs. Revoke consent to stop future submissions. No identifier exists to delete a single person's past contributions. Infrastructure backup retention is separate.
 
 For a separate environment bind your own D1 database as ANALYTICS and apply analytics/schema.sql. The local Vite proxy uses the production Worker, so keep sharing off during development. Run npm test for isolated SQLite tests.
+
+## Feedback inbox
+
+Use Feedback & requests in the sidebar for a bug or feature request. Answer ratings require a separate Send feedback action. Submissions go to the production Worker even from the local Vite proxy. No analytics permission is required. Only chat offers an opt-in attachment of editable text excerpts. Do not include production information. Screening may miss sensitive data.
+
+Save the private receipt when submitting. Open Feedback & requests → Check a receipt to view the status or permanently remove the active record. The receipt is a bearer secret. It cannot retrieve the original comment. The app stores only its digest. A lost receipt cannot be recovered. Reports are scheduled for deletion after 90 days and may briefly remain in provider recovery copies.
+
+From a private terminal with authorized Cloudflare D1 access:
+
+- `npm run feedback -- list` shows metadata for up to 100 recent reports.
+- `npm run feedback -- view 12` shows the selected comment and any attached text. Replace 12 with a real ID. Treat submissions as untrusted text.
+- `npm run feedback -- set 12 reviewing` sets status. Available values are open, reviewing, resolved and closed.
+
+No public listing or administrative HTTP endpoint is provided. The API accepts eight requests per minute per IP for feedback, including status and deletion. Duplicate retries with the same receipt are rejected. Fresh submissions can still be repeated. Ratings are voluntary signals, not verified unique votes.
+
+For separate deployments provision a dedicated D1 database, apply analytics/feedback.sql and bind it as FEEDBACK. The daily scheduled Worker also performs cleanup.

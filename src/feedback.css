@@ -1,0 +1,69 @@
+.smRate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+}
+.app .smRate button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--side);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 7px 10px;
+  width: auto;
+  min-height: 34px;
+}
+.app .smRate button:hover {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.smRate svg {
+  height: 14px;
+  width: 14px;
+}
+.smFeedback fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  margin: 0;
+}
+.smFeedback label {
+  display: block;
+  font-weight: 650;
+  margin: 12px 0;
+}
+.smFeedback :is(textarea, select, input) {
+  display: block;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0;
+  font: inherit;
+  resize: vertical;
+}
+.smFeedback .smCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.smFeedback input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #20654f;
+  cursor: pointer;
+}
+.smFeedback button {
+  margin: 4px 5px 4px 0;
+}
+.smFeedback p[role="status"] {
+  font-weight: bold;
+}

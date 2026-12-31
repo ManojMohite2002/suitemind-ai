@@ -1,3 +1,4 @@
+import { Feedback, Rate, openFeedback } from "./Feedback.jsx";
 import { classify } from "./metrics.mjs";
 import { track } from "./analytics.mjs";
 import { authorize, Privacy } from "./Privacy.jsx";
@@ -569,6 +570,7 @@ function App() {
       }
     >
       <Privacy />
+      <Feedback />
       {open && (
         <button
           className="veil"
@@ -682,6 +684,14 @@ function App() {
             ))
           )}
         </nav>
+        <button
+          onClick={() => {
+            O(false);
+            openFeedback();
+          }}
+        >
+          Feedback &amp; requests
+        </button>
         <button
           onClick={() => {
             O(false);
@@ -1040,6 +1050,14 @@ function App() {
                         </a>
                       ))}
                     </details>
+                  )}
+                  {t.a && !t.error && (!busy || i < turns.length - 1) && (
+                    <Rate
+                      key={id + "-" + i}
+                      feature="Chat"
+                      question={t.q}
+                      answer={t.a}
+                    />
                   )}
                   <div className="actions">
                     {t.a && <Clip value={t.a} />}

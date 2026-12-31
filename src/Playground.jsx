@@ -1,3 +1,4 @@
+import { Rate } from "./Feedback.jsx";
 import { authorize } from "./Privacy.jsx";
 import { safeSource } from "./privacy.mjs";
 import { limited, counted } from "./Capacity.jsx";
@@ -560,6 +561,9 @@ export default function Playground({
                   {r.kind} · {r.title} ↗
                 </a>
               ))}
+              {answer.text && !running && !answer.error && (
+                <Rate feature="Playground" />
+              )}
               {answer.text && <Clip value={answer.text} />}
             </article>
           )}
