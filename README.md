@@ -66,3 +66,16 @@ For 429 wait a minute. For 503 check the AI binding and quota. If responses are 
 The Worker ranks curated Oracle help notes by exact API name, aliases and document frequency, then fetches up to two allowlisted pages and relevant lesson passages. Inspect the linked documentation before relying on a result. Some usage-unit questions and one-expression requests are resolved directly. Code is parsed, never executed against an account.
 
 When model access fails the answer is marked as reference material, or explicitly unavailable. A quota signal pauses repeat model calls for 60 seconds per Worker isolate. Some Hindi and Marathi topics have localized notes. Other fallback material can be in English. Responses expose X-Answer-Mode, X-AI-Status and X-SuiteMind-Revision without provider error details. The live smoke test requires generated answers and will flag fallback mode. Run npm test for offline regression checks.
+
+## Workspace tools
+
+- Chat can send up to three relevant prior turns. Pin context for a follow-up or turn memory off.
+- Playground estimates known API governance costs from JavaScript syntax. Check loop counts, record types and dynamic calls separately. AI review and migration suggestions require verification in a sandbox.
+- [Documents](https://manojmohite2002.github.io/suitemind-ai/#/documents) searches selectable PDF text or plain files locally. Up to three displayed passages and your question go to Cloudflare only when you ask AI. Citations identify supplied labels and do not guarantee correctness. Avoid sensitive documents. No OCR.
+- Architecture creates editable diagrams and exports. Interview offers three levels with local concept checks. Each has an optional AI action.
+- Insights shows recent activity for this tab. Metrics exclude prompt and reply text. Chat history has its own controls.
+- The [sandbox guide](SANDBOX.md) covers the local read-only metadata connector. Never put credentials in frontend code.
+
+## Manual model evaluation
+
+With Node 22.19+ run `npm run audit:model` from the repository root only when ready to spend live Workers AI allowance. This sends 100 fixed prompts sequentially to production over about 18 minutes. It stops on quota. Inspect the new ignored .audit-* folder for each answer, mode, response time and expected concept. Grade manually, separating unavailable or fallback replies from generated answers. These repeated prompts measure regression on known examples. They do not estimate accuracy on new questions.

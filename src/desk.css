@@ -1,0 +1,337 @@
+.app {
+  --deskAccent: #1f6552;
+}
+.app aside {
+  gap: 3px;
+  padding-top: 19px;
+}
+.app aside > a,
+.app aside > button:not(.new) {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.app aside > a svg:first-child {
+  margin: 0;
+  width: 17px;
+  color: var(--accent);
+}
+.app aside .new {
+  margin: 15px 0 8px;
+}
+.app .groupCap {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 10px 12px 3px;
+  color: var(--sub);
+}
+.app aside .history {
+  min-height: 90px;
+}
+.app .hero {
+  box-shadow: inset 0 0 0 1px #445b4310;
+}
+.app .home {
+  padding-top: clamp(18px, 4vh, 44px);
+}
+.app .home h1 {
+  font-size: clamp(36px, 4.2vw, 58px);
+}
+.launchBar,
+.deskRow,
+.deskTabs,
+.tagList {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.launchBar {
+  justify-content: center;
+  margin: 10px 0 24px;
+}
+.launchBar a,
+.deskTabs a {
+  font-size: 12px;
+  border-radius: 22px;
+  padding: 8px 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  gap: 7px;
+}
+.launchBar a:hover,
+.deskTabs a:hover,
+.deskTabs a[aria-current] {
+  background: var(--tint);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.app .brain {
+  gap: 5px;
+  color: var(--sub);
+  font-size: 12px;
+}
+.app .brain[aria-pressed="true"],
+.app .actions [aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.app .actions {
+  flex-wrap: wrap;
+}
+.pinNote {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: var(--accent);
+  font-size: 12px;
+  gap: 8px;
+}
+.desk {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: radial-gradient(
+    ellipse at top right,
+    var(--tint),
+    transparent 54%
+  );
+}
+.deskInner {
+  width: min(930px, 92%);
+  margin: auto;
+  padding: 24px 0 64px;
+  overflow-wrap: anywhere;
+}
+.desk h1,
+.desk h2 {
+  color: var(--ink);
+  letter-spacing: -0.04em;
+  font:
+    500 clamp(37px, 4vw, 54px) / 1.1 "Source Serif 4 Variable",
+    Georgia,
+    serif;
+  margin: 12px 0 20px;
+}
+.desk h2 {
+  font-size: clamp(23px, 3vw, 31px);
+  margin: 12px 0;
+}
+.desk .deskBack,
+.desk .reading {
+  color: var(--accent);
+  padding-left: 0;
+  gap: 8px;
+  font-size: 13px;
+  width: fit-content;
+}
+.deskTabs {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  gap: 7px;
+}
+.deskInner > p,
+.desk small,
+.desk li,
+.deskCard p {
+  color: var(--sub);
+  line-height: 1.7;
+}
+.deskInner > p {
+  max-width: 72ch;
+  font-size: 15px;
+}
+.deskCard,
+.facts > div {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--card);
+  padding: clamp(16px, 3vw, 30px);
+  box-shadow: var(--shadow);
+  margin-top: 16px;
+}
+.desk .deskCard label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 17px 0;
+  min-width: 0;
+}
+.desk input:not([hidden]),
+.desk textarea,
+.desk select {
+  font-size: 14px;
+  background: var(--bg);
+  padding: 12px;
+  border: 1px solid var(--line);
+  resize: vertical;
+  width: 100%;
+  color: var(--ink);
+  cursor: text;
+  font-weight: 500;
+}
+.desk select {
+  appearance: auto;
+  cursor: pointer;
+}
+.desk .solid,
+.desk .soft {
+  display: flex;
+  gap: 8px;
+  border-radius: 12px;
+  background: var(--deskAccent);
+  color: white;
+  padding: 11px 16px;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.desk .solid:hover {
+  background: #165440;
+}
+.desk .soft {
+  background: var(--tint);
+  color: var(--accent);
+}
+.desk .soft:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.desk .deskRow > b,
+.desk .deskRow > h2 {
+  margin-right: auto;
+}
+.desk .excerptBox {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  margin: 12px 0;
+  padding: 15px;
+}
+.desk .excerptBox p {
+  margin: 6px 0 0;
+  color: var(--ink);
+}
+.desk small {
+  display: block;
+  font-size: 12px;
+}
+.desk .assistantBox {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin: 18px 0;
+}
+.desk .reply {
+  padding: 10px 0;
+  overflow: auto;
+}
+.desk .diagram {
+  display: block;
+  width: min(100%, 650px);
+  height: auto;
+  margin: 24px auto;
+}
+.fields,
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.facts b {
+  font:
+    500 33px "Source Serif 4 Variable",
+    serif;
+  color: var(--accent);
+}
+.desk .meter {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 2fr 30px;
+  gap: 12px;
+  margin: 14px 0;
+}
+.desk progress {
+  accent-color: var(--accent);
+  width: 100%;
+}
+.tagList code {
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: var(--bg);
+}
+.app .costReview button {
+  display: block;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  padding: 6px;
+  color: var(--accent);
+}
+.app .costReview h3 {
+  font-size: 14px;
+  margin: 8px 0;
+}
+@media (max-width: 1000px) {
+  .fields,
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .desk .fields label {
+    margin-bottom: 0;
+  }
+  .brain span {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .deskInner {
+    width: 92%;
+    padding-top: 12px;
+  }
+  .deskTabs a,
+  .launchBar a {
+    font-size: 11px;
+    padding: 7px 10px;
+  }
+  .deskTabs svg,
+  .launchBar svg {
+    width: 14px;
+  }
+  .launchBar {
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .app .home h1 {
+    font-size: 34px;
+  }
+  .app .tools {
+    gap: 3px;
+  }
+  .app .brain {
+    padding: 7px;
+  }
+  .app .tools small {
+    display: none;
+  }
+  .desk .fields {
+    grid-template-columns: 1fr;
+  }
+  .desk .deskCard select,
+  .desk .deskCard input,
+  .desk .deskCard textarea {
+    font-size: 16px;
+  }
+  .desk .diagram {
+    border-radius: 11px;
+  }
+  .desk .deskCard ol {
+    padding-left: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

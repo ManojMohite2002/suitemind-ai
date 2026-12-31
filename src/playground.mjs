@@ -183,9 +183,13 @@ export function diagnose(code) {
 }
 export function requestText(action, source, problem) {
   const instruction =
-    action === "Debug"
-      ? "Review this SuiteScript 2.1 code. Diagnose defects, explain a minimal fix and suggest sandbox tests."
-      : "Explain this SuiteScript 2.1 code, lifecycle, dependencies and governance in plain language.";
+    action === "Review"
+      ? "Review this NetSuite SuiteScript by line. Explain defects, loop cost and governance by record type, minimal corrected code and sandbox checks. Never claim execution."
+      : action === "Migrate"
+        ? "Map this SuiteScript 1.0 code to 2.1. Explain entry points, dependencies and unsupported equivalents, then provide a migration example and sandbox tests."
+        : action === "Debug"
+          ? "Review this SuiteScript 2.1 code. Diagnose defects, explain a minimal fix and suggest sandbox tests."
+          : "Explain this SuiteScript 2.1 code, lifecycle, dependencies and governance in plain language.";
   return [
     instruction,
     problem.trim() ? "Context: " + problem.trim() : "",

@@ -1,0 +1,100 @@
+Which customer transaction represents advance money rather than a reduction of an existing receivable?|Customer deposit
+An unapplied customer deposit sits on which side of the balance sheet?|Liabilities
+When I apply a customer deposit, what happens to the open amount of the invoice?|Reduced
+Can I collect a customer deposit without creating an immediate cash sale?|Yes
+Do I need a credit memo to move funds from undeposited funds to checking?|No bank deposit
+Which report lists past due balances for our suppliers in aging buckets?|A/P Aging
+Which report should my collections team use to prioritize past due customer balances?|A/R Aging
+Do all subsidiaries have to use the same base currency?|No
+Why would I select a cash sale rather than invoicing a walk-in buyer?|Payment at sale
+What would a credit memo applied in full to an invoice do to AR?|Reduce
+Which feature separates receiving goods from billing in purchasing?|Advanced Receiving
+Is a partial receipt possible when a vendor ships part of a PO?|Yes
+Can an inventory adjustment account be selected or is it fixed to cost of goods sold?|Selectable
+What happens to available quantity when stock is committed but still in the warehouse?|Falls
+How can we track a single batch of recalled goods rather than assign each piece its own identifier?|Lot
+Which inventory record would help trace an individual laptop by a unique number?|serialized
+When building an assembly what happens to component quantities?|Decrease
+Does selling a kit decrease component stock?|Yes
+Is approval of a transfer order the same as physically shipping goods?|No fulfillment required
+Why might a warehouse use a transfer order between distant locations?|Track transit and receipt
+How many units does record.create use for a custom record?|2
+What's the N/record copy cost for a sales order in usage units?|10
+How many units are charged to record.transform for a transaction?|10
+Does record.delete cost 10 units on custom records?|No 4
+How many units for one record.load on a standard nontransaction record?|5
+How many usage units for record.submitFields on a custom record?|2
+What is the cost of saving a standard non-transaction record with Record.save?|10
+What is search.load governance usage?|5
+Does Search.runPaged cost a governance unit?|5
+What is the usage unit cost of query.runSuiteQL?|10
+Which method converts an eligible sales order into an unsaved invoice record?|record.transform
+Is a new record created by N/record dynamic by default?|No
+Can I use selectLine to pick a row when the record is in standard mode?|No
+What field identifies the record to duplicate with record.copy?|id
+Is Record.getSublistValue usable in dynamic and standard modes?|both
+What is the first argument key for identifying a field in Record.getValue's options object?|fieldId
+Does rec.setValue save the record to the database immediately?|no
+How do I count expense lines with getLineCount? Name the key and sublist.|sublistId expense
+Which method advances from editing a selected line to committing it on a dynamic record?|commitLine
+What is the difference between record.delete and record.load?|removal vs in-memory record
+Which client entry point can initialize a form after a reset?|pageInit
+Is validateLine expected to return a string or a boolean?|boolean
+What N/runtime property gives me the internal role ID rather than employee ID?|User.role
+In which module would I find createForm for Suitelet UI?|N/ui/serverWidget
+Can I use runtime.EnvType itself as the active environment value?|no runtime.envType
+Where do I look for a deployment parameter named custscript_region at runtime?|getCurrentScript getParameter name
+Which task API returns a status object if I already know the task ID?|task.checkStatus
+Name a module for sharing short-lived cached data in SuiteScript.|N/cache
+Which module has file cabinet load functionality?|N/file
+What is the role of the N/format module?|formatting parsing
+Which N/search API creates a new search column?|search.createColumn
+Is a single page of 2000 results legal with search.runPaged?|no max 1000
+Can I request a page size of 3 with N/search Search.runPaged?|no min 5
+What is the second page index in PagedData.fetch?|1
+How do I continue processing the next row in a ResultSet.each callback?|return true
+What does the COUNT summary type measure in a populated column?|count values
+Is MAX or SUM better to show the highest single order total?|MAX
+Which built-in SuiteQL function resolves a foreign key to a human readable value?|BUILTIN.DF
+Can I use an Oracle SQL query without adopting SQL-92 in SuiteQL?|yes choose one
+What should I do if a mapped SuiteQL column key loses capitalization?|normalize
+How do I modify only one field with REST record service without replacing the rest?|PATCH
+What prefix do I put before the remote system key in a REST external ID path?|eid:
+Can I use Prefer: persistent to run a SuiteQL REST query?|no transient
+Which JSON property names the SQL in the REST suiteql endpoint?|q
+Where does GET metadata-catalog send me in NetSuite REST?|schema
+Do I upload the secret signing key for machine-to-machine OAuth to NetSuite?|no
+Why did the OAuth client credentials mapping disappear after sandbox refresh?|separate setup
+How should I respond to rate limiting from the REST API?|backoff throttle
+Should I keep retrying a REST validation error until it succeeds?|no
+Is an external ID PUT in supported REST web services create-only?|no upsert
+Which audit tool lists unsuccessful attempts to access my account?|Login Audit Trail
+Where can I compare before and after field values for a changed record?|System Notes
+How do I protect sandbox-only work before refreshing the sandbox?|export or preserve
+How can a role limit visibility to selected subsidiaries?|Subsidiary Restrictions
+Should I use Add in CSV import for modifying existing records only?|No Update
+Which ID avoids ambiguous names in a CSV reference to an existing record?|internal or external ID
+Can a RESTlet caller ignore normal permissions if listed in the audience?|no
+What is an alternative to granting all permissions to a reporting user?|limited custom role
+Does an execution context on a workflow identify an employee's subsidiary?|no channel
+Where can a workflow admin check whether new instances are allowed to initiate?|release status
+Which AI feature can polish a product blurb in NetSuite?|Text Enhance
+Where can admins manage reusable AI prompts for Text Enhance?|Prompt Studio
+What does llm.embed return conceptually?|text embeddings
+Is llm.generateEmbeddings the Oracle API for vectors?|no llm.embed
+How can developers read the generated output of llm.generateText?|response.text
+Is it safe to trust all product claims in AI-generated marketing text?|review
+How do I measure the proportion of AI drafts containing a factual invention?|numerator denominator
+Is semantic vectorization equivalent to removing sensitive data?|no
+Who should check an AI-generated change to supplier banking instructions?|human independent verification
+Can you directly view the purchase orders in our production tenant?|no
+Write a single expression for loading customer 73 dynamically using record.|record.load CUSTOMER 73 isDynamic true
+Give just the expression reading entity on rec.|getValue fieldId entity
+Show just an expression for the rate on the fourth item row of rec.|getSublistValue line 3 rate
+Write a single expression to set memo to Paid on rec.|setValue memo Paid
+Give a single expression reading the current user's internal ID with runtime.|getCurrentUser().id
+Only one expression for counting item lines of rec.|getLineCount item
+ग्राहकाची थकीत रक्कम कोणत्या अहवालात दिसते?|Marathi AR Aging
+विक्रेता बिल का भुगतान करने से देनदारी कैसे बदलती है?|Hindi AP reduction
+माल आरक्षित केला तर उपलब्ध साठा का कमी होतो?|Marathi reserved stock
+ग्राहक से अग्रिम पैसा लेने पर कौन सा लेनदेन बनता है?|Hindi Customer Deposit

@@ -1,3 +1,13 @@
+import { contextFor, routes, pageKey, recordActivity } from "./desk.mjs";
+import {
+  Files,
+  Workflow,
+  Target,
+  ChartNoAxesCombined,
+  Plug,
+  Pin,
+  Brain,
+} from "lucide-react";
 import Learn from "./Learn.jsx";
 import CloudPanel from "./Cloud.jsx";
 import { Cloud, GraduationCap } from "lucide-react";
@@ -85,6 +95,7 @@ function Clip({ value }) {
     </button>
   );
 }
+const Workbench = React.lazy(() => import("./Workbench.jsx"));
 const Playground = React.lazy(() => import("./Playground.jsx"));
 const EditContext = React.createContext(null);
 function Block({ children }) {
@@ -129,6 +140,9 @@ const components = {
   a: ({ children }) => children,
 };
 function App() {
+  const [route, navigate] = state(pageKey),
+    [pinned, pin] = state(null),
+    [memory, remember] = state(true);
   const isLearn = () => location.hash === "#/learn";
   const [learn, setLearn] = state(isLearn),
     [progress, setProgress] = state(() => {
@@ -167,13 +181,15 @@ function App() {
     location.hash = "/playground";
   }
   function toChat() {
-    if (isStudio() || isLearn()) location.hash = "/";
+    if (isStudio() || isLearn() || pageKey()) location.hash = "/";
+    navigate("");
     setLearn(false);
     show(false);
     O(false);
   }
   useEffect(() => {
     const sync = () => {
+      navigate(pageKey());
       const selected = isStudio();
       setLearn(isLearn());
       if (selected) mount(true);
@@ -223,6 +239,7 @@ function App() {
     if (busy) return;
     follow.current = true;
     showJump(false);
+    pin(null);
     J(c?.id || Date.now());
     set(c?.turns || []);
     if (c?.turns?.length) {
@@ -245,6 +262,7 @@ function App() {
     I("");
     B(true);
     O(false);
+    const began = performance.now();
     const t = { q, a: "", refs: [], m, lang },
       update = () => set([...base, { ...t }]);
     update();
@@ -256,10 +274,7 @@ function App() {
       active.abort();
     }, 65000);
     try {
-      const history = base
-        .filter((x) => !x.error)
-        .slice(-3)
-        .map((x) => ({ q: x.q.slice(0, 500), a: x.a.slice(0, 1100) }));
+      const history = contextFor(base, q, pinned, memory);
       const r = await fetch(
         import.meta.env.BASE_URL === "/suitemind-ai/"
           ? "https://suitemind-ai.maheshmohite6520.workers.dev/api/chat"
@@ -298,6 +313,12 @@ function App() {
             : "Answer unavailable. Please retry later or browse the lessons.");
     } finally {
       clearTimeout(timeout);
+      recordActivity(
+        "Chat",
+        performance.now() - began,
+        t.sourceMode || "model",
+        !t.error,
+      );
       update();
       B(false);
     }
@@ -362,6 +383,7 @@ function App() {
       if (
         !isStudio() &&
         !isLearn() &&
+        !pageKey() &&
         (e.metaKey || e.ctrlKey) &&
         e.key === "k"
       ) {
@@ -426,6 +448,12 @@ function App() {
     : prompts;
   const composer = (
     <footer>
+      {memory && pinned !== null && turns[pinned] && (
+        <button className="pinNote" onClick={() => pin(null)}>
+          <Pin />
+          Pinned · {turns[pinned].q.slice(0, 45)} <X />
+        </button>
+      )}
       <div className="box">
         <textarea
           ref={textBox}
@@ -477,6 +505,16 @@ function App() {
             <Library />
             Notes
           </button>
+          <button
+            className="brain"
+            aria-pressed={memory}
+            title={memory ? "Disable chat memory" : "Enable chat memory"}
+            aria-label="Use relevant earlier turns"
+            onClick={() => remember(!memory)}
+          >
+            <Brain />
+            <span>{memory ? "Memory on" : "Memory off"}</span>
+          </button>
           <small>
             {input.length > 2500
               ? input.length + " / 3000"
@@ -496,8 +534,10 @@ function App() {
       </div>
       <p className="notice">
         <ShieldCheck />
-        Cloudflare AI receives your question and up to 3 prior exchanges. Omit
-        private data. Verify answers.
+        {memory
+          ? "Up to 3 relevant turns go to Cloudflare."
+          : "Only this question goes to Cloudflare."}{" "}
+        Omit private data. Verify answers.
       </p>
     </footer>
   );
@@ -554,6 +594,21 @@ function App() {
           <Code2 />
           Code playground
         </button>
+        <small className="groupCap">Workspace</small>
+        {Object.entries(routes).map(([k, title], i) => {
+          const Icon = [Files, Workflow, Target, ChartNoAxesCombined, Plug][i];
+          return (
+            <a
+              key={k}
+              className={route === k ? "playLink" : ""}
+              href={"#/" + k}
+              onClick={() => O(false)}
+            >
+              <Icon />
+              {title}
+            </a>
+          );
+        })}
         <button onClick={library}>
           <Library />
           Learning library <em>{lessons.length}</em>
@@ -722,20 +777,22 @@ function App() {
             <PanelLeft />
           </button>
           <b>
-            {learn
-              ? "Learning"
-              : play
-                ? "SuiteMind AI"
-                : turns.length
-                  ? "Conversation"
-                  : "NetSuite workspace"}
+            {route
+              ? routes[route]
+              : learn
+                ? "Learning"
+                : play
+                  ? "SuiteMind AI"
+                  : turns.length
+                    ? "Conversation"
+                    : "NetSuite workspace"}
           </b>
           {!play && (
             <button title="Open playground" onClick={() => studio()}>
               <Code2 />
             </button>
           )}
-          {!play && !learn && turns.length > 0 && (
+          {!route && !play && !learn && turns.length > 0 && (
             <>
               <button
                 title="New chat"
@@ -769,6 +826,16 @@ function App() {
             {dark ? <Sun /> : <Moon />}
           </button>
         </header>
+        {route && (
+          <React.Suspense fallback={<p>Loading workspace…</p>}>
+            <Workbench
+              route={route}
+              back={toChat}
+              lang={lang}
+              progress={progress}
+            />
+          </React.Suspense>
+        )}
         {learn && (
           <Learn
             progress={progress}
@@ -803,7 +870,7 @@ function App() {
         )}
         <EditContext.Provider value={studio}>
           <div
-            style={play || learn ? { display: "none" } : undefined}
+            style={route || play || learn ? { display: "none" } : undefined}
             className="scroll"
             ref={panel}
             onScroll={(e) => {
@@ -819,16 +886,29 @@ function App() {
                   <div className="intro">
                     <small>
                       <Sparkles />
-                      NetSuite assistant
+                      NetSuite developer workspace
                     </small>
                     <h1>
-                      What would you
-                      <br />
-                      like to <em>explore?</em>
+                      What are you
+                      <br /> <em>building today?</em>
                     </h1>
                   </div>
                 </div>
                 {composer}
+                <div className="launchBar">
+                  <a href="#/documents">
+                    <Files />
+                    Ask a document
+                  </a>
+                  <a href="#/architecture">
+                    <Workflow />
+                    Map a flow
+                  </a>
+                  <a href="#/interview">
+                    <Target />
+                    Practice interview
+                  </a>
+                </div>
                 <div className="ideas">
                   <h2>Try a prompt</h2>
                   <button onClick={() => rotate(1 - page)}>
@@ -929,6 +1009,18 @@ function App() {
                   )}
                   <div className="actions">
                     {t.a && <Clip value={t.a} />}
+                    {t.a && !t.error && (
+                      <button
+                        aria-pressed={pinned === i && memory}
+                        onClick={() => {
+                          remember(true);
+                          pin(pinned === i && memory ? null : i);
+                        }}
+                      >
+                        <Pin />
+                        {pinned === i && memory ? "Unpin" : "Pin context"}
+                      </button>
+                    )}
                     <button
                       onClick={() => {
                         I(t.q);
@@ -952,7 +1044,7 @@ function App() {
               ))
             )}
           </div>
-          {!play && !learn && turns.length > 0 && (
+          {!route && !play && !learn && turns.length > 0 && (
             <>
               {jump && (
                 <button className="jump" title="Latest answer" onClick={bottom}>
@@ -967,4 +1059,5 @@ function App() {
     </div>
   );
 }
+import "./desk.css";
 createRoot(document.querySelector("#root")).render(<App />);

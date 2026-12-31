@@ -1,3 +1,5 @@
+import { inspectCalls } from "./cost.mjs";
+import { recordActivity } from "./desk.mjs";
 import React, { useState, useEffect, useRef } from "react";
 import { basicSetup } from "codemirror";
 import { EditorView, keymap } from "@codemirror/view";
@@ -74,6 +76,7 @@ export default function Playground({
     [pending, B] = useState(false);
   const [baseline, setBaseline] = useState(templates[first]);
   const dirty = code !== baseline;
+  const analysis = React.useMemo(() => inspectCalls(code), [code]);
   function inspect(value) {
     D(diagnose(value));
     B(false);
@@ -217,7 +220,9 @@ export default function Playground({
       );
       return;
     }
+    const began = performance.now();
     const controller = new AbortController();
+    const expiry = setTimeout(() => controller.abort(), 65000);
     ctrl.current = controller;
     R(true);
     F("");
@@ -250,6 +255,7 @@ export default function Playground({
         }[r.status];
         throw Error();
       }
+      result.mode = r.headers.get("X-Answer-Mode") || "model";
       result.refs = JSON.parse(
         decodeURIComponent(r.headers.get("X-Reading") || "[]"),
       );
@@ -265,6 +271,13 @@ export default function Playground({
           : "AI unavailable. Your script and local checks are still available.");
     } finally {
       update();
+      clearTimeout(expiry);
+      recordActivity(
+        "Playground",
+        performance.now() - began,
+        result.mode || "model",
+        !result.error,
+      );
       if (ctrl.current === controller) R(false);
     }
   }
@@ -431,6 +444,37 @@ export default function Playground({
               Drafts stay in this tab until you reload or close it.
             </p>
           </div>
+          <div className="assist costReview">
+            <strong>Governance estimate</strong>
+            {analysis.invalid ? (
+              <p>Fix syntax to estimate usage.</p>
+            ) : (
+              <>
+                <h3>
+                  {analysis.min === analysis.max
+                    ? analysis.min
+                    : analysis.min + "–" + analysis.max}{" "}
+                  units · {analysis.calls.length} known calls
+                </h3>
+                <small>
+                  One visit per recognized call. Actual paths, record types and
+                  loop counts vary. Unknown calls excluded.
+                </small>
+                {analysis.calls.map((x, i) => (
+                  <button key={i} onClick={() => jump(x)}>
+                    L{x.line} · {x.key} ·{" "}
+                    {x.min === x.max ? x.min : x.min + "–" + x.max}{" "}
+                    {x.loop ? " · repeated" : ""}
+                  </button>
+                ))}
+                {analysis.legacy.map((x, i) => (
+                  <button key={i} onClick={() => jump(x)}>
+                    L{x.line} · {x.id} → {x.target}
+                  </button>
+                ))}
+              </>
+            )}
+          </div>
           <div className="assist">
             <strong>
               <Sparkles />
@@ -446,8 +490,8 @@ export default function Playground({
             />
             <p>
               {cursor.size ? "Selected code" : "Full script"} and context go to
-              Cloudflare only when you choose Explain or Debug. Remove private
-              data first.
+              Cloudflare only when you select an AI action. Remove private data
+              first.
             </p>
             <div className="studioRow">
               {running ? (
@@ -472,12 +516,22 @@ export default function Playground({
                 </>
               )}
             </div>
+            {!running && (
+              <div className="studioRow">
+                <button disabled={!code.trim()} onClick={() => ask("Review")}>
+                  AI review
+                </button>
+                <button disabled={!code.trim()} onClick={() => ask("Migrate")}>
+                  Migrate 1.0
+                </button>
+              </div>
+            )}
             {info && <p role="status">{info}</p>}
           </div>
           {answer && (
             <article>
               <strong>
-                {answer.action === "Debug" ? "Debug review" : "Explanation"} ·{" "}
+                {answer.action} ·{" "}
                 {answer.excerpt === answer.code ? "Full script" : "Selection"}
               </strong>
               {answer.code !== code && (
