@@ -1,5 +1,5 @@
 import { dimensions, channel } from "./metrics.mjs";
-const key = "sm.stats.v1";
+const key = "sm.stats.v2";
 export function enabled() {
   try {
     return sessionStorage.getItem(key) === "yes";

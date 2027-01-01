@@ -13,6 +13,9 @@ export default {
   async scheduled(_event, env) {
     await Promise.all([
       env.ANALYTICS.prepare(expireSQL).run(),
+      env.ANALYTICS.prepare(
+        "DELETE FROM daily_quality WHERE day < date('now','-89 days')",
+      ).run(),
       env.FEEDBACK.prepare(expireFeedback).run(),
     ]);
   },

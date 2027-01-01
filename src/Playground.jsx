@@ -1,3 +1,4 @@
+import { signalFor } from "./signals.mjs";
 import { Rate } from "./Feedback.jsx";
 import { authorize } from "./Privacy.jsx";
 import { safeSource } from "./privacy.mjs";
@@ -236,6 +237,7 @@ export default function Playground({
       if (ctrl.current === controller) A({ ...result });
     };
     update();
+    let responseInfo;
     try {
       const r = await fetch(
         import.meta.env.BASE_URL === "/suitemind-ai/"
@@ -254,6 +256,7 @@ export default function Playground({
           }),
         },
       );
+      responseInfo = r;
       counted(r);
       if (!r.ok) {
         result.error = {
@@ -284,6 +287,13 @@ export default function Playground({
         performance.now() - began,
         result.mode || "model",
         !result.error,
+        "Other",
+        signalFor(
+          responseInfo,
+          result.text,
+          !!result.error,
+          controller.signal.aborted,
+        ),
       );
       if (ctrl.current === controller) R(false);
     }

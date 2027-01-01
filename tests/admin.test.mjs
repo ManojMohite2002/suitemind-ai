@@ -145,3 +145,65 @@ test("filter feedback, encode shared text and restrict status updates", async ()
   );
   assert.equal((await check({}, "/feedback/90")).status, 404);
 });
+test("quality view restricts ratings to shared excerpts and deletes them with the report", async () => {
+  const db = bindings.FEEDBACK.db;
+  db.exec(
+    "INSERT INTO feedback(id,receipt,feature,rating,category,comment,question,answer) VALUES(81,'case81','Chat','unhelpful','Incorrect information','review','a question','submitted answer')",
+  );
+  const post = (id, verdict, prior = "pending") => {
+    const body = "prior=" + prior + "&verdict=" + verdict;
+    return check({}, "/feedback/" + id, {
+      method: "POST",
+      body,
+      headers: {
+        origin: "https://admin.test",
+        "content-length": String(body.length),
+        "content-type": "application/x-www-form-urlencoded",
+      },
+    });
+  };
+  assert.equal(
+    (await check({ email: "other@example.org" }, "/quality")).status,
+    403,
+  );
+  const pending = await (await check({}, "/quality")).text();
+  assert.match(pending, /feedback\/81/);
+  assert.doesNotMatch(pending, /submitted answer/);
+  assert.equal((await post(1, "correct")).status, 409);
+  assert.equal((await post(81, "invalid")).status, 400);
+  assert.equal((await post(81, "incorrect")).status, 303);
+  assert.equal((await post(81, "correct")).status, 409);
+  assert.match(await (await check({}, "/quality")).text(), /1 incorrect/);
+  assert.equal((await post(81, "partial", "incorrect")).status, 303);
+  db.exec("DELETE FROM feedback WHERE id=81");
+  assert.equal(db.prepare("SELECT count(*) n FROM answer_reviews").get().n, 0);
+});
+import { summary } from "../server/review.mjs";
+import { signalFor } from "../src/signals.mjs";
+test("quality alerts wait for minimum sample size", () => {
+  const data = [
+    { signal: "quota", total: 4 },
+    { signal: "warning", total: 2 },
+    { signal: "retrieved", total: 13 },
+  ];
+  assert.equal(summary(data).alerts.length, 0);
+  data[2].total++;
+  assert.equal(summary(data).alerts.length, 2);
+});
+test("distinguish source retrieval, content warnings and interruptions", () => {
+  const r = new Response("", {
+    headers: {
+      "X-Reading": encodeURIComponent(
+        JSON.stringify([{ kind: "Oracle · retrieved" }]),
+      ),
+    },
+  });
+  assert.equal(signalFor(r), "retrieved");
+  assert.equal(signalFor(r, "Check before relying on this answer"), "warning");
+  assert.equal(
+    signalFor(new Response("", { headers: { "X-AI-Status": "quota" } })),
+    "quota",
+  );
+  assert.equal(signalFor(undefined, "", true, true), "cancelled");
+  assert.equal(signalFor(new Response("", { status: 429 })), "rate-limit");
+});

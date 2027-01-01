@@ -40,7 +40,7 @@ export function service(catalog, notes, read = passage) {
   return async (request, env, enforce = false) => {
     const headers = {
       "Cache-Control": "no-store",
-      "X-SuiteMind-Revision": "feedback-1",
+      "X-SuiteMind-Revision": "quality-23",
       "X-Content-Type-Options": "nosniff",
     };
     const fail = (status) =>
@@ -195,6 +195,9 @@ export function service(catalog, notes, read = passage) {
                 ...headers,
                 "Content-Type": "text/event-stream",
                 "X-Reading": "[]",
+                "X-AI-Status": refs.length
+                  ? "document-cited"
+                  : "document-unsupported",
               },
             },
           );

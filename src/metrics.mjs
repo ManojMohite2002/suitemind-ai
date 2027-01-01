@@ -1,3 +1,4 @@
+import { signals } from "./signals.mjs";
 export const features = [
   "Chat",
   "Documents",
@@ -84,7 +85,10 @@ export function dimensions(e) {
   if (e.kind === "use" && size === 2) return [["use", e.feature]];
   if (
     e.kind !== "response" ||
-    size !== 5 ||
+    !(
+      (size === 5 && !("signal" in e)) ||
+      (size === 6 && signals.includes(e.signal))
+    ) ||
     !outcomes.includes(e.outcome) ||
     !topics.includes(e.topic) ||
     !Number.isInteger(e.seconds) ||
@@ -94,6 +98,7 @@ export function dimensions(e) {
     return null;
   return [
     ["requests", e.feature],
+    ...(e.signal ? [["signal", e.signal]] : []),
     ["outcome", e.outcome],
     ...(e.feature === "Chat" ? [["topic", e.topic]] : []),
   ];

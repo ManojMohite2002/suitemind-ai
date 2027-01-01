@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS daily_quality (
+ day TEXT NOT NULL,
+ signal TEXT NOT NULL,
+ total INTEGER NOT NULL CHECK(total>=0),
+ PRIMARY KEY(day,signal)
+) WITHOUT ROWID;

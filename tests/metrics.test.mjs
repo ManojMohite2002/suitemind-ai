@@ -88,5 +88,8 @@ test("aggregate, roll up and expire SQLite counts", async () => {
     "insert into daily_metrics values(date('now','-90 days'),'session','Direct',1,0)",
   );
   assert.equal(db.prepare(expireSQL).run().changes, 1);
+  assert.equal((await send({ ...event, signal: "private" })).status, 400);
+  assert.equal((await send({ ...event, signal: "retrieved" })).status, 204);
+  assert.equal(db.prepare("SELECT total FROM daily_quality").get().total, 1);
   db.close();
 });

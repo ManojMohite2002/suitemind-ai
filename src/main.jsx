@@ -1,3 +1,4 @@
+import { signalFor } from "./signals.mjs";
 import { Feedback, Rate, openFeedback } from "./Feedback.jsx";
 import { classify } from "./metrics.mjs";
 import { track } from "./analytics.mjs";
@@ -280,6 +281,7 @@ function App() {
       t.error = "Answer timed out. Try a shorter question.";
       active.abort();
     }, 65000);
+    let responseInfo;
     try {
       const history = contextFor(base, q, pinned, memory).filter(
         (t) => !privateData(t.q) && !privateData(t.a),
@@ -301,6 +303,7 @@ function App() {
           signal: ctrl.current.signal,
         },
       );
+      responseInfo = r;
       counted(r);
       if (!r.ok) {
         t.error = {
@@ -335,6 +338,7 @@ function App() {
         t.sourceMode || "model",
         !t.error,
         classify(q),
+        signalFor(responseInfo, t.a, !!t.error, active.signal.aborted),
       );
       update();
       B(false);

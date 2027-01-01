@@ -1,3 +1,4 @@
+import { signalFor } from "./signals.mjs";
 import { track } from "./analytics.mjs";
 import { Rate } from "./Feedback.jsx";
 import { authorize } from "./Privacy.jsx";
@@ -55,6 +56,7 @@ function Assist({ q, lang, action, excerpts, kind }) {
       timer = setTimeout(() => controller.abort(), 65000);
     set(null);
     start(true);
+    let responseInfo;
     try {
       const r = await fetch(
         import.meta.env.BASE_URL === "/suitemind-ai/"
@@ -74,6 +76,7 @@ function Assist({ q, lang, action, excerpts, kind }) {
           }),
         },
       );
+      responseInfo = r;
       counted(r);
       if (!r.ok)
         throw Error(
@@ -93,6 +96,9 @@ function Assist({ q, lang, action, excerpts, kind }) {
         kind,
         performance.now() - begin,
         r.headers.get("X-Answer-Mode") || "model",
+        true,
+        "Other",
+        signalFor(r, a),
       );
     } catch (e) {
       if (current.current === controller)
@@ -101,7 +107,14 @@ function Assist({ q, lang, action, excerpts, kind }) {
             ? "Request stopped or timed out."
             : e.message,
         });
-      recordActivity(kind, performance.now() - begin, "error", false);
+      recordActivity(
+        kind,
+        performance.now() - begin,
+        "error",
+        false,
+        "Other",
+        signalFor(responseInfo, "", true, controller.signal.aborted),
+      );
     } finally {
       clearTimeout(timer);
       if (current.current === controller) start(false);

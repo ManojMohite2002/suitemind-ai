@@ -27,11 +27,15 @@ export async function collect(req, env) {
   try {
     await env.ANALYTICS.batch(
       rows.map(([metric, label]) =>
-        env.ANALYTICS.prepare(writeSQL).bind(
-          metric,
-          label,
-          metric === "outcome" ? e.seconds : 0,
-        ),
+        metric === "signal"
+          ? env.ANALYTICS.prepare(
+              "INSERT INTO daily_quality(day,signal,total) VALUES(date('now'),?,1) ON CONFLICT(day,signal) DO UPDATE SET total=total+1",
+            ).bind(label)
+          : env.ANALYTICS.prepare(writeSQL).bind(
+              metric,
+              label,
+              metric === "outcome" ? e.seconds : 0,
+            ),
       ),
     );
     return fail(204);

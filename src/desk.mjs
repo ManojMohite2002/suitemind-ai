@@ -263,8 +263,17 @@ export function readStats() {
 }
 import { track } from "./analytics.mjs";
 import { responseEvent } from "./metrics.mjs";
-export function recordActivity(type, ms, source, ok = true, topic = "Other") {
-  track(responseEvent(type, ms, source, ok, topic));
+export function recordActivity(
+  type,
+  ms,
+  source,
+  ok = true,
+  topic = "Other",
+  signal,
+) {
+  const e = responseEvent(type, ms, source, ok, topic);
+  if (signal) e.signal = signal;
+  track(e);
   try {
     sessionStorage.setItem(
       "sm.activity",

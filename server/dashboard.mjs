@@ -1,3 +1,4 @@
+import { summary, verdicts, reviewForm, reviewSQL } from "./review.mjs";
 import { css } from "./dash-style.mjs";
 import { categories } from "../src/feedbackRules.mjs";
 const states = ["open", "reviewing", "resolved", "closed"];
@@ -26,8 +27,8 @@ const tabs = (days) =>
     .join("") +
   "</div>";
 function page(body, session, inbox = false) {
-  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SuiteMind · ${inbox ? "Feedback" : "Overview"}</title><style>${css}</style><body>
-<header><nav><div class="brand"><i>S</i> SuiteMind <span class="badge">ADMIN</span></div><a href="/"${current(!inbox)}>Overview</a><a href="/feedback"${current(inbox)}>Feedback</a><a href="/cdn-cgi/access/logout">Sign out</a></nav></header>
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SuiteMind · ${inbox === "quality" ? "Quality" : inbox ? "Feedback" : "Overview"}</title><style>${css}</style><body>
+<header><nav><div class="brand"><i>S</i> SuiteMind <span class="badge">ADMIN</span></div><a href="/"${current(!inbox)}>Overview</a><a href="/quality"${current(inbox === "quality")}>Quality</a><a href="/feedback"${current(inbox === true)}>Feedback</a><a href="/cdn-cgi/access/logout">Sign out</a></nav></header>
 <main>${body}<footer class="row"><span>SuiteMind AI · Administrator</span><span>Session expires ${new Date(session.expires * 1000).toUTCString()}</span></footer></main></body></html>`;
 }
 const card = (label, value, hint) =>
@@ -210,6 +211,72 @@ async function inbox(db, session, p) {
     true,
   );
 }
+async function quality(env, session, days) {
+  const from = new Date(Date.now() - (days - 1) * 86400000)
+    .toISOString()
+    .slice(0, 10);
+  const [signals, ratings, queue, topics] = await Promise.all([
+    rows(
+      env.ANALYTICS,
+      "SELECT signal,sum(total) total FROM daily_quality WHERE day>=? GROUP BY signal ORDER BY total DESC",
+      from,
+    ),
+    rows(
+      env.FEEDBACK,
+      "SELECT COALESCE(verdict,'pending') label,count(*) n FROM feedback LEFT JOIN answer_reviews ON feedback_id=id WHERE created>=? AND question IS NOT NULL AND answer IS NOT NULL GROUP BY 1",
+      from,
+    ),
+    rows(
+      env.FEEDBACK,
+      "SELECT id,category,created FROM feedback LEFT JOIN answer_reviews ON feedback_id=id WHERE created>=? AND question IS NOT NULL AND answer IS NOT NULL AND verdict IS NULL ORDER BY id LIMIT 12",
+      from,
+    ),
+    rows(
+      env.FEEDBACK,
+      "SELECT category,count(*) n FROM feedback WHERE created>=? AND category NOT IN ('General','Bug','Feature request') GROUP BY category ORDER BY n DESC",
+      from,
+    ),
+  ]);
+  const s = summary(signals);
+  const votes = Object.fromEntries(ratings.map((r) => [r.label, r.n]));
+  const judged =
+    (votes.correct || 0) + (votes.partial || 0) + (votes.incorrect || 0);
+  const labels = {
+    retrieved: "Oracle passage retrieved",
+    "no-live-source": "No live Oracle passage",
+    "document-cited": "Document label cited",
+    "document-unsupported": "No supported document answer",
+    warning: "Coverage warning",
+    direct: "Reviewed lookup",
+    quota: "Provider quota",
+    budget: "Shared budget",
+    session: "Tab allowance",
+    cooldown: "Service paused",
+    verification: "Verification failed",
+    timeout: "Timeout",
+    unavailable: "AI unavailable",
+    reference: "Reference fallback",
+    unanswered: "Unanswered",
+    "rate-limit": "Rate limited",
+    blocked: "Privacy filter",
+    cancelled: "Stopped or timed out",
+    error: "Request error",
+  };
+  return page(
+    `<div class="row"><div><h1>Answer quality</h1><small class="sub">Since ${from} · UTC · Opted-in signals only</small></div>${tabs(days).replaceAll('href="/?', 'href="/quality?')}</div>
+ <div class="cards">${card("Monitored attempts", num(s.attempts), "Since monitoring began")}${card("Content flags", num(s.issues), "Warnings or missing support")}${card("Service interruptions", num(s.interruptions), "Includes usage limits")}${card("Awaiting review", num(votes.pending || 0), "Shared reports")}</div>
+ <section class="sep"><h2>Attention needed</h2>${s.attempts < 20 ? '<p class="muted sub">Need at least 20 monitored attempts for automatic alerts.</p>' : s.alerts.length ? s.alerts.map((a) => '<p class="notice">' + a + "</p>").join("") : '<p class="muted sub">Neither alert threshold was reached.</p>'}${votes.incorrect ? '<p class="sep">' + votes.incorrect + " submitted answers marked incorrect. Add regression tests for confirmed errors.</p>" : ""}</section>
+ <div class="grid"><section><h2>Manual review</h2><p class="sep"><b class="count">${judged ? Math.round((100 * (votes.correct || 0)) / judged) + "%" : "—"}</b> fully correct</p><p>${votes.correct || 0} correct · ${votes.partial || 0} partial · ${votes.incorrect || 0} incorrect · ${votes.uncertain || 0} uncertain</p>
+ <p class="muted sep">Based on ${judged} assessed excerpts submitted during this period. Uncertain and pending reports are excluded. This self-selected sample cannot establish overall accuracy.</p></section>
+ <section><h2>Review queue</h2><small>Oldest 12 pending submissions first</small>${queue.length ? queue.map((r) => '<a class="row sep" href="/feedback/' + r.id + '"><b>#' + r.id + " · " + esc(r.category) + "</b><small>" + esc(r.created) + " →</small></a>").join("") : empty}</section>
+ ${bars("Response signals", Object.fromEntries(signals.map((r) => [labels[r.signal] || "Other", r.total])))}
+ ${bars("Reported concerns", Object.fromEntries(topics.map((r) => [r.category, r.n])))}</div>
+ <p class="muted sep">Each request contributes one primary signal. A retrieved passage or citation does not prove correctness. Feedback counts are independent of analytics consent.</p>`,
+    session,
+    "quality",
+  );
+}
+
 export async function dashboard(req, env, session, headers) {
   const { pathname: path, searchParams: p, origin } = new URL(req.url);
   const days = [1, 7, 30, 90].includes(Number(p.get("days")))
@@ -237,6 +304,28 @@ export async function dashboard(req, env, session, headers) {
       )
         return error(400, "Invalid form");
       const form = new URLSearchParams(await req.text());
+      if (form.has("verdict")) {
+        const v = form.get("verdict"),
+          before = form.get("prior");
+        if (
+          !verdicts.includes(v) ||
+          !["pending", ...verdicts].includes(before) ||
+          Array.from(form).length !== 2
+        )
+          return error(400, "Invalid assessment");
+        const saved = await env.FEEDBACK.prepare(reviewSQL)
+          .bind(v, id, before)
+          .run();
+        if (!saved.meta.changes)
+          return error(
+            409,
+            "Review changed or no excerpts available. Reload the report.",
+          );
+        return new Response(null, {
+          status: 303,
+          headers: { ...headers, Location: path },
+        });
+      }
       if (
         !states.includes(form.get("status")) ||
         !states.includes(form.get("previous")) ||
@@ -258,6 +347,7 @@ export async function dashboard(req, env, session, headers) {
         headers: { ...headers, Location: path },
       });
     }
+    if (path === "/quality") return html(await quality(env, session, days));
     if (path === "/") return html(await overview(env, session, days));
     if (path === "/report.csv") {
       const data = await rows(
@@ -289,7 +379,7 @@ export async function dashboard(req, env, session, headers) {
       return html(await inbox(env.FEEDBACK, session, p));
     if (!id) return error(404, "Not found");
     const r = await env.FEEDBACK.prepare(
-      "SELECT created,updated,feature,rating,category,status,comment,question,answer FROM feedback WHERE id=?",
+      "SELECT created,updated,feature,rating,category,status,comment,question,answer,verdict FROM feedback LEFT JOIN answer_reviews ON feedback_id=id WHERE id=?",
     )
       .bind(id)
       .first();
@@ -297,7 +387,7 @@ export async function dashboard(req, env, session, headers) {
     return html(
       page(
         `<a href="/feedback">← Feedback inbox</a><h1 class="sep">#${id} · ${esc(r.category)}</h1><small>${esc(r.feature)} · ${esc(r.rating)} · Submitted ${esc(r.created)} UTC</small>
- <section class="sep"><h2>Comment</h2><div class="copy">${esc(r.comment || "No comment supplied.")}</div>
+ ${r.question && r.answer ? reviewForm(id, verdicts.includes(r.verdict) ? r.verdict : "pending") : ""}<section class="sep"><h2>Comment</h2><div class="copy">${esc(r.comment || "No comment supplied.")}</div>
  ${r.question ? '<h2>Shared question</h2><div class="copy">' + esc(r.question) + '</div><h2>Shared answer</h2><div class="copy">' + esc(r.answer) + "</div>" : "<small>No excerpts attached.</small>"}</section>
  <section class="sep"><div class="row"><h2>Resolution</h2>${badge(r.status)}</div><form class="filters" method="post" action="/feedback/${id}"><input type="hidden" name="previous" value="${esc(r.status)}"><label>Status<select name="status">${options(states, r.status)}</select></label><button>Save status</button></form><small>Updated ${esc(r.updated)} UTC · Status is visible to the receipt holder.</small></section>`,
         session,

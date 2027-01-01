@@ -109,8 +109,8 @@ export function Privacy() {
           <h3>Optional anonymous analytics</h3>
           <p>
             Share this tab’s broad traffic source, feature usage, chat topics,
-            response outcomes and rounded wait times. No question text or
-            visitor ID is saved in the analytics database.
+            response outcomes, quality signals and rounded wait times. No
+            question text or visitor ID is saved in the analytics database.
           </p>
           <button
             aria-pressed={stats}
@@ -146,7 +146,7 @@ export function Privacy() {
         </>
       )}
       <details open={!kind} key={kind}>
-        <summary>Privacy policy · version 3</summary>
+        <summary>Privacy policy · version 4</summary>
         <p>
           Manoj Mohite operates this independent educational beta. GitHub Pages
           and Cloudflare handle network requests, including IP addresses. We use
@@ -173,12 +173,14 @@ export function Privacy() {
         <p>
           Optional analytics are off by default. The setting lasts for this tab.
           If you opt in, Cloudflare receives short category labels and rounded
-          durations. We add these to separate daily totals in D1, without
-          storing IP addresses, identifiers, URLs, filenames or message text in
-          the analytics database. Totals are scheduled for removal after 90 UTC
-          days. Providers may maintain recovery copies. Stopping sharing
-          prevents future events. We cannot isolate your contribution to past
-          totals.
+          durations and a broad response signal such as a retrieval, warning or
+          service error. Feedback excerpts you choose to share may be assessed
+          by the administrator. Assessments are removed with the report. We add
+          these to separate daily totals in D1, without storing IP addresses,
+          identifiers, URLs, filenames or message text in the analytics
+          database. Totals are scheduled for removal after 90 UTC days.
+          Providers may maintain recovery copies. Stopping sharing prevents
+          future events. We cannot isolate your contribution to past totals.
         </p>
         <p>
           Saved chats (optional), learning progress and theme stay in this
