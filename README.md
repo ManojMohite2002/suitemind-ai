@@ -128,3 +128,5 @@ From a private terminal with authorized Cloudflare D1 access:
 No public listing or administrative HTTP endpoint is provided. The API accepts eight requests per minute per IP for feedback, including status and deletion. Duplicate retries with the same receipt are rejected. Fresh submissions can still be repeated. Ratings are voluntary signals, not verified unique votes.
 
 For separate deployments provision a dedicated D1 database, apply analytics/feedback.sql and bind it as FEEDBACK. The daily scheduled Worker also performs cleanup.
+
+[Administrator access and verification](ADMIN.md)
