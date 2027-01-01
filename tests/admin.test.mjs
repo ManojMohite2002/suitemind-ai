@@ -24,10 +24,10 @@ async function check(overrides = {}, path = "/api/admin/session", opts = {}) {
     .sign(privateKey);
   return handle(
     new Request("https://admin.test" + path, {
-      headers: { "Cf-Access-Jwt-Assertion": token },
       ...opts,
+      headers: { "Cf-Access-Jwt-Assertion": token, ...opts.headers },
     }),
-    env,
+    { ...env, ...bindings },
     () => publicKey,
   );
 }
@@ -63,4 +63,85 @@ test("deny absent config, missing assertion, cross-origin and unknown routes", a
   );
   assert.equal((await check({}, "/", { method: "POST" })).status, 405);
   assert.equal((await check({}, "/api/admin/other")).status, 404);
+});
+
+import { DatabaseSync } from "node:sqlite";
+import fs from "node:fs";
+function store(schema) {
+  const db = new DatabaseSync(":memory:");
+  db.exec(
+    fs.readFileSync(
+      new URL("../analytics/" + schema + ".sql", import.meta.url),
+      "utf8",
+    ),
+  );
+  return {
+    db,
+    prepare: (s) => ({
+      bind: (...args) => ({
+        all: () => ({ results: db.prepare(s).all(...args) }),
+        first: () => db.prepare(s).get(...args),
+        run: () => ({ meta: db.prepare(s).run(...args) }),
+      }),
+    }),
+  };
+}
+const bindings = {
+  ANALYTICS: store("schema"),
+  FEEDBACK: store("feedback"),
+  PUBLIC_APP: {
+    fetch: () => Response.json({ limit: 8000, remaining: 6900, calls: 12 }),
+  },
+};
+test("aggregate dashboard and restricted export", async () => {
+  bindings.ANALYTICS.db.exec(
+    "INSERT INTO daily_metrics VALUES(date('now'),'requests','Chat',8,0),(date('now'),'outcome','model',8,16),(date('now','-8 days'),'topic','Inventory',1,0)",
+  );
+  const html = await (await check({}, "/")).text();
+  assert.match(html, /2.0 s/);
+  assert.match(html, /6,900/);
+  assert.doesNotMatch(html, /Inventory/);
+  assert.match(await (await check({}, "/?days=30")).text(), /Inventory/);
+  const csv = await check({}, "/report.csv");
+  assert.match(await csv.text(), /Chat/);
+  for (const path of ["/report.csv", "/feedback", "/feedback/1", "/"])
+    assert.equal(
+      (await check({ email: "other@example.org" }, path)).status,
+      403,
+    );
+});
+test("filter feedback, encode shared text and restrict status updates", async () => {
+  bindings.FEEDBACK.db.exec(
+    "INSERT INTO feedback(receipt,feature,rating,category,comment)VALUES('receipt-secret','Chat','unhelpful','Bug','<script>alert(1)</script>')",
+  );
+  assert.doesNotMatch(
+    await (await check({}, "/feedback")).text(),
+    /receipt-secret|alert/,
+  );
+  assert.match(await (await check({}, "/feedback/1")).text(), /&lt;script&gt;/);
+  assert.doesNotMatch(
+    await (await check({}, "/feedback?status=closed")).text(),
+    /feedback\/1/,
+  );
+  const post = (status, origin = "https://admin.test") => {
+    const body = "previous=open&status=" + status;
+    return check({}, "/feedback/1", {
+      method: "POST",
+      body,
+      headers: {
+        origin,
+        "content-length": String(body.length),
+        "content-type": "application/x-www-form-urlencoded",
+      },
+    });
+  };
+  assert.equal((await post("resolved", "https://other.test")).status, 403);
+  assert.equal((await post("oops")).status, 400);
+  assert.equal((await post("reviewing")).status, 303);
+  assert.equal((await post("resolved")).status, 409);
+  assert.match(
+    await (await check({}, "/feedback?status=reviewing")).text(),
+    /feedback\/1/,
+  );
+  assert.equal((await check({}, "/feedback/90")).status, 404);
 });

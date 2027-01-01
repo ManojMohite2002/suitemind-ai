@@ -1,6 +1,6 @@
 # SuiteMind administrator access
 
-The [sign-in page](https://manojmohite2002.github.io/suitemind-ai/admin.html) links to a separate admin Worker. The public application never receives administrator credentials. The admin Worker has no database bindings. Cloud history keys, feedback receipts and GitHub credentials do not grant administrator access.
+The [sign-in page](https://manojmohite2002.github.io/suitemind-ai/admin.html) links to a separate admin Worker. The public application never receives administrator credentials. The admin Worker uses both D1 databases after authorization. It reads the public budget via a service binding. Cloud history keys, feedback receipts and GitHub credentials do not grant administrator access.
 
 ## Configure Cloudflare Access
 
@@ -19,6 +19,6 @@ npx wrangler secret put ACCESS_AUD --config wrangler.admin.jsonc
 
 ## Contract
 
-Every admin request requires a Cloudflare Access application assertion. The Worker checks the signature using the configured team's published keys, issuer, audience, time bounds, token type and exact email. GET /api/admin/session exposes only role and expiry after authorization. Sessions older than one hour are rejected even if the application policy is longer. Responses are private and not cacheable. No dashboard, public reporting route or write API is included. Future admin mutations require separate authorization and request forgery controls.
+Every admin request requires a Cloudflare Access application assertion. The Worker checks the signature using the configured team's published keys, issuer, audience, time bounds, token type and exact email. GET /api/admin/session exposes only role and expiry after authorization. Sessions older than one hour are rejected even if the application policy is longer. Responses are private and not cacheable. The dashboard shows 1, 7, 30 or 90 UTC days and exports aggregate usage only. The inbox lists retained reports, with shared text visible only on individual reports. Only same-origin form submissions can update status. Stale status changes return HTTP 409. No new access policy is needed for individual paths when the whole admin hostname is protected. Run npm run deploy:admin separately from public site deployments.
 
 [Cloudflare JWT validation](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) · [Session management](https://developers.cloudflare.com/cloudflare-one/access-controls/access-settings/session-management/)

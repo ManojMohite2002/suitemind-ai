@@ -1,8 +1,28 @@
 {
- "name":"suitemind-admin",
- "main":"server/admin.mjs",
- "compatibility_date":"2025-09-01",
- "workers_dev":true,
- "preview_urls":false,
- "observability":{"enabled":false}
+  "name": "suitemind-admin",
+  "main": "server/admin.mjs",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "d1_databases": [
+    {
+      "binding": "FEEDBACK",
+      "database_name": "suitemind-beta-feedback",
+      "database_id": "e8ef0bb4-ae3a-4d22-b353-924404246b86"
+    },
+    {
+      "binding": "ANALYTICS",
+      "database_name": "suitemind-beta-metrics",
+      "database_id": "c3cbb506-7e90-41b3-a882-27e4f696e9dc"
+    }
+  ],
+  "services": [
+    {
+      "binding": "PUBLIC_APP",
+      "service": "suitemind-ai"
+    }
+  ]
 }
