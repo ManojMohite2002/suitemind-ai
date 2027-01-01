@@ -130,3 +130,11 @@ No public listing or administrative HTTP endpoint is provided. The API accepts e
 For separate deployments provision a dedicated D1 database, apply analytics/feedback.sql and bind it as FEEDBACK. The daily scheduled Worker also performs cleanup.
 
 [Administrator access and verification](ADMIN.md)
+
+## Landing page and campaign links
+
+The root page is a static introduction. The workspace lives at workspace.html. Older /#/ links redirect to the workspace with their original route. For LinkedIn use https://manojmohite2002.github.io/suitemind-ai/?utm_source=linkedin and keep the campaign tag before any hash. The landing page does not record visits. A supported campaign source is forwarded to the workspace where sharing anonymous analytics remains optional.
+
+Both deployments point to the GitHub Pages landing URL as canonical. The social card is committed at public/suitemind-social.png. After artwork or copy changes, run npm run social:render with Chrome installed and commit the updated PNG. To refresh a cached image, use a new filename consistently in metadata and tests. Check a share draft or the LinkedIn Post Inspector before announcing the launch. The share button opens LinkedIn without automatically publishing a post.
+
+During beta the landing page requests no indexing. Before public launch review the page, change only the landing page robots directive to index,follow, update the beta test in tests/seo.test.mjs and copy seo/sitemap.xml to public/sitemap.xml. Verify the deployed XML before submitting it. Keep the workspace, admin sign-in and private dashboard out of search. The prepared sitemap contains only the canonical landing page. The GitHub Pages project is hosted under a path and does not own the origin's robots.txt.

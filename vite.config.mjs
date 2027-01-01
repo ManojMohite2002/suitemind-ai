@@ -4,6 +4,7 @@ const target = 'https://suitemind-ai.maheshmohite6520.workers.dev'
 export default defineConfig({
   build: {
     rollupOptions: {
+      input: {landing: "index.html",workspace:"workspace.html"},
       output: {
         manualChunks(id) {
           if (id.includes('/node_modules/acorn/')) return 'syntax-parser'
